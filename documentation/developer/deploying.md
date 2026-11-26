@@ -43,9 +43,12 @@ It pulls the repository and the cmnsd submodule (on its `fmly` branch), installs
 
 **`.post_update.sh`** (versioned in fmly, executable) holds FMLY3's own steps, run with the virtual environment active just before the restart - each safe to repeat:
 
+- `createcachetable` - the cache table (`CACHES`: the database), made once
 - `create_default_pages` - pages a new release adds; pages edited in the admin are left alone
-- `content_checksums` - checksums and dimensions of files that don't have them yet
+- `login_links_cleanup` - used, revoked and expired login links older than 30 days
 - `check` - warnings worth seeing after an update, such as a missing OCR language
+
+Not `content_checksums`: `Content.save()` sets a file's checksum and size whichever way it comes in. Run it by hand after a bulk import of files, or with `--all` after a restore.
 
 If a step fails, `update.sh` stops before the restart, so the running site keeps its last working state.
 

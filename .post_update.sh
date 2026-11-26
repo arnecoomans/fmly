@@ -11,8 +11,9 @@ python manage.py createcachetable
 # Default pages a new release adds - existing ones (edited in the admin) are left alone.
 python manage.py create_default_pages
 
-# Checksums and dimensions of files that don't have them yet (new uploads have them already).
-python manage.py content_checksums
+# Checksums and image sizes: Content.save() sets them for every file now -
+# no step needed. After a bulk import of files, or a restore (--all), run
+# python manage.py content_checksums by hand.
 
 # Login links that are used, revoked or expired, older than 30 days (cmnsd/login_links.py).
 python manage.py login_links_cleanup
