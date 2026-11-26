@@ -26,6 +26,7 @@
 - **People linked twice** - Housekeeping lists people linked to a document that also documents their event: the event shows it on their page already, so the direct link can go where the document is evidence, not theirs. The rule - evidence to the event, what's theirs to the person - in the usage docs
 - **Tag counts** - a tag counts the people and notes it holds too, not only items: *Loose end* on three people no longer says 0
 - **Quiet transcripts on photos** - on a photo, an object or a recording the transcript shows once there is one; in edit mode a small *+ transcript*
+- **The other parent as partner** - in edit mode the partner picker suggests the other parent of a child who has both parents but no recorded partnership: one click links them, as the parent picker suggests a parent's partner
 
 ### Under the hood
 - **An account's person in the admin** - on the account's own page, under personal info: who it is in the family, chosen by name and year of birth among the living people without an account yet, the most likely one suggested first by the account's name and email address (*Jordy Coomans* → Jordy Michael Coomans; a shared last name alone suggests no one), then the rest grouped by family, possibly family and outsiders; changing it lets go of the earlier one. Before, only from the person's side (*related user*)

@@ -145,6 +145,23 @@ def suggested_parents(person, request):
   return [(visible[pk], reason) for pk, reason in ordered if pk in visible][:5]
 
 
+def suggested_partners(person, request):
+  """The other parents of `person`'s children who aren't their partner
+  (yet): a child recorded with both parents, the partnership never - one
+  click links them. Only people this viewer may see. [(person,
+  'co-parent')], at most a handful."""
+  from .models import Person
+  R = PersonRelation.RelationType
+  partners = {p.pk for p in person.get_partners()}
+  co_parents = PersonRelation.objects.filter(
+    relation_type=R.PARENT,
+    person_to__in=PersonRelation.objects.filter(person_from=person, relation_type=R.PARENT).values('person_to'),
+  ).exclude(person_from=person).values_list('person_from', flat=True)
+  ordered = list(dict.fromkeys(pk for pk in co_parents if pk not in partners))
+  visible = {p.pk: p for p in filter_accessible(Person.objects.filter(pk__in=ordered), request)}
+  return [(visible[pk], 'co-parent') for pk in ordered if pk in visible][:5]
+
+
 def _descendant_ids(person):
   found, level = set(), {person.pk}
   while level:

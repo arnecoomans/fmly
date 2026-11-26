@@ -300,6 +300,23 @@ class SuggestedParentTests(PersonEditTestCase):
     self.assertNotIn(hidden.token, self.html(self.son))
 
 
+  def test_a_childs_other_parent_as_partner(self):
+    """A child with both parents, the partnership never recorded: the
+    partner picker suggests the other parent - gone once linked."""
+    self.action(self.son, 'add_relative', relation='parent', token=self.father.token)
+    self.action(self.son, 'add_relative', relation='parent', token=self.mother.token)
+    html = self.html(self.father)
+    self.assertIn('other parent of their child', html.replace('"', ''))
+    self.assertIn(f'name=relation type=hidden value=partner', html.replace('"', ''))
+    from django.test import RequestFactory
+    from people.relatives import suggested_partners
+    request = RequestFactory().get('/')
+    request.user = self.editor
+    self.assertEqual(suggested_partners(self.father, request), [(self.mother, 'co-parent')])
+    self.action(self.father, 'add_relative', relation='partner', token=self.mother.token)
+    self.assertEqual(suggested_partners(self.father, request), [])
+    self.assertEqual(suggested_partners(self.mother, request), [])
+
 class PersonAddressTests(PersonEditTestCase):
   """person/<token>/<slug>/ - the token finds the person; token-only and
   old person/<slug>/ addresses redirect (keeping the query)."""

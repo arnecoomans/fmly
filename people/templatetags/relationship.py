@@ -20,3 +20,12 @@ def suggested_parents(person, request):
   (people/relatives.py)."""
   from people.relatives import suggested_parents as suggest
   return suggest(person, request)
+
+
+@register.filter
+def suggested_partners(person, request):
+  """{% with suggestions=person|suggested_partners:request %} - the other
+  parents of this person's children who aren't a partner yet:
+  [(person, 'co-parent')] (people/relatives.py)."""
+  from people.relatives import suggested_partners as suggest
+  return suggest(person, request)

@@ -1,0 +1,19 @@
+{% comment %}
+  One click to link a likely relative (Person.add_relative), above the
+  picker (person/_relative_picker.html). Parent: the known parent's
+  partners and a sibling's other parent; partner: the other parent of
+  their child.
+  Context: person, kind ('parent' | 'partner'), suggestions [(person, reason)].
+{% endcomment %}
+{% if suggestions %}
+  <div class="relative-suggestions">
+    <span class="relative-suggestions__label">{% translate "suggested"|capfirst %}</span>
+    {% for suggestion, reason in suggestions %}
+      <form class="relative-suggestions__item" data-cmnsd-action="add_relative" data-model="person" data-object-token="{{ person.token }}" data-cmnsd-insert="reload">
+        <input type="hidden" name="relation" value="{{ kind }}">
+        <input type="hidden" name="token" value="{{ suggestion.token }}">
+        <button type="submit" class="choice-btn" title="{% if kind == 'partner' %}{% translate 'other parent of their child' %}{% elif reason == 'partner' %}{% translate 'partner of the known parent' %}{% else %}{% translate 'other parent of a sibling' %}{% endif %}"><i class="bi bi-plus-lg"></i> {{ suggestion.get_full_name }}</button>
+      </form>
+    {% endfor %}
+  </div>
+{% endif %}
