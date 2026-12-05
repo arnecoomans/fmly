@@ -7,6 +7,7 @@
 
 ### New
 - **The archive over the years** - how many items, people, events and transcripts the archive held, and how many were added when: the totals as a line per kind - starting where its first record came in, no line along zero - what was added as bars, FMLY 3.0's move marked. *Everything*, *last 12 months* or *since FMLY 3.0*; click a bar to zoom in - by month, by week, down to days - each view its own address. The numbers as a table too. As you may see them, counted as the dashboard's numbers (the same code), linked from there: *how it grew*. *Items by kind*: documents, photos & artworks, books and other items. *Download as image*: the view shown as a square, light picture for a post - title, period and the site on it (a PNG made in the browser, or the SVG). From a period - or any month, week or day in the table - to the items, people and events added then: the lists take *added* as a filter, shown as a chip. For everyone signed in ([#484](https://github.com/arnecoomans/fmly/issues/484))
+- **From an item to its kind** - the kind above an item (*Book*, *Photo*) leads to the list of all of them, and its type (*Portrait*, *Newspaper*) - now a label of its own - to all of that type
 
 ## [26.10.1] - 2026-11-28
 

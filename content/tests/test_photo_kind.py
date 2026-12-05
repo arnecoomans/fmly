@@ -105,3 +105,30 @@ class QuietTranscriptTests(TestCase):
     Transcript.objects.create(content=photo, kind='original', language='nl', method='manual', text='Krangan, Mei 1938')
     client.post('/ui/edit/', {'on': '0', 'next': '/'})
     self.assertIn('Krangan, Mei 1938', client.get(photo.get_absolute_url()).content.decode())   # there is one: shown
+
+
+class KindLinkTests(TestCase):
+  """The kind and the type above an item each lead to the list, filtered
+  on it - a book to all books, a portrait to all portraits."""
+
+  def setUp(self):
+    self.user = get_user_model().objects.create(username='lezer')
+    self.user.save()
+    self.client.force_login(self.user)
+
+  def test_kind_and_type(self):
+    item = Content.objects.create(name='Feest', kind='photo', user=self.user, status='p', visibility='c')
+    item.photo_detail.photo_kind = 'portrait'
+    item.photo_detail.save()
+    html = self.client.get(item.get_absolute_url()).content.decode().replace('&amp;', '&')
+    self.assertIn('/content/?kind=photo', html)
+    self.assertIn('/content/?kind=photo&type=portrait', html)
+
+  def test_book_and_other(self):
+    """A book has no type; 'other' isn't shown, so no link to it."""
+    book = Content.objects.create(name='Max Havelaar', kind='book', user=self.user, status='p', visibility='c')
+    html = self.client.get(book.get_absolute_url()).content.decode()
+    self.assertIn('/content/?kind=book', html)
+    self.assertNotIn('kind=book&type=', html.replace('&amp;', '&'))
+    photo = Content.objects.create(name='Strand', kind='photo', user=self.user, status='p', visibility='c')
+    self.assertNotIn('&type=other', self.client.get(photo.get_absolute_url()).content.decode())

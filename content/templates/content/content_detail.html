@@ -145,7 +145,10 @@
 
     <header class="content-detail__header">
       <div class="content-detail__badges">
-        <span class="content-kind-pill">{{ content.get_kind_display|capfirst }}{% if content.sub_kind_display %} · {{ content.sub_kind_display }}{% endif %}</span>
+        {# Kind and type each lead to the list, filtered on it (?kind= / ?type=, content/_content_grid.html). #}
+        {% url 'content:list' as content_list %}
+        <a class="content-kind-pill" href="{{ content_list }}?kind={{ content.kind }}">{{ content.get_kind_display|capfirst }}</a>
+        {% if content.sub_kind_display %}<a class="content-kind-pill" href="{{ content_list }}?kind={{ content.kind }}&amp;type={{ content.sub_kind }}">{{ content.sub_kind_display|capfirst }}</a>{% endif %}
         {% include 'favorite/heart.html' with obj=content model='content' heart=content|heart:request %}
         {% if not edit_relations %}
           {# In edit mode the choices panel below shows (and sets) visibility and status. #}

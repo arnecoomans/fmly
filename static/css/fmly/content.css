@@ -114,7 +114,10 @@ video.content-detail__player { max-height: 80vh; border-radius: var(--radius-lg)
   font-weight: 600;
   color: var(--color-accent-hover);
   background: var(--color-accent-soft);
+  text-decoration: none;
 }
+a.content-kind-pill:hover,
+a.content-kind-pill:focus-visible { text-decoration: underline; }
 .content-detail__name { font-size: var(--text-2xl); line-height: 1.2; margin: 0; overflow-wrap: anywhere; }
 .content-detail__parent { margin: 0; font-size: var(--text-sm); color: var(--color-ink-2); }
 
