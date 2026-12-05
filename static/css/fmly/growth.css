@@ -1,0 +1,51 @@
+/*
+ * The archive over the years (dashboard/growth.html, _growth_chart.html).
+ * The chart is an SVG drawn on the server: marks in the series' colours
+ * (dashboard/growth.py SERIES), text, grid and axes in the site's ink.
+ */
+
+.growth__presets { margin-bottom: var(--space-3); }
+
+.growth__legend {
+  display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4);
+  list-style: none; margin: 0 0 var(--space-2); padding: 0;
+  font-size: var(--text-sm); color: var(--color-ink-2);
+}
+.growth__legend strong { color: var(--color-ink); }
+.growth__swatch {
+  display: inline-block; width: 10px; height: 10px; border-radius: 2px;
+  margin-right: 6px; vertical-align: baseline;
+}
+
+.growth__figure {
+  margin: 0; padding: var(--space-3);
+  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl);
+}
+.growth__chart { display: block; width: 100%; height: auto; font-family: inherit; }
+.growth__chart text { font-size: 12px; fill: var(--color-ink-2); }
+
+.growth__grid line { stroke: var(--color-border); stroke-width: 1; }
+.growth__grid text { fill: var(--color-ink-3); font-variant-numeric: tabular-nums; }
+.growth__axis line { stroke: var(--color-ink-3); stroke-width: 1; }
+
+.growth__panels text { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; fill: var(--color-ink-3); }
+
+.growth__launch line { stroke: var(--color-ink-3); stroke-width: 1; }
+.growth__launch text { font-size: 11px; fill: var(--color-ink-2); }
+
+.growth__line { fill: none; stroke-width: 2; stroke-linejoin: round; }
+.growth__end { stroke: var(--color-surface); stroke-width: 2; }
+.growth__label { fill: var(--color-ink-2); }
+.growth__label-value { fill: var(--color-ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* Each period: a hover target the height of both panels. */
+.growth__hit { fill: transparent; }
+.growth__column:hover .growth__hit { fill: var(--color-surface-alt); fill-opacity: 0.6; }
+a.growth__column { cursor: zoom-in; }
+a.growth__column:focus-visible .growth__hit { fill: var(--color-accent-soft); }
+
+.growth__caption { margin: var(--space-2) 0 var(--space-4); font-size: var(--text-sm); color: var(--color-ink-2); max-width: 60rem; }
+
+.growth__table summary { cursor: pointer; font-size: var(--text-sm); color: var(--color-ink-2); margin-bottom: var(--space-2); }
+.growth__table table { max-width: 40rem; font-variant-numeric: tabular-nums; }
+.growth__added { color: var(--color-ink-3); font-size: var(--text-xs); }

@@ -53,6 +53,16 @@ Where there's a lot of work, a thin bar shows how far along it is - for people (
 
 Your own record in the family, and what you've added.
 
+## The archive over the years
+
+*How it grew*, next to *The archive* (the numbers), opens a page of its own: how many items, people and events the archive held over time - a line per kind, labelled with today's number - and below it how many were added in each month, week or day. A line marks *FMLY 3.0*, the move to this site.
+
+- *Everything*, *last 12 months* or *since FMLY 3.0* above the chart.
+- **Zoom in**: click a bar. Over two years the chart goes by month, from three months by week, below that by day - clicking a month shows its days. Each view has its own address, to bookmark or send.
+- Point at a period for its numbers; *show as table* lists them all.
+
+It counts as the numbers on the dashboard do - what you may see, people only family, a document with its pages once - so the last point is the number on the dashboard. Counted from what's in the archive today, by when it was added: something deleted since is missing from earlier periods too.
+
 ## Accounts
 
 For staff who may change users, under *Accounts* in the user menu (top right):

@@ -1,0 +1,61 @@
+{% load text_filters %}
+{% comment %}
+  The chart (dashboard/growth.py chart()): above, the totals as a staircase
+  per kind, each labelled at its end; below, what was added per period,
+  stacked - each period a link to zoom in, its numbers on hover (<title>).
+  FMLY 3.0's launch marked where it falls. Text in ink, never in the
+  series' colours.
+{% endcomment %}
+<figure class="growth__figure">
+  <svg class="growth__chart" viewBox="0 0 {{ chart.width }} {{ chart.height }}" role="img" aria-labelledby="growth-title">
+    <title id="growth-title">{% translate "the archive over the years"|capfirst %}</title>
+
+    {# Gridlines and their numbers: totals, then added. #}
+    <g class="growth__grid">
+      {% for tick in chart.total_ticks %}
+        <line x1="{{ chart.left }}" x2="{{ chart.right_edge }}" y1="{{ tick.y }}" y2="{{ tick.y }}"/>
+        <text x="{{ chart.tick_x }}" y="{{ tick.y }}" dy="0.32em" text-anchor="end">{{ tick.value }}</text>
+      {% endfor %}
+      {% for tick in chart.added_ticks %}
+        <line x1="{{ chart.left }}" x2="{{ chart.right_edge }}" y1="{{ tick.y }}" y2="{{ tick.y }}"/>
+        <text x="{{ chart.tick_x }}" y="{{ tick.y }}" dy="0.32em" text-anchor="end">{{ tick.value }}</text>
+      {% endfor %}
+    </g>
+
+    <g class="growth__panels">
+      <text x="{{ chart.left }}" y="{{ chart.panel_label_y }}">{% translate "in the archive"|capfirst %}</text>
+      <text x="{{ chart.left }}" y="{{ chart.added_label_y }}">{{ added_label|capfirst }}</text>
+    </g>
+
+    {% if chart.launch %}
+      <g class="growth__launch">
+        <line x1="{{ chart.launch.x }}" x2="{{ chart.launch.x }}" y1="{{ chart.lines_top }}" y2="{{ chart.bars_bottom }}"/>
+        <text x="{{ chart.launch.label_x }}" y="{{ chart.launch_label_y }}">FMLY 3.0</text>
+      </g>
+    {% endif %}
+
+    {# Added per period: stacked, a hover target the height of both panels. #}
+    {% for column in chart.columns %}
+      {% if column.url %}<a href="{{ column.url }}" class="growth__column">{% else %}<g class="growth__column">{% endif %}
+        <title>{{ column.label }}{% for s in data.series %}
+{{ s.label|capfirst }}: {{ column.period.totals|get_item:s.key }}{% with n=column.period.added|get_item:s.key %}{% if n %} (+{{ n }}){% endif %}{% endwith %}{% endfor %}</title>
+        <rect class="growth__hit" x="{{ column.x }}" y="{{ chart.lines_top }}" width="{{ chart.slot }}" height="{{ chart.hit_height }}"/>
+        {% for segment in column.segments %}
+          <rect x="{{ column.bar_x }}" y="{{ segment.y }}" width="{{ column.width }}" height="{{ segment.height }}" rx="{% if forloop.last %}2{% else %}0{% endif %}" fill="{{ segment.series.colour }}"/>
+        {% endfor %}
+      {% if column.url %}</a>{% else %}</g>{% endif %}
+    {% endfor %}
+
+    {# Totals: a staircase per kind, its number and name at the end. #}
+    {% for line in chart.lines %}
+      <path class="growth__line" d="{{ line.path }}" stroke="{{ line.series.colour }}"/>
+      <circle cx="{{ chart.right_edge }}" cy="{{ line.y }}" r="4" fill="{{ line.series.colour }}" class="growth__end"/>
+      <text class="growth__label" x="{{ chart.label_x }}" y="{{ line.label_y }}" dy="0.32em"><tspan class="growth__label-value">{{ line.total }}</tspan> {{ line.series.label }}</text>
+    {% endfor %}
+
+    <g class="growth__axis">
+      <line x1="{{ chart.left }}" x2="{{ chart.right_edge }}" y1="{{ chart.bars_bottom }}" y2="{{ chart.bars_bottom }}"/>
+      {% for label in chart.time_labels %}<text x="{{ label.x }}" y="{{ chart.axis_y }}" text-anchor="middle">{{ label.text }}</text>{% endfor %}
+    </g>
+  </svg>
+</figure>

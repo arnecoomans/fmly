@@ -185,7 +185,7 @@
       {% endif %}
 
       <section class="dashboard__block">
-        <h2 class="section-title">{% translate "the archive"|capfirst %}</h2>
+        <h2 class="section-title">{% translate "the archive"|capfirst %} <a class="dashboard__more" href="{% url 'dashboard:growth' %}">{% translate "how it grew" %} →</a></h2>
         <ul class="dashboard__numbers">
           <li><a href="{% url 'people:person_list' %}"><strong>{{ numbers.people }}</strong> {% translate "people" %}</a></li>
           <li><a href="{% url 'content:list' %}"><strong>{{ numbers.content }}</strong> {% translate "items" %}</a></li>

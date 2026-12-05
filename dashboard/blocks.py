@@ -70,17 +70,16 @@ def numbers(request):
   about them (comments, notes, tags). People: family only, as the People
   list it links to shows by default - outsiders (authors, neighbours) and
   possibly family are in the archive for another reason."""
-  from content.models import Content
   from core.comments import visible_comment_feed
   from core.models import Tag
-  from events.models import Event
   from notes.models import Note
-  from people.models import Person
   from places.models import Place
+  from .growth import counted
+  archive = counted(request)   # the same as the archive over the years counts
   return {
-    'people': filter_accessible(Person.objects.filter(family_connection=Person.FamilyConnection.FAMILY), request).count(),
-    'content': Content.objects.visible_to(request).listable().count(),
-    'events': Event.objects.filter(pk__in=filter_accessible(Event.objects.all(), request).values('pk')).count(),
+    'people': archive['people'].count(),
+    'content': archive['content'].count(),
+    'events': archive['events'].count(),
     'places': Place.objects.count(),
     'comments': visible_comment_feed(request).count(),
     'notes': filter_accessible(Note.objects.all(), request).count(),

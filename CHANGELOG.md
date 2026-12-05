@@ -1,5 +1,10 @@
 # Changelog
 
+## [26.10.2] (unreleased)
+
+### New
+- **The archive over the years** - how many items, people and events the archive held, and how many were added when: the totals as a line per kind, what was added as bars, FMLY 3.0's move marked. *Everything*, *last 12 months* or *since FMLY 3.0*; click a bar to zoom in - by month, by week, down to days - each view its own address. The numbers as a table too. As you may see them, counted as the dashboard's numbers (the same code), linked from there: *how it grew*. For everyone signed in ([#484](https://github.com/arnecoomans/fmly/issues/484))
+
 ## [26.10.1] - 2026-11-28
 
 FMLY3 in Dutch, who is where on a photo, login links and two security fixes - and a month of smaller steps in adding people, events and their documentation.

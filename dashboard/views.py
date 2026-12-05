@@ -2,6 +2,7 @@ from collections import Counter
 from urllib.parse import urlencode
 
 from django.contrib import messages
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.models import Count
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect
@@ -61,6 +62,49 @@ class DashboardView(TemplateView):
         {'waiting': list(accounts.waiting()[:5]), 'active': accounts.activity()[:5]}
         if accounts.may_manage_accounts(request.user) else None
       ),
+    })
+    return context
+
+
+
+class GrowthView(LoginRequiredMixin, TemplateView):
+  """dashboard/growth/ - the archive over the years (#484, dashboard/
+  growth.py): items, people and events as this viewer may see them, in
+  total and added per period. ?from=&to= (a month 2023-12 or a day
+  2023-12-04) zooms in; each period's bar is a link to it. For everyone
+  signed in."""
+  template_name = 'dashboard/growth.html'
+
+  def get_context_data(self, **kwargs):
+    from . import growth
+    context = super().get_context_data(**kwargs)
+    get = self.request.GET
+    start, end = growth.parse_bound(get.get('from')), growth.parse_bound(get.get('to'), end=True)
+    data = growth.growth(self.request, start, end)
+    context['data'] = data
+    if data is None:
+      return context
+
+    def zoom_url(period):
+      if data['step'] == growth.MONTH:
+        bounds = {'from': period.start.strftime('%Y-%m'), 'to': period.start.strftime('%Y-%m')}
+      else:
+        bounds = {'from': period.start.isoformat(), 'to': period.end.isoformat()}
+      return '?' + urlencode(bounds)
+
+    zoomed = bool(start or end)
+    context.update({
+      'chart': growth.chart(data, zoom_url),
+      'presets': [
+        {'label': label, 'url': '?' + urlencode({k: v for k, v in (('from', f), ('to', t)) if v}) if f or t else '?',
+         'active': (get.get('from', ''), get.get('to', '')) == (f, t)}
+        for label, f, t in growth.presets(data['first'])
+      ],
+      'zoomed': zoomed,
+      'step': data['step'],
+      'step_label': {growth.MONTH: _("by month"), growth.WEEK: _("by week"), growth.DAY: _("by day")}[data['step']],
+      'added_label': {growth.MONTH: _("added per month"), growth.WEEK: _("added per week"), growth.DAY: _("added per day")}[data['step']],
+      'rows': [{'label': growth.period_label(p, data['step']), 'period': p} for p in reversed(data['periods'])],
     })
     return context
 

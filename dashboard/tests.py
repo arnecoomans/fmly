@@ -663,3 +663,86 @@ class PeopleWithoutRoleTests(DashboardTestCase):
     client.force_login(self.editor)
     html = client.get('/').content.decode().replace('"', '')
     self.assertIn('data-cmnsd-section=dashboard.week', html)                     # today's: only when there are any
+
+
+class GrowthTests(DashboardTestCase):
+  """The archive over the years (#484, dashboard/growth.py): totals and
+  what was added per period, as the viewer may see them."""
+
+  def added(self, obj, day):
+    from datetime import datetime, time
+    from django.utils import timezone
+    type(obj).objects.filter(pk=obj.pk).update(date_created=timezone.make_aware(datetime.combine(day, time(12))))
+    return obj
+
+  def item(self, name, day, **fields):
+    from content.models import Content
+    fields = {'user': self.editor, 'status': 'p', 'visibility': 'c', **fields}
+    return self.added(Content.objects.create(name=name, **fields), day)
+
+  def test_the_step_follows_the_period(self):
+    from .growth import step_for, MONTH, WEEK, DAY
+    self.assertEqual(step_for(date(2022, 1, 1), date(2026, 12, 1)), MONTH)
+    self.assertEqual(step_for(date(2026, 1, 1), date(2026, 12, 1)), WEEK)
+    self.assertEqual(step_for(date(2026, 9, 1), date(2026, 10, 31)), DAY)
+
+  def test_bounds_from_the_address(self):
+    from .growth import parse_bound
+    self.assertEqual(parse_bound('2023-12'), date(2023, 12, 1))
+    self.assertEqual(parse_bound('2023-12', end=True), date(2023, 12, 31))
+    self.assertEqual(parse_bound('2024-02', end=True), date(2024, 2, 29))
+    self.assertEqual(parse_bound('2026-10-06'), date(2026, 10, 6))
+    self.assertIsNone(parse_bound('morgen'))
+    self.assertIsNone(parse_bound('2026-13'))
+
+  def test_added_and_totals_per_month(self):
+    from .growth import growth
+    self.item('Oud', date(2022, 1, 5))
+    self.item('Jan', date(2026, 1, 10))
+    self.item('Jan 2', date(2026, 1, 10))          # the same moment: two, not one
+    self.item('Mrt', date(2026, 3, 2))
+    self.added(self.person('Anna'), date(2026, 3, 3))
+    data = growth(self.request(self.editor), date(2025, 12, 1), date(2026, 4, 30), today=date(2026, 4, 30))
+    self.assertEqual(data['step'], 'week')
+    data = growth(self.request(self.editor), date(2024, 1, 1), date(2026, 4, 30), today=date(2026, 4, 30))
+    self.assertEqual(data['step'], 'month')
+    months = {p.start: p for p in data['periods']}
+    self.assertEqual(months[date(2024, 1, 1)].totals['content'], 1)        # before the period: counted in
+    self.assertEqual(months[date(2026, 1, 1)].added['content'], 2)
+    self.assertEqual(months[date(2026, 2, 1)].added['content'], 0)         # a month without anything
+    self.assertEqual(months[date(2026, 2, 1)].totals['content'], 3)
+    self.assertEqual(months[date(2026, 3, 1)].added, {'content': 1, 'people': 1, 'events': 0})
+    self.assertEqual(data['periods'][-1].totals['content'], 4)
+
+  def test_only_what_the_viewer_may_see(self):
+    from .growth import growth
+    self.item('Gedeeld', date(2026, 1, 10))
+    self.item('Privé', date(2026, 1, 11), visibility='q')                  # the editor's own
+    self.added(self.person('Buiten', family_connection='outsider'), date(2026, 1, 12))   # not family
+    for user, expected in ((self.editor, 2), (self.reader, 1)):
+      data = growth(self.request(user), today=date(2026, 2, 1))
+      self.assertEqual(data['periods'][-1].totals['content'], expected)
+      self.assertEqual(data['periods'][-1].totals['people'], 0)
+      self.assertEqual(data['periods'][-1].totals['content'], blocks.numbers(self.request(user))['content'])   # the tile
+
+  def test_the_page(self):
+    from .growth import growth
+    self.assertEqual(Client().get('/dashboard/growth/').status_code, 302)  # signed in only
+    self.assertIsNone(growth(self.request(self.reader)))                   # nothing yet
+    client = Client()
+    self.reader.save()
+    client.force_login(self.reader)
+    self.assertContains(client.get('/dashboard/growth/'), 'Nothing in the archive yet.')
+    self.item('Foto', date(2026, 1, 10))
+    html = client.get('/dashboard/growth/', HTTP_ACCEPT_LANGUAGE='nl').content.decode().replace('"', '')
+    self.assertIn('class=growth__chart', html)
+    self.assertNotRegex(html, r'(x|y|width|height)=\d+,\d')                # coordinates never with a decimal comma
+    html = client.get('/dashboard/growth/?from=2026-01&to=2026-01').content.decode().replace('"', '')
+    self.assertIn('by day', html)
+    self.assertNotIn('Click a bar', html)
+    self.assertNotIn('a class=growth__column', html)                        # a day doesn't zoom further
+    self.assertIn('g class=growth__column', html)
+    self.item('Ouder', date(2024, 6, 1))                                  # a period starts at the first record at most
+    html = client.get('/dashboard/growth/?from=2025-01&to=2026-01').content.decode().replace('"', '')
+    self.assertIn('<a href=?from=2026-01-05&to=2026-01-11', html.replace('&amp;', '&'))   # a week zooms to its days
+    self.assertEqual(client.get('/dashboard/growth/?from=nonsense').status_code, 200)
