@@ -48,4 +48,7 @@ a.growth__column:focus-visible .growth__hit { fill: var(--color-accent-soft); }
 
 .growth__table summary { cursor: pointer; font-size: var(--text-sm); color: var(--color-ink-2); margin-bottom: var(--space-2); }
 .growth__table table { max-width: 40rem; font-variant-numeric: tabular-nums; }
-.growth__added { color: var(--color-ink-3); font-size: var(--text-xs); }
+.growth__added { color: var(--color-ink-2); font-size: var(--text-xs); }
+
+.growth__period-added { margin: var(--space-3) 0 0; font-size: var(--text-sm); color: var(--color-ink-2); }
+.growth__period-added a { font-weight: 600; }

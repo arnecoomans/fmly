@@ -2178,3 +2178,18 @@ a.mention:hover { text-decoration-color: currentColor; }
 .comments-wider-notice { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin-top: var(--space-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--color-surface-alt); font-size: var(--text-sm); }
 .comments-wider-notice p { margin: 0; }
 .comments-wider-notice__hint { flex-basis: 100%; font-size: var(--text-xs); color: var(--color-ink-3); }
+
+/* ===== Added in a period (core/_added_filter.html) =====
+   On a list narrowed to what was added when - from the archive over the
+   years. One chip, its × the whole list again. */
+.added-filter { margin: 0 0 var(--space-3); }
+.added-filter__chip {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  padding: 4px 6px 4px 12px; border-radius: 999px;
+  background: var(--color-accent-soft); color: var(--color-ink); font-size: var(--text-sm);
+}
+.added-filter__clear {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: 50%; color: var(--color-ink-2); text-decoration: none;
+}
+.added-filter__clear:hover { background: var(--color-surface); color: var(--color-ink); }

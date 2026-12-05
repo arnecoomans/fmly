@@ -746,3 +746,53 @@ class GrowthTests(DashboardTestCase):
     html = client.get('/dashboard/growth/?from=2025-01&to=2026-01').content.decode().replace('"', '')
     self.assertIn('<a href=?from=2026-01-05&to=2026-01-11', html.replace('&amp;', '&'))   # a week zooms to its days
     self.assertEqual(client.get('/dashboard/growth/?from=nonsense').status_code, 200)
+
+
+class AddedFilterTests(GrowthTests):
+  """What was added in a period, on the lists (core/added.py - cmnsd's
+  range filter on date_created) - the links from the chart."""
+
+  def setUp(self):
+    super().setUp()
+    self.client = Client()
+    self.reader.save()
+    self.client.force_login(self.reader)
+
+  def test_the_period_named(self):
+    from core.added import period_name
+    self.assertEqual(period_name(date(2026, 10, 6), date(2026, 10, 7)), '6 October 2026')
+    self.assertEqual(period_name(date(2026, 10, 1), date(2026, 11, 1)), 'October 2026')
+    self.assertEqual(period_name(date(2026, 10, 5), date(2026, 10, 12)), '5 – 11 October 2026')
+    self.assertEqual(period_name(date(2026, 9, 28), date(2026, 10, 5)), '28 September 2026 – 4 October 2026')
+    self.assertEqual(period_name(date(2026, 10, 6), None), 'since 6 October 2026')
+
+  def test_items_people_and_events(self):
+    self.item('Oktober', date(2026, 10, 12))
+    self.item('November', date(2026, 11, 1))
+    self.added(self.person('Anna'), date(2026, 10, 3))
+    self.added(self.person('Bert'), date(2026, 9, 30))
+    self.added(self.event('birth', [self.person('Cor')], date(1900, 1, 1), 1900), date(2026, 10, 20))
+    october = 'date_created__gte=2026-10-01&date_created__lt=2026-11-01'
+    html = self.client.get(f'/content/?{october}').content.decode()
+    self.assertIn('Oktober', html)
+    self.assertNotIn('November', html)
+    self.assertIn('added October 2026', html)
+    self.assertIn('date_created__lt', html)                                 # carried by the search form
+    html = self.client.get(f'/people/?{october}').content.decode()
+    self.assertIn('Anna', html)
+    self.assertNotIn('Bert', html)
+    html = self.client.get(f'/events/?kind=all&{october}').content.decode()
+    self.assertIn('Cor', html)
+    html = self.client.get('/events/?kind=all&date_created__gte=2026-11-01').content.decode()
+    self.assertNotIn('Cor', html)
+    self.assertNotIn('added-filter', self.client.get('/content/').content.decode())
+
+  def test_linked_from_the_chart(self):
+    self.item('Oud', date(2024, 1, 1))
+    self.item('Oktober', date(2026, 10, 12))
+    self.added(self.event('birth', [self.person('Cor')], date(1900, 1, 1), 1900), date(2026, 10, 20))
+    html = self.client.get('/dashboard/growth/?from=2026-10&to=2026-10').content.decode().replace('&amp;', '&')
+    self.assertIn('/content/?date_created__gte=2026-10-01&date_created__lt=2026-11-01', html)   # the period
+    self.assertIn('/content/?date_created__gte=2026-10-12&date_created__lt=2026-10-13', html)   # its day, in the table
+    self.assertIn('/events/?kind=all&date_created__gte=2026-10-01', html)   # every kind, not only historical
+    self.assertNotIn('/people/?date_created', html)                         # none added: no link

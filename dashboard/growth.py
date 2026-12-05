@@ -39,6 +39,18 @@ SERIES = (
 
 MONTH, WEEK, DAY = 'month', 'week', 'day'
 
+# Where each kind's list is, for "what was added then" (core/added.py):
+# events on their overview with every kind, not only historical ones.
+LISTS = {'content': ('content:list', {}), 'people': ('people:person_list', {}), 'events': ('events:list', {'kind': 'all'})}
+
+
+def added_links(start, last):
+  """{key: address} - each kind's list, narrowed to what was added from
+  start up to and including last."""
+  from django.urls import reverse
+  from core.added import added_url
+  return {key: added_url(reverse(name), start, last + timedelta(days=1), **extra) for key, (name, extra) in LISTS.items()}
+
 
 def counted(request):
   """{key: queryset} - what the numbers block and this page count, as far

@@ -23,7 +23,7 @@ from .RelativesEditing import RelativesEditing
 
 from cmnsd.api.registry import api_model, api_field
 
-@api_model(search_fields=['given_name', 'called_name', 'last_name', 'married_name', 'nickname', 'biography'])
+@api_model(search_fields=['given_name', 'called_name', 'last_name', 'married_name', 'nickname', 'biography'], filter_fields=['date_created'])
 class Person(MentionableSourceMixin, TimestampMixin, TokenMixin, SlugMixin, StatusMixin, OwnershipMixin, VisibilityMixin,
              FamilyShorthand, EventShorthand, RelationshipLabel, SectionShorthand, CommentableMixin,
              EditableRelationsMixin, RelativesEditing, models.Model):

@@ -32,8 +32,14 @@
 
     {% include 'dashboard/_growth_chart.html' %}
 
+    {% if period_added %}
+      <p class="growth__period-added">{% translate "added in this period"|capfirst %}:
+        {% for added in period_added %}{{ added.series.label|capfirst }} {% if added.count %}<a href="{{ added.url }}">{{ added.count }}</a>{% else %}0{% endif %}{% if not forloop.last %} · {% endif %}{% endfor %}
+      </p>
+    {% endif %}
+
     <p class="growth__caption">
-      {% if step != 'day' %}{% translate "Click a bar to zoom in." %}{% endif %}
+      {% if step != 'day' %}{% translate "Click a bar to zoom in." %}{% endif %} {% translate "The numbers in the table lead to what was added." %}
       {% translate "As you may see them; people: family only. Counted from what's in the archive today, by when it was added - something deleted since is missing from earlier periods too." %}
     </p>
 
@@ -45,7 +51,7 @@
         </thead>
         <tbody>
           {% for row in rows %}
-            <tr><th scope="row">{{ row.label }}</th>{% for s in data.series %}<td class="text-end">{{ row.period.totals|get_item:s.key }}{% with n=row.period.added|get_item:s.key %}{% if n %} <span class="growth__added">+{{ n }}</span>{% endif %}{% endwith %}</td>{% endfor %}</tr>
+            <tr><th scope="row">{{ row.label }}</th>{% for s in data.series %}<td class="text-end">{{ row.period.totals|get_item:s.key }}{% with n=row.period.added|get_item:s.key %}{% if n %} <a class="growth__added" href="{{ row.links|get_item:s.key }}" title="{% translate 'what was added' %}">+{{ n }}</a>{% endif %}{% endwith %}</td>{% endfor %}</tr>
           {% endfor %}
         </tbody>
       </table>

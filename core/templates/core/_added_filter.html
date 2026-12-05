@@ -1,0 +1,8 @@
+{% comment %}A list narrowed to what was added in a period (core/added.py): its name, and × for the whole list.{% endcomment %}
+{% if added %}
+  <p class="added-filter">
+    <span class="added-filter__chip"><i class="bi bi-calendar-plus" aria-hidden="true"></i> {% blocktranslate with period=added.name %}added {{ period }}{% endblocktranslate %}
+      <a class="added-filter__clear" href="{{ added.clear_url }}" title="{% translate 'show all'|capfirst %}" aria-label="{% translate 'show all'|capfirst %}"><i class="bi bi-x-lg"></i></a>
+    </span>
+  </p>
+{% endif %}

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FMLY\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 08:56+0100\n"
+"POT-Creation-Date: 2026-12-05 09:02+0100\n"
 "PO-Revision-Date: 2026-10-31 12:00+0100\n"
 "Last-Translator: Arne Coomans\n"
 "Language-Team: Dutch\n"
@@ -107,7 +107,7 @@ msgstr "Waarom wordt dit stuk ingetrokken? Alleen beheerders zien het tot het he
 msgid "Made by hand: a painting, drawing, miniature, silhouette, engraving."
 msgstr "Met de hand gemaakt: een schilderij, tekening, miniatuur, silhouet, gravure."
 
-#: content/forms.py:174 dashboard/templates/dashboard/loose_end.html:25 events/forms.py:25 events/templates/event/event_overview.html:25 notes/forms.py:73
+#: content/forms.py:174 dashboard/templates/dashboard/loose_end.html:25 events/forms.py:25 events/templates/event/event_overview.html:27 notes/forms.py:73
 msgid "kind"
 msgstr "soort"
 
@@ -215,7 +215,7 @@ msgstr "Japans"
 msgid "Chinese"
 msgstr "Chinees"
 
-#: content/languages.py:21 content/models/details.py:16 content/models/details.py:38 events/models.py:55 events/views/EventListView.py:25 people/models/Person.py:33 people/models/PersonRelations.py:9
+#: content/languages.py:21 content/models/details.py:16 content/models/details.py:38 events/models.py:55 events/views/EventListView.py:26 people/models/Person.py:33 people/models/PersonRelations.py:9
 msgid "other"
 msgstr "anders"
 
@@ -364,7 +364,7 @@ msgstr "groep"
 msgid "candid"
 msgstr "spontaan"
 
-#: content/models/details.py:15 events/models.py:54 events/views/EventListView.py:14
+#: content/models/details.py:15 events/models.py:54 events/views/EventListView.py:15
 msgid "historical"
 msgstr "historisch"
 
@@ -553,7 +553,7 @@ msgstr "%(name)s is aangewezen."
 msgid "file not available yet"
 msgstr "bestand nog niet beschikbaar"
 
-#: content/templates/content/_content_grid.html:21 content/templates/content/_content_grid.html:28 core/views.py:28 dashboard/templates/dashboard/dashboard.html:172 dashboard/views.py:175 events/views/EventListView.py:15 notes/templates/note/note_overview.html:24 people/views/PersonListView.py:25
+#: content/templates/content/_content_grid.html:21 content/templates/content/_content_grid.html:28 core/views.py:28 dashboard/templates/dashboard/dashboard.html:172 dashboard/views.py:183 events/views/EventListView.py:16 notes/templates/note/note_overview.html:24 people/views/PersonListView.py:25
 msgid "all"
 msgstr "alle"
 
@@ -988,7 +988,7 @@ msgstr "tag toevoegen"
 msgid "parts"
 msgstr "delen"
 
-#: content/templates/content/content_detail.html:288 content/templates/content/inbox.html:55 core/search.py:49 core/templates/tag/tag_detail.html:53 dashboard/growth.py:36 dashboard/housekeeping.py:269 dashboard/housekeeping.py:281 dashboard/templates/dashboard/dashboard.html:192 dashboard/templates/dashboard/loose_end.html:31 events/templates/event/event_detail.html:32 notes/templates/note/_links.html:9 people/templates/people/person_create.html:14 people/templates/people/person_list.html:3 people/templates/people/person_list.html:19 templates/navigation.html:27
+#: content/templates/content/content_detail.html:288 content/templates/content/inbox.html:55 core/search.py:49 core/templates/tag/tag_detail.html:53 dashboard/growth.py:36 dashboard/housekeeping.py:269 dashboard/housekeeping.py:281 dashboard/templates/dashboard/dashboard.html:192 dashboard/templates/dashboard/loose_end.html:31 events/templates/event/event_detail.html:32 notes/templates/note/_links.html:9 people/templates/people/person_create.html:14 people/templates/people/person_list.html:4 people/templates/people/person_list.html:20 templates/navigation.html:27
 msgid "people"
 msgstr "personen"
 
@@ -996,7 +996,7 @@ msgstr "personen"
 msgid "add a person"
 msgstr "persoon toevoegen"
 
-#: content/templates/content/content_detail.html:310 content/templates/content/inbox.html:62 core/search.py:51 dashboard/growth.py:37 dashboard/housekeeping.py:282 dashboard/templates/dashboard/dashboard.html:194 events/templates/event/event_calendar.html:16 events/templates/event/event_detail.html:17 events/templates/event/event_overview.html:9 events/templates/event/event_overview.html:15 notes/templates/note/_links.html:13 people/templates/people/person_detail.html:118 places/templates/place/place_detail.html:58 templates/navigation.html:33
+#: content/templates/content/content_detail.html:310 content/templates/content/inbox.html:62 core/search.py:51 dashboard/growth.py:37 dashboard/housekeeping.py:282 dashboard/templates/dashboard/dashboard.html:194 events/templates/event/event_calendar.html:16 events/templates/event/event_detail.html:17 events/templates/event/event_overview.html:10 events/templates/event/event_overview.html:16 notes/templates/note/_links.html:13 people/templates/people/person_detail.html:118 places/templates/place/place_detail.html:58 templates/navigation.html:33
 msgid "events"
 msgstr "gebeurtenissen"
 
@@ -1004,7 +1004,7 @@ msgstr "gebeurtenissen"
 msgid "add an event"
 msgstr "gebeurtenis toevoegen"
 
-#: content/templates/content/content_detail.html:317 events/templates/event/event_overview.html:21 notes/templates/note/_links.html:12 people/templates/person/functions/get_visible_events.html:34
+#: content/templates/content/content_detail.html:317 events/templates/event/event_overview.html:22 notes/templates/note/_links.html:12 people/templates/person/functions/get_visible_events.html:34
 msgid "new event"
 msgstr "nieuwe gebeurtenis"
 
@@ -1039,15 +1039,15 @@ msgstr "inloggen"
 msgid "no content yet"
 msgstr "nog geen stukken"
 
-#: content/templates/content/content_list_page.html:3 content/templates/content/content_list_page.html:18 templates/navigation.html:28
+#: content/templates/content/content_list_page.html:4 content/templates/content/content_list_page.html:19 templates/navigation.html:28
 msgid "photos & documents"
 msgstr "foto's & documenten"
 
-#: content/templates/content/content_list_page.html:19 content/templates/content/inbox.html:22 content/templates/content/upload.html:9 content/templates/content/upload.html:16 events/templates/event/event_detail.html:105 notes/templates/note/_links.html:10 templates/navigation.html:44
+#: content/templates/content/content_list_page.html:20 content/templates/content/inbox.html:22 content/templates/content/upload.html:9 content/templates/content/upload.html:16 events/templates/event/event_detail.html:105 notes/templates/note/_links.html:10 templates/navigation.html:44
 msgid "add content"
 msgstr "stukken toevoegen"
 
-#: content/templates/content/content_list_page.html:24 content/templates/content/content_list_page.html:25
+#: content/templates/content/content_list_page.html:25 content/templates/content/content_list_page.html:26
 msgid "search by name or description"
 msgstr "zoek op naam of beschrijving"
 
@@ -1412,6 +1412,16 @@ msgstr "Kies er minstens twee om er één stuk van te maken."
 msgid "“%(whole)s” now has %(count)s parts."
 msgstr "“%(whole)s” heeft nu %(count)s delen."
 
+#: core/added.py:49
+#, python-format
+msgid "since %(day)s"
+msgstr "sinds %(day)s"
+
+#: core/added.py:51
+#, python-format
+msgid "before %(day)s"
+msgstr "voor %(day)s"
+
 #: core/admin.py:67 core/templates/comment/_target.html:27 people/models/Person.py:183 people/models/Person.py:215 people/templates/person/functions/get_full_name.html:58
 msgid "person"
 msgstr "persoon"
@@ -1769,6 +1779,15 @@ msgstr "opmerking"
 msgid "post comment"
 msgstr "opmerking plaatsen"
 
+#: core/templates/core/_added_filter.html:5
+#, python-format
+msgid "added %(period)s"
+msgstr "toegevoegd %(period)s"
+
+#: core/templates/core/_added_filter.html:6
+msgid "show all"
+msgstr "alles tonen"
+
 #: core/templates/favorite/_badge.html:6
 #, python-format
 msgid "%(counter)s favorite"
@@ -2012,19 +2031,19 @@ msgstr "losse plaatsen (nergens onder, niets eronder)"
 msgid "items"
 msgstr "stukken"
 
-#: dashboard/growth.py:158
+#: dashboard/growth.py:170
 msgid "everything"
 msgstr "alles"
 
-#: dashboard/growth.py:158
+#: dashboard/growth.py:170
 msgid "last 12 months"
 msgstr "laatste 12 maanden"
 
-#: dashboard/growth.py:160
+#: dashboard/growth.py:172
 msgid "since FMLY 3.0"
 msgstr "sinds FMLY 3.0"
 
-#: dashboard/growth.py:214
+#: dashboard/growth.py:226
 #, python-format
 msgid "week of %(day)s"
 msgstr "week van %(day)s"
@@ -2411,7 +2430,7 @@ msgstr "Een nieuw account wordt gecontroleerd voordat je het kunt gebruiken."
 msgid "on this day"
 msgstr "op deze dag"
 
-#: dashboard/templates/dashboard/dashboard.html:45 dashboard/templates/dashboard/dashboard.html:55 events/templates/event/event_calendar.html:10 events/templates/event/event_overview.html:18
+#: dashboard/templates/dashboard/dashboard.html:45 dashboard/templates/dashboard/dashboard.html:55 events/templates/event/event_calendar.html:10 events/templates/event/event_overview.html:19
 msgid "calendar"
 msgstr "kalender"
 
@@ -2509,21 +2528,33 @@ msgstr "hoe het groeide"
 msgid "Nothing in the archive yet."
 msgstr "Nog niets in het archief."
 
-#: dashboard/templates/dashboard/growth.html:25 dashboard/templates/dashboard/growth.html:44
+#: dashboard/templates/dashboard/growth.html:25 dashboard/templates/dashboard/growth.html:50
 msgid "period"
 msgstr "periode"
 
 #: dashboard/templates/dashboard/growth.html:36
+msgid "added in this period"
+msgstr "toegevoegd in deze periode"
+
+#: dashboard/templates/dashboard/growth.html:42
 msgid "Click a bar to zoom in."
 msgstr "Klik op een staaf om in te zoomen."
 
-#: dashboard/templates/dashboard/growth.html:37
+#: dashboard/templates/dashboard/growth.html:42
+msgid "The numbers in the table lead to what was added."
+msgstr "De getallen in de tabel leiden naar wat er is toegevoegd."
+
+#: dashboard/templates/dashboard/growth.html:43
 msgid "As you may see them; people: family only. Counted from what's in the archive today, by when it was added - something deleted since is missing from earlier periods too."
 msgstr "Zoals jij ze mag zien; personen: alleen familie. Geteld vanuit wat nu in het archief staat, naar wanneer het is toegevoegd - wat sindsdien is verwijderd, ontbreekt ook in eerdere perioden."
 
-#: dashboard/templates/dashboard/growth.html:41
+#: dashboard/templates/dashboard/growth.html:47
 msgid "show as table"
 msgstr "als tabel tonen"
+
+#: dashboard/templates/dashboard/growth.html:54
+msgid "what was added"
+msgstr "wat er is toegevoegd"
 
 #: dashboard/templates/dashboard/housekeeping.html:10 dashboard/templates/dashboard/housekeeping.html:17 dashboard/templates/dashboard/housekeeping_confirm.html:9 dashboard/templates/dashboard/housekeeping_confirm.html:15 dashboard/templates/dashboard/housekeeping_section.html:11 dashboard/templates/dashboard/housekeeping_section.html:28 templates/header.html:67
 msgid "housekeeping"
@@ -2560,7 +2591,7 @@ msgid_plural "%(counter)s %(kind)ss"
 msgstr[0] "%(counter)s × %(kind)s"
 msgstr[1] "%(counter)s × %(kind)s"
 
-#: dashboard/templates/dashboard/housekeeping/life-events.html:16 events/templates/event/_event.html:33 events/templates/event/event_overview.html:44 people/templates/person/blocks/birth.html:14 people/templates/person/blocks/death.html:16
+#: dashboard/templates/dashboard/housekeeping/life-events.html:16 events/templates/event/_event.html:33 events/templates/event/event_overview.html:46 people/templates/person/blocks/birth.html:14 people/templates/person/blocks/death.html:16
 msgid "date unknown"
 msgstr "datum onbekend"
 
@@ -2794,57 +2825,57 @@ msgstr "toegevoegd per week"
 msgid "added per day"
 msgstr "toegevoegd per dag"
 
-#: dashboard/views.py:209
+#: dashboard/views.py:217
 msgid "Back on the list."
 msgstr "Terug op de lijst."
 
-#: dashboard/views.py:215
+#: dashboard/views.py:223
 msgid "Off the list - fine as it is."
 msgstr "Van de lijst - prima zo."
 
-#: dashboard/views.py:274
+#: dashboard/views.py:282
 #, python-format
 msgid "%(n)s record purged."
 msgid_plural "%(n)s records purged."
 msgstr[0] "%(n)s record definitief verwijderd."
 msgstr[1] "%(n)s records definitief verwijderd."
 
-#: dashboard/views.py:284
+#: dashboard/views.py:292
 #, python-format
 msgid "%(n)s file deleted."
 msgid_plural "%(n)s files deleted."
 msgstr[0] "%(n)s bestand verwijderd."
 msgstr[1] "%(n)s bestanden verwijderd."
 
-#: dashboard/views.py:294
+#: dashboard/views.py:302
 #, python-format
 msgid "%(n)s tag deleted."
 msgid_plural "%(n)s tags deleted."
 msgstr[0] "%(n)s tag verwijderd."
 msgstr[1] "%(n)s tags verwijderd."
 
-#: dashboard/views.py:294
+#: dashboard/views.py:302
 #, python-format
 msgid "%(n)s place deleted."
 msgid_plural "%(n)s places deleted."
 msgstr[0] "%(n)s plaats verwijderd."
 msgstr[1] "%(n)s plaatsen verwijderd."
 
-#: dashboard/views.py:298
+#: dashboard/views.py:306
 msgid "Nothing selected."
 msgstr "Niets geselecteerd."
 
-#: dashboard/views.py:367
+#: dashboard/views.py:375
 #, python-format
 msgid "%(name)s can sign in now."
 msgstr "%(name)s kan nu inloggen."
 
-#: dashboard/views.py:372
+#: dashboard/views.py:380
 #, python-format
 msgid "%(name)s was declined and removed."
 msgstr "%(name)s is afgewezen en verwijderd."
 
-#: dashboard/views.py:374
+#: dashboard/views.py:382
 #, python-format
 msgid "%(name)s isn't waiting for approval."
 msgstr "%(name)s wacht niet op goedkeuring."
@@ -3090,15 +3121,15 @@ msgstr "koppelen"
 msgid "Or search all content:"
 msgstr "Of zoek in alle stukken:"
 
-#: events/templates/event/event_overview.html:16
+#: events/templates/event/event_overview.html:17
 msgid "The history the family's lives took place in. Each also shows in the timeline of the people alive at the time."
 msgstr "De geschiedenis waarin het leven van de familie zich afspeelde. Elke gebeurtenis staat ook op de tijdlijn van wie toen leefde."
 
-#: events/templates/event/event_overview.html:16
+#: events/templates/event/event_overview.html:17
 msgid "Everything that happened, across all branches of the family."
 msgstr "Alles wat er gebeurde, in alle takken van de familie."
 
-#: events/templates/event/event_overview.html:54
+#: events/templates/event/event_overview.html:56
 msgid "no events here"
 msgstr "hier geen gebeurtenissen"
 
@@ -3133,39 +3164,39 @@ msgstr "Bewezen door “%(item)s”. De beschrijving blijft bij het stuk."
 msgid "add"
 msgstr "toevoegen"
 
-#: events/views/EventListView.py:16
+#: events/views/EventListView.py:17
 msgid "births"
 msgstr "geboortes"
 
-#: events/views/EventListView.py:17
+#: events/views/EventListView.py:18
 msgid "engagements"
 msgstr "verlovingen"
 
-#: events/views/EventListView.py:18
+#: events/views/EventListView.py:19
 msgid "marriages"
 msgstr "huwelijken"
 
-#: events/views/EventListView.py:19
+#: events/views/EventListView.py:20
 msgid "divorces"
 msgstr "scheidingen"
 
-#: events/views/EventListView.py:20
+#: events/views/EventListView.py:21
 msgid "migrations"
 msgstr "migraties"
 
-#: events/views/EventListView.py:21
+#: events/views/EventListView.py:22
 msgid "residences"
 msgstr "woonplaatsen"
 
-#: events/views/EventListView.py:22
+#: events/views/EventListView.py:23
 msgid "appointments"
 msgstr "aanstellingen"
 
-#: events/views/EventListView.py:23
+#: events/views/EventListView.py:24
 msgid "discharges"
 msgstr "ontslagen"
 
-#: events/views/EventListView.py:24
+#: events/views/EventListView.py:25
 msgid "deaths"
 msgstr "overlijdens"
 
@@ -3773,15 +3804,15 @@ msgstr "ook bekend als"
 msgid "relationships"
 msgstr "familie"
 
-#: people/templates/people/person_list.html:20 templates/navigation.html:45
+#: people/templates/people/person_list.html:21 templates/navigation.html:45
 msgid "add person"
 msgstr "persoon toevoegen"
 
-#: people/templates/people/person_list.html:25 people/templates/people/person_list.html:26
+#: people/templates/people/person_list.html:26 people/templates/people/person_list.html:27
 msgid "search by name"
 msgstr "zoek op naam"
 
-#: people/templates/people/person_list.html:33
+#: people/templates/people/person_list.html:36
 msgid "show"
 msgstr "tonen"
 

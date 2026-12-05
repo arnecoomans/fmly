@@ -28,7 +28,7 @@ class EventQuerySet(models.QuerySet):
 # In the API for the event picker (edit mode); visibility derived from the
 # people (filter_visibility below), search via api_search_q. Not the
 # description here: it's for signed-in viewers only (api_search_q).
-@api_model(search_fields=['title'])
+@api_model(search_fields=['title'], filter_fields=['date_created'])
 class Event(MentionableSourceMixin, TimestampMixin, TokenMixin, StatusMixin, OwnershipMixin, PartialDateMixin, EditableRelationsMixin,
             CommentableMixin, models.Model):
   class Kind(models.TextChoices):

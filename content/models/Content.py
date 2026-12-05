@@ -72,7 +72,7 @@ class ContentQuerySet(models.QuerySet):
     return self.filter(parent__isnull=True)
 
 
-@api_model(search_fields=['name', 'description'])
+@api_model(search_fields=['name', 'description'], filter_fields=['date_created'])
 class Content(MentionableSourceMixin, TimestampMixin, TokenMixin, SlugMixin, StatusMixin, OwnershipMixin, VisibilityMixin,
               PartialDateMixin, CommentableMixin, FavoritableMixin, EditableRelationsMixin, models.Model):
   """Everything that is uploaded - one file per row. See

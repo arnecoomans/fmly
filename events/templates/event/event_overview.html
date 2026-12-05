@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load added %}
 {% comment %}
   The events overview (events.views.EventListView): by decade, oldest
   first - historical events by default, a pill per kind (links, ?kind=),
@@ -22,10 +23,11 @@
     {% endif %}
   </header>
 
+  {% added_filter %}
   <nav class="content-grid-pills events-page__kinds" aria-label="{% translate 'kind'|capfirst %}">
     {% for value, label, count in kinds %}
       {% if count or value == kind %}
-        <a class="content-grid-pill{% if value == kind %} is-active{% endif %}" href="?kind={{ value }}"{% if value == kind %} aria-current="page"{% endif %}>{{ label|capfirst }} {{ count }}</a>
+        <a class="content-grid-pill{% if value == kind %} is-active{% endif %}" href="?kind={{ value }}{% for name, period in added_params %}&amp;{{ name }}={{ period }}{% endfor %}"{% if value == kind %} aria-current="page"{% endif %}>{{ label|capfirst }} {{ count }}</a>
       {% endif %}
     {% endfor %}
   </nav>

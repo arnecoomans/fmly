@@ -60,6 +60,7 @@ Your own record in the family, and what you've added.
 - *Everything*, *last 12 months* or *since FMLY 3.0* above the chart.
 - **Zoom in**: click a bar. Over two years the chart goes by month, from three months by week, below that by day - clicking a month shows its days. Each view has its own address, to bookmark or send.
 - Point at a period for its numbers; *show as table* lists them all.
+- **What was added**: zoomed in, *added in this period* links to the items, people and events added then; in the table each *+number* does the same for its month, week or day. The list shows the period as a chip - its × shows the whole list again; a search stays within the period.
 
 It counts as the numbers on the dashboard do - what you may see, people only family, a document with its pages once - so the last point is the number on the dashboard. Counted from what's in the archive today, by when it was added: something deleted since is missing from earlier periods too.
 

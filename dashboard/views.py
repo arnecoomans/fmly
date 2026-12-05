@@ -104,7 +104,15 @@ class GrowthView(LoginRequiredMixin, TemplateView):
       'step': data['step'],
       'step_label': {growth.MONTH: _("by month"), growth.WEEK: _("by week"), growth.DAY: _("by day")}[data['step']],
       'added_label': {growth.MONTH: _("added per month"), growth.WEEK: _("added per week"), growth.DAY: _("added per day")}[data['step']],
-      'rows': [{'label': growth.period_label(p, data['step']), 'period': p} for p in reversed(data['periods'])],
+      'rows': [
+        {'label': growth.period_label(p, data['step']), 'period': p, 'links': growth.added_links(p.start, p.end)}
+        for p in reversed(data['periods'])
+      ],
+      # Zoomed in: what was added in the whole period, each kind's list.
+      'period_added': [
+        {'series': s, 'count': sum(p.added[s.key] for p in data['periods']), 'url': links[s.key]}
+        for links in [growth.added_links(data['start'], data['end'])] for s in data['series']
+      ] if zoomed else None,
     })
     return context
 

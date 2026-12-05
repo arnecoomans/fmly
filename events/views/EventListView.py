@@ -1,6 +1,7 @@
 from collections import Counter
 
 from django.db.models import Count, Prefetch
+from django.http import QueryDict
 from django.utils.translation import gettext_lazy as _
 from django.views.generic import TemplateView
 
@@ -42,6 +43,17 @@ class EventListView(TemplateView):
     if kind not in dict(KINDS):
       kind = 'historical'
     visible = filter_accessible(Event.objects.all(), self.request)
+    # ?date_created__gte=&date_created__lt=: added in a period (core/added.py,
+    # from the archive over the years) - cmnsd's own range filter.
+    from cmnsd.api.filtering import filter_queryset
+    from cmnsd.api.registry import API_REGISTRY
+    from core.added import FROM, UNTIL, added_filter
+    period = QueryDict(mutable=True)
+    for key in (FROM, UNTIL):
+      if self.request.GET.get(key):
+        period[key] = self.request.GET[key]
+    visible, _query, _errors = filter_queryset(Event, API_REGISTRY[Event], visible, period)
+    added = added_filter(self.request)
     # Distinct events per kind: the visibility filter joins the people.
     counts = Counter(dict(
       Event.objects.filter(pk__in=visible.values('pk')).values_list('kind').annotate(n=Count('pk')).values_list('kind', 'n')
@@ -73,5 +85,6 @@ class EventListView(TemplateView):
       'decades': sorted(decades.items()),
       'undated': undated,
       'total': len(events),
+      'added_params': added['params'] if added else [],
     })
     return context

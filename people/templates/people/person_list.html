@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load added %}
 
 {% block title %}{% translate "people"|capfirst %}{% endblock %}
 
@@ -25,8 +26,10 @@
              aria-label="{% translate 'search by name'|capfirst %}" autocomplete="off">
       {# Live search sends this too, so it searches within the active filter. #}
       <input type="hidden" name="family_connection" value="{{ active_connection }}">
+      {% added_fields %}
     </form>
   </header>
+  {% added_filter %}
 
   {# Who's listed: family by default; outsiders are people relevant to the archive but not related. #}
   <nav class="person-list-connections" aria-label="{% translate 'show'|capfirst %}">

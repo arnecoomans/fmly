@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load added %}
 
 {% block title %}{% translate "photos & documents"|capfirst %}{% endblock %}
 
@@ -22,8 +23,10 @@
       <input type="search" name="{{ search_character }}" value="{{ search_query }}"
              placeholder="{% translate 'search by name or description'|capfirst %}"
              aria-label="{% translate 'search by name or description'|capfirst %}" autocomplete="off">
+      {% added_fields %}
     </form>
   </header>
+  {% added_filter %}
   <div id="content-list-results">
     {% include 'content/content_list.html' %}
   </div>
