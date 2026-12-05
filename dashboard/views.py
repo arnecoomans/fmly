@@ -69,10 +69,10 @@ class DashboardView(TemplateView):
 
 class GrowthView(LoginRequiredMixin, TemplateView):
   """dashboard/growth/ - the archive over the years (#484, dashboard/
-  growth.py): items, people and events as this viewer may see them, in
-  total and added per period. ?from=&to= (a month 2023-12 or a day
-  2023-12-04) zooms in; each period's bar is a link to it. For everyone
-  signed in."""
+  growth.py): items, people, events and transcripts as this viewer may
+  see them, in total and added per period. ?from=&to= (a month 2023-12 or
+  a day 2023-12-04) zooms in; each period's bar is a link to it. ?by=kind:
+  the items by kind. For everyone signed in."""
   template_name = 'dashboard/growth.html'
 
   def get_context_data(self, **kwargs):
@@ -80,38 +80,47 @@ class GrowthView(LoginRequiredMixin, TemplateView):
     context = super().get_context_data(**kwargs)
     get = self.request.GET
     start, end = growth.parse_bound(get.get('from')), growth.parse_bound(get.get('to'), end=True)
-    data = growth.growth(self.request, start, end)
+    by = growth.KIND if get.get('by') == growth.KIND else None
+    data = growth.growth(self.request, start, end, by=by)
     context['data'] = data
+    context['views'] = [
+      {'label': _("the archive"), 'url': '?', 'active': by is None},
+      {'label': _("items by kind"), 'url': '?by=kind', 'active': by == growth.KIND},
+    ]
     if data is None:
       return context
 
+    def address(**bounds):
+      """?... for these bounds, in the view shown (by kind stays by kind)."""
+      params = {**({'by': by} if by else {}), **{k: v for k, v in bounds.items() if v}}
+      return '?' + urlencode(params) if params else '?'
+
     def zoom_url(period):
       if data['step'] == growth.MONTH:
-        bounds = {'from': period.start.strftime('%Y-%m'), 'to': period.start.strftime('%Y-%m')}
-      else:
-        bounds = {'from': period.start.isoformat(), 'to': period.end.isoformat()}
-      return '?' + urlencode(bounds)
+        return address(**{'from': period.start.strftime('%Y-%m'), 'to': period.start.strftime('%Y-%m')})
+      return address(**{'from': period.start.isoformat(), 'to': period.end.isoformat()})
 
     zoomed = bool(start or end)
     context.update({
       'chart': growth.chart(data, zoom_url),
       'presets': [
-        {'label': label, 'url': '?' + urlencode({k: v for k, v in (('from', f), ('to', t)) if v}) if f or t else '?',
+        {'label': label, 'url': address(**{'from': f, 'to': t}),
          'active': (get.get('from', ''), get.get('to', '')) == (f, t)}
         for label, f, t in growth.presets(data['first'])
       ],
+      'by': by,
       'zoomed': zoomed,
       'step': data['step'],
       'step_label': {growth.MONTH: _("by month"), growth.WEEK: _("by week"), growth.DAY: _("by day")}[data['step']],
       'added_label': {growth.MONTH: _("added per month"), growth.WEEK: _("added per week"), growth.DAY: _("added per day")}[data['step']],
       'rows': [
-        {'label': growth.period_label(p, data['step']), 'period': p, 'links': growth.added_links(p.start, p.end)}
-        for p in reversed(data['periods'])
+        {'label': growth.period_label(p, data['step']), 'period': p, 'links': growth.added_links(p.start, p.end, by)}
+        for p in data['periods']
       ],
       # Zoomed in: what was added in the whole period, each kind's list.
       'period_added': [
         {'series': s, 'count': sum(p.added[s.key] for p in data['periods']), 'url': links.get(s.key)}
-        for links in [growth.added_links(data['start'], data['end'])] for s in data['series']
+        for links in [growth.added_links(data['start'], data['end'], by)] for s in data['series']
       ] if zoomed else None,
     })
     return context

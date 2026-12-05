@@ -22,6 +22,9 @@
   {% if not data %}
     <p>{% translate "Nothing in the archive yet." %}</p>
   {% else %}
+    <nav class="content-grid-pills growth__views" aria-label="{% translate 'show'|capfirst %}">
+      {% for view in views %}<a class="content-grid-pill{% if view.active %} is-active{% endif %}" href="{{ view.url }}"{% if view.active %} aria-current="page"{% endif %}>{{ view.label|capfirst }}</a>{% endfor %}
+    </nav>
     <nav class="content-grid-pills growth__presets" aria-label="{% translate 'period'|capfirst %}">
       {% for preset in presets %}<a class="content-grid-pill{% if preset.active %} is-active{% endif %}" href="{{ preset.url }}"{% if preset.active %} aria-current="page"{% endif %}>{{ preset.label|capfirst }}</a>{% endfor %}
     </nav>
@@ -40,7 +43,7 @@
 
     <p class="growth__caption">
       {% if step != 'day' %}{% translate "Click a bar to zoom in." %}{% endif %} {% translate "The numbers in the table lead to what was added." %}
-      {% translate "As you may see them; people: family only. Counted from what's in the archive today, by when it was added - something deleted since is missing from earlier periods too." %}
+      {% if by == 'kind' %}{% translate "Photos and artworks together, recordings and objects as other items." %} {% endif %}{% translate "As you may see them; people: family only. Counted from what's in the archive today, by when it was added - something deleted since is missing from earlier periods too." %}
     </p>
 
     <details class="growth__table">

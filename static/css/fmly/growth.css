@@ -4,6 +4,7 @@
  * (dashboard/growth.py SERIES), text, grid and axes in the site's ink.
  */
 
+.growth__views { margin-bottom: var(--space-2); }
 .growth__presets { margin-bottom: var(--space-3); }
 
 .growth__legend {

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FMLY\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 09:25+0100\n"
+"POT-Creation-Date: 2026-12-05 09:33+0100\n"
 "PO-Revision-Date: 2026-10-31 12:00+0100\n"
 "Last-Translator: Arne Coomans\n"
 "Language-Team: Dutch\n"
@@ -55,9 +55,7 @@ msgstr "Kies de datum of de plaatsen."
 msgid "name"
 msgstr "naam"
 
-#: content/forms.py:29 content/templates/content/blocks/description.html:10
-#: content/templates/content/blocks/description.html:15 core/forms.py:148
-#: events/forms.py:100 events/forms.py:190 places/forms.py:37
+#: content/forms.py:29 content/templates/content/blocks/description.html:10 content/templates/content/blocks/description.html:15 core/forms.py:148 events/forms.py:100 events/forms.py:190 places/forms.py:37
 msgid "description"
 msgstr "beschrijving"
 
@@ -73,9 +71,7 @@ msgstr "hoe zeker"
 msgid "day"
 msgstr "dag"
 
-#: content/forms.py:42 events/forms.py:20
-#: events/templates/event/event_calendar.html:26 notes/forms.py:51
-#: people/forms.py:70
+#: content/forms.py:42 events/forms.py:20 events/templates/event/event_calendar.html:26 notes/forms.py:51 people/forms.py:70
 msgid "month"
 msgstr "maand"
 
@@ -95,10 +91,7 @@ msgstr "uitgever"
 msgid "Thumbnail"
 msgstr "Miniatuur"
 
-#: content/forms.py:142 core/forms.py:139
-#: core/templates/comment/comment.html:36
-#: core/templates/comment/comment.html:40 core/templates/comment/thread.html:26
-#: notes/forms.py:97 people/forms.py:269 people/forms.py:294
+#: content/forms.py:142 core/forms.py:139 core/templates/comment/comment.html:36 core/templates/comment/comment.html:40 core/templates/comment/thread.html:26 notes/forms.py:97 people/forms.py:269 people/forms.py:294
 msgid "visible to"
 msgstr "zichtbaar voor"
 
@@ -114,9 +107,7 @@ msgstr "Waarom wordt dit stuk ingetrokken? Alleen beheerders zien het tot het he
 msgid "Made by hand: a painting, drawing, miniature, silhouette, engraving."
 msgstr "Met de hand gemaakt: een schilderij, tekening, miniatuur, silhouet, gravure."
 
-#: content/forms.py:174 dashboard/templates/dashboard/loose_end.html:25
-#: events/forms.py:25 events/templates/event/event_overview.html:27
-#: notes/forms.py:73
+#: content/forms.py:174 dashboard/templates/dashboard/loose_end.html:25 events/forms.py:25 events/templates/event/event_overview.html:27 notes/forms.py:73
 msgid "kind"
 msgstr "soort"
 
@@ -156,8 +147,7 @@ msgstr "Tussen twee mensen, of iemand en een organisatie: een brief, ansichtkaar
 msgid "kind of document"
 msgstr "soort document"
 
-#: content/forms.py:236 content/forms.py:255
-#: content/templates/content/content_detail.html:206 core/forms.py:283
+#: content/forms.py:236 content/forms.py:255 content/templates/content/content_detail.html:206 core/forms.py:283
 msgid "language"
 msgstr "taal"
 
@@ -173,8 +163,7 @@ msgstr "hoe het gemaakt is"
 msgid "transcription incomplete"
 msgstr "transcriptie onvolledig"
 
-#: content/forms.py:256 content/templates/content/transcribe.html:105
-#: notes/forms.py:30
+#: content/forms.py:256 content/templates/content/transcribe.html:105 notes/forms.py:30
 msgid "text"
 msgstr "tekst"
 
@@ -226,25 +215,15 @@ msgstr "Japans"
 msgid "Chinese"
 msgstr "Chinees"
 
-#: content/languages.py:21 content/models/details.py:16
-#: content/models/details.py:38 events/models.py:55
-#: events/views/EventListView.py:26 people/models/Person.py:33
-#: people/models/PersonRelations.py:9
+#: content/languages.py:21 content/models/details.py:16 content/models/details.py:38 events/models.py:55 events/views/EventListView.py:26 people/models/Person.py:33 people/models/PersonRelations.py:9
 msgid "other"
 msgstr "anders"
 
-#: content/models/Content.py:87 content/templates/content/blocks/date.html:10
-#: content/templates/content/blocks/isbn.html:6
-#: content/templates/content/blocks/publication.html:7
-#: content/templates/content/blocks/source.html:7 events/forms.py:156
-#: events/templates/event/blocks/date.html:7
-#: notes/templates/note/blocks/date.html:8 people/forms.py:62
-#: people/models/Person.py:34
+#: content/models/Content.py:87 content/templates/content/blocks/date.html:10 content/templates/content/blocks/isbn.html:6 content/templates/content/blocks/publication.html:7 content/templates/content/blocks/source.html:7 events/forms.py:156 events/templates/event/blocks/date.html:7 notes/templates/note/blocks/date.html:8 people/forms.py:62 people/models/Person.py:34
 msgid "unknown"
 msgstr "onbekend"
 
-#: content/models/Content.py:88 people/forms.py:187
-#: people/templates/person/forms/portrait.html:20
+#: content/models/Content.py:88 people/forms.py:187 people/templates/person/forms/portrait.html:20
 msgid "photo"
 msgstr "foto"
 
@@ -280,15 +259,7 @@ msgstr "De naam waarmee het bestand binnenkwam"
 msgid "Where this came from: a person, archive or URL"
 msgstr "Waar dit vandaan komt: een persoon, archief of webadres"
 
-#: content/models/Content.py:223 content/models/Content.py:224
-#: content/templates/content/favorites.html:18
-#: content/templates/content/inbox.html:18
-#: content/templates/content/upload.html:15 core/search.py:50
-#: core/templates/tag/tag_detail.html:64 dashboard/housekeeping.py:283
-#: dashboard/templates/dashboard/loose_end.html:32
-#: notes/templates/note/_links.html:11
-#: people/templates/people/person_detail.html:112
-#: places/templates/place/place_detail.html:68
+#: content/models/Content.py:223 content/models/Content.py:224 content/templates/content/favorites.html:18 content/templates/content/inbox.html:18 content/templates/content/upload.html:15 core/search.py:50 core/templates/tag/tag_detail.html:64 dashboard/housekeeping.py:283 dashboard/templates/dashboard/loose_end.html:32 notes/templates/note/_links.html:11 people/templates/people/person_detail.html:112 places/templates/place/place_detail.html:68
 msgid "content"
 msgstr "stuk"
 
@@ -349,9 +320,7 @@ msgstr "eigenaar"
 msgid "original"
 msgstr "origineel"
 
-#: content/models/Transcript.py:26
-#: content/templates/content/content_detail.html:119
-#: content/templates/content/transcribe.html:28
+#: content/models/Transcript.py:26 content/templates/content/content_detail.html:119 content/templates/content/transcribe.html:28
 msgid "translation"
 msgstr "vertaling"
 
@@ -395,8 +364,7 @@ msgstr "groep"
 msgid "candid"
 msgstr "spontaan"
 
-#: content/models/details.py:15 events/models.py:54
-#: events/views/EventListView.py:15
+#: content/models/details.py:15 events/models.py:54 events/views/EventListView.py:15
 msgid "historical"
 msgstr "historisch"
 
@@ -585,11 +553,7 @@ msgstr "%(name)s is aangewezen."
 msgid "file not available yet"
 msgstr "bestand nog niet beschikbaar"
 
-#: content/templates/content/_content_grid.html:21
-#: content/templates/content/_content_grid.html:28 core/views.py:28
-#: dashboard/templates/dashboard/dashboard.html:172 dashboard/views.py:183
-#: events/views/EventListView.py:16 notes/templates/note/note_overview.html:24
-#: people/views/PersonListView.py:25
+#: content/templates/content/_content_grid.html:21 content/templates/content/_content_grid.html:28 core/views.py:28 dashboard/templates/dashboard/dashboard.html:172 dashboard/views.py:192 events/views/EventListView.py:16 notes/templates/note/note_overview.html:24 people/views/PersonListView.py:25
 msgid "all"
 msgstr "alle"
 
@@ -597,8 +561,7 @@ msgstr "alle"
 msgid "any role"
 msgstr "elke rol"
 
-#: content/templates/content/_content_grid.html:46
-#: dashboard/templates/dashboard/dashboard.html:75
+#: content/templates/content/_content_grid.html:46 dashboard/templates/dashboard/dashboard.html:75
 msgid "recently added"
 msgstr "onlangs toegevoegd"
 
@@ -610,8 +573,7 @@ msgstr "chronologisch"
 msgid "most favorited first"
 msgstr "meeste favorieten eerst"
 
-#: content/templates/content/_content_grid.html:48
-#: core/templates/favorite/heart.html:19
+#: content/templates/content/_content_grid.html:48 core/templates/favorite/heart.html:19
 msgid "favorites"
 msgstr "favorieten"
 
@@ -653,13 +615,11 @@ msgid_plural "%(counter)s files: the item and its parts"
 msgstr[0] "%(counter)s bestand: het stuk en zijn delen"
 msgstr[1] "%(counter)s bestanden: het stuk en zijn delen"
 
-#: content/templates/content/_parts_edit.html:27
-#: content/templates/content/_parts_edit.html:29
+#: content/templates/content/_parts_edit.html:27 content/templates/content/_parts_edit.html:29
 msgid "variant of the whole"
 msgstr "variant van het geheel"
 
-#: content/templates/content/_parts_edit.html:27
-#: dashboard/templates/dashboard/housekeeping_confirm.html:27
+#: content/templates/content/_parts_edit.html:27 dashboard/templates/dashboard/housekeeping_confirm.html:27
 msgid "part"
 msgstr "deel"
 
@@ -733,8 +693,7 @@ msgstr "Hoe ze bij dit stuk horen"
 msgid "no role"
 msgstr "geen rol"
 
-#: content/templates/content/_person_role_form.html:13 core/admin.py:96
-#: people/templates/person/_relative_suggestions.html:10
+#: content/templates/content/_person_role_form.html:13 core/admin.py:96 people/templates/person/_relative_suggestions.html:10
 msgid "suggested"
 msgstr "voorgesteld"
 
@@ -745,19 +704,11 @@ msgid_plural "transcribed on %(counter)s pages"
 msgstr[0] "getranscribeerd op %(counter)s pagina"
 msgstr[1] "getranscribeerd op %(counter)s pagina's"
 
-#: content/templates/content/_transcript_badge.html:10
-#: content/templates/content/content_detail.html:95
-#: content/templates/content/content_detail.html:101
-#: content/templates/content/content_detail.html:111
+#: content/templates/content/_transcript_badge.html:10 content/templates/content/content_detail.html:95 content/templates/content/content_detail.html:101 content/templates/content/content_detail.html:111
 msgid "transcript"
 msgstr "transcriptie"
 
-#: content/templates/content/_transcript_badge.html:10
-#: content/templates/content/children/transcripts.html:12
-#: content/templates/content/content_detail.html:130
-#: content/templates/content/transcribe.html:28
-#: content/templates/content/transcribe.html:61
-#: dashboard/templates/dashboard/loose_end.html:42
+#: content/templates/content/_transcript_badge.html:10 content/templates/content/children/transcripts.html:12 content/templates/content/content_detail.html:130 content/templates/content/transcribe.html:28 content/templates/content/transcribe.html:61 dashboard/templates/dashboard/loose_end.html:42
 msgid "incomplete"
 msgstr "onvolledig"
 
@@ -765,9 +716,7 @@ msgstr "onvolledig"
 msgid "has a transcript"
 msgstr "heeft een transcriptie"
 
-#: content/templates/content/_upload_for.html:22
-#: content/templates/content/upload.html:23
-#: dashboard/templates/dashboard/dashboard.html:147
+#: content/templates/content/_upload_for.html:22 content/templates/content/upload.html:23 dashboard/templates/dashboard/dashboard.html:147
 msgid "Sending…"
 msgstr "Versturen…"
 
@@ -775,9 +724,7 @@ msgstr "Versturen…"
 msgid "Open"
 msgstr "Openen"
 
-#: content/templates/content/_upload_for.html:23
-#: content/templates/content/upload.html:24
-#: dashboard/templates/dashboard/dashboard.html:148
+#: content/templates/content/_upload_for.html:23 content/templates/content/upload.html:24 dashboard/templates/dashboard/dashboard.html:148
 msgid "Already in the archive:"
 msgstr "Al in het archief:"
 
@@ -793,20 +740,15 @@ msgstr "Al in het archief - gekoppeld als bewijs:"
 msgid "Already in the archive - linked:"
 msgstr "Al in het archief - gekoppeld:"
 
-#: content/templates/content/_upload_for.html:25
-#: dashboard/templates/dashboard/dashboard.html:149
+#: content/templates/content/_upload_for.html:25 dashboard/templates/dashboard/dashboard.html:149
 msgid "Already in the archive (deleted)."
 msgstr "Al in het archief (verwijderd)."
 
-#: content/templates/content/_upload_for.html:26
-#: content/templates/content/upload.html:26
-#: dashboard/templates/dashboard/dashboard.html:150
+#: content/templates/content/_upload_for.html:26 content/templates/content/upload.html:26 dashboard/templates/dashboard/dashboard.html:150
 msgid "Too large for the server."
 msgstr "Te groot voor de server."
 
-#: content/templates/content/_upload_for.html:26
-#: content/templates/content/upload.html:26
-#: dashboard/templates/dashboard/dashboard.html:150
+#: content/templates/content/_upload_for.html:26 content/templates/content/upload.html:26 dashboard/templates/dashboard/dashboard.html:150
 msgid "Not added"
 msgstr "Niet toegevoegd"
 
@@ -824,9 +766,7 @@ msgstr "Bewijs toevoegen voor deze gebeurtenis: sleep bestanden hierheen, of"
 msgid "Add content for %(name)s: drop files here, or"
 msgstr "Stukken toevoegen voor %(name)s: sleep bestanden hierheen, of"
 
-#: content/templates/content/_upload_for.html:29
-#: content/templates/content/upload.html:30
-#: dashboard/templates/dashboard/dashboard.html:152
+#: content/templates/content/_upload_for.html:29 content/templates/content/upload.html:30 dashboard/templates/dashboard/dashboard.html:152
 msgid "choose files"
 msgstr "kies bestanden"
 
@@ -864,8 +804,7 @@ msgstr "wie is wie"
 msgid "the photo only"
 msgstr "alleen de foto"
 
-#: content/templates/content/_who_is_where.html:30
-#: people/templates/people/_person_row.html:93
+#: content/templates/content/_who_is_where.html:30 people/templates/people/_person_row.html:93
 msgid "Pointed out on this photo"
 msgstr "Aangewezen op deze foto"
 
@@ -896,9 +835,7 @@ msgstr "als portret gebruiken"
 msgid "remove %(name)s's frame"
 msgstr "kader van %(name)s verwijderen"
 
-#: content/templates/content/_who_is_where.html:46 core/forms.py:50
-#: events/forms.py:156 events/forms.py:165 events/forms.py:176
-#: people/forms.py:62 places/forms.py:52
+#: content/templates/content/_who_is_where.html:46 core/forms.py:50 events/forms.py:156 events/forms.py:165 events/forms.py:176 people/forms.py:62 places/forms.py:52
 msgid "remove"
 msgstr "verwijderen"
 
@@ -906,26 +843,19 @@ msgstr "verwijderen"
 msgid "published"
 msgstr "gepubliceerd"
 
-#: content/templates/content/blocks/date.html:9
-#: events/templates/event/blocks/date.html:6
-#: notes/templates/note/blocks/date.html:7
+#: content/templates/content/blocks/date.html:9 events/templates/event/blocks/date.html:6 notes/templates/note/blocks/date.html:7
 msgid "date"
 msgstr "datum"
 
-#: content/templates/content/blocks/description.html:16
-#: core/templates/tag/blocks/description.html:8
-#: events/templates/event/blocks/description.html:12
-#: places/templates/place/blocks/description.html:9
+#: content/templates/content/blocks/description.html:16 core/templates/tag/blocks/description.html:8 events/templates/event/blocks/description.html:12 places/templates/place/blocks/description.html:9
 msgid "No description yet."
 msgstr "Nog geen beschrijving."
 
-#: content/templates/content/blocks/thumbnail.html:7
-#: content/templates/content/content_detail.html:247
+#: content/templates/content/blocks/thumbnail.html:7 content/templates/content/content_detail.html:247
 msgid "thumbnail"
 msgstr "miniatuur"
 
-#: content/templates/content/blocks/thumbnail.html:8
-#: content/templates/content/forms/thumbnail.html:31
+#: content/templates/content/blocks/thumbnail.html:8 content/templates/content/forms/thumbnail.html:31
 msgid "automatic"
 msgstr "automatisch"
 
@@ -937,52 +867,35 @@ msgstr "het bestand van dit stuk is nog niet beschikbaar"
 msgid "view larger"
 msgstr "groter bekijken"
 
-#: content/templates/content/content_detail.html:42
-#: content/templates/content/transcribe.html:87
+#: content/templates/content/content_detail.html:42 content/templates/content/transcribe.html:87
 msgid "close"
 msgstr "sluiten"
 
-#: content/templates/content/content_detail.html:42
-#: content/templates/content/content_detail.html:272
+#: content/templates/content/content_detail.html:42 content/templates/content/content_detail.html:272
 msgid "open original"
 msgstr "origineel openen"
 
-#: content/templates/content/content_detail.html:43
-#: content/templates/content/content_detail.html:54
-#: content/templates/content/content_detail.html:193
-#: events/templates/event/_item.html:26
+#: content/templates/content/content_detail.html:43 content/templates/content/content_detail.html:54 content/templates/content/content_detail.html:193 events/templates/event/_item.html:26
 msgid "previous"
 msgstr "vorige"
 
-#: content/templates/content/content_detail.html:43
-#: content/templates/content/content_detail.html:60
-#: content/templates/content/content_detail.html:194
-#: events/templates/event/_item.html:28
+#: content/templates/content/content_detail.html:43 content/templates/content/content_detail.html:60 content/templates/content/content_detail.html:194 events/templates/event/_item.html:28
 msgid "next"
 msgstr "volgende"
 
-#: content/templates/content/content_detail.html:44
-#: content/templates/content/forms/thumbnail.html:21
-#: content/templates/content/transcribe.html:68
-#: people/templates/person/forms/portrait.html:37
+#: content/templates/content/content_detail.html:44 content/templates/content/forms/thumbnail.html:21 content/templates/content/transcribe.html:68 people/templates/person/forms/portrait.html:37
 msgid "zoom in"
 msgstr "inzoomen"
 
-#: content/templates/content/content_detail.html:44
-#: content/templates/content/forms/thumbnail.html:22
-#: content/templates/content/transcribe.html:69
-#: people/templates/person/forms/portrait.html:38
+#: content/templates/content/content_detail.html:44 content/templates/content/forms/thumbnail.html:22 content/templates/content/transcribe.html:69 people/templates/person/forms/portrait.html:38
 msgid "zoom out"
 msgstr "uitzoomen"
 
-#: content/templates/content/content_detail.html:45
-#: content/templates/content/forms/thumbnail.html:23
+#: content/templates/content/content_detail.html:45 content/templates/content/forms/thumbnail.html:23
 msgid "whole image"
 msgstr "hele afbeelding"
 
-#: content/templates/content/content_detail.html:45
-#: content/templates/content/forms/thumbnail.html:24
-#: people/templates/person/forms/portrait.html:40
+#: content/templates/content/content_detail.html:45 content/templates/content/forms/thumbnail.html:24 people/templates/person/forms/portrait.html:40
 msgid "turn a quarter"
 msgstr "kwartslag draaien"
 
@@ -994,20 +907,15 @@ msgstr "pagina openen"
 msgid "download"
 msgstr "downloaden"
 
-#: content/templates/content/content_detail.html:103
-#: content/templates/content/content_detail.html:114
-#: content/templates/content/transcribe.html:15
+#: content/templates/content/content_detail.html:103 content/templates/content/content_detail.html:114 content/templates/content/transcribe.html:15
 msgid "transcribe"
 msgstr "transcriberen"
 
-#: content/templates/content/content_detail.html:134
-#: events/templates/event/_event.html:45
-#: people/templates/person/fields/biography.html:9
+#: content/templates/content/content_detail.html:134 events/templates/event/_event.html:45 people/templates/person/fields/biography.html:9
 msgid "read more"
 msgstr "lees meer"
 
-#: content/templates/content/content_detail.html:134
-#: people/templates/person/fields/biography.html:10
+#: content/templates/content/content_detail.html:134 people/templates/person/fields/biography.html:10
 msgid "read less"
 msgstr "lees minder"
 
@@ -1015,17 +923,11 @@ msgstr "lees minder"
 msgid "No transcript yet."
 msgstr "Nog geen transcriptie."
 
-#: content/templates/content/content_detail.html:158
-#: core/templates/tag/tag.html:12 core/templates/tag/tag_detail.html:28
-#: core/templates/tag/tag_overview.html:23
-#: notes/templates/note/note_detail.html:21
-#: people/templates/people/_person_row.html:102
-#: people/templates/people/person_detail.html:48
+#: content/templates/content/content_detail.html:158 core/templates/tag/tag.html:12 core/templates/tag/tag_detail.html:28 core/templates/tag/tag_overview.html:23 notes/templates/note/note_detail.html:21 people/templates/people/_person_row.html:102 people/templates/people/person_detail.html:48
 msgid "not published"
 msgstr "niet gepubliceerd"
 
-#: content/templates/content/content_detail.html:164
-#: dashboard/templates/dashboard/housekeeping/mentions.html:14
+#: content/templates/content/content_detail.html:164 dashboard/templates/dashboard/housekeeping/mentions.html:14
 msgid "deleted"
 msgstr "verwijderd"
 
@@ -1037,10 +939,7 @@ msgstr "Voor iedereen verborgen; beheerders zien het. Verwijder het definitief b
 msgid "A draft in your inbox - publish it when it's described."
 msgstr "Een concept in je inbox - publiceer het als het beschreven is."
 
-#: content/templates/content/content_detail.html:169
-#: content/templates/content/inbox.html:12
-#: content/templates/content/inbox.html:19
-#: content/templates/content/upload.html:19 templates/navigation.html:46
+#: content/templates/content/content_detail.html:169 content/templates/content/inbox.html:12 content/templates/content/inbox.html:19 content/templates/content/upload.html:19 templates/navigation.html:46
 msgid "inbox"
 msgstr "inbox"
 
@@ -1053,14 +952,11 @@ msgstr "volgende in inbox"
 msgid "Part %(index)s of %(count)s"
 msgstr "Deel %(index)s van %(count)s"
 
-#: content/templates/content/content_detail.html:190
-#: content/templates/content/inbox.html:38
+#: content/templates/content/content_detail.html:190 content/templates/content/inbox.html:38
 msgid "part of"
 msgstr "deel van"
 
-#: content/templates/content/content_detail.html:214
-#: content/templates/content/content_detail.html:222
-#: content/templatetags/content_tags.py:271
+#: content/templates/content/content_detail.html:214 content/templates/content/content_detail.html:222 content/templatetags/content_tags.py:271
 msgid "author"
 msgstr "auteur"
 
@@ -1068,41 +964,23 @@ msgstr "auteur"
 msgid "link an author"
 msgstr "auteur koppelen"
 
-#: content/templates/content/content_detail.html:217
-#: content/templates/content/content_detail.html:295
-#: events/templates/event/event_detail.html:37
-#: notes/templates/note/_links.html:8
-#: people/templates/people/person_create.html:8
-#: people/templates/people/person_create.html:15
-#: people/templates/person/_relative_picker.html:26
+#: content/templates/content/content_detail.html:217 content/templates/content/content_detail.html:295 events/templates/event/event_detail.html:37 notes/templates/note/_links.html:8 people/templates/people/person_create.html:8 people/templates/people/person_create.html:15 people/templates/person/_relative_picker.html:26
 msgid "new person"
 msgstr "nieuwe persoon"
 
-#: content/templates/content/content_detail.html:231 core/search.py:53
-#: dashboard/housekeeping.py:270 dashboard/housekeeping.py:284
-#: dashboard/templates/dashboard/dashboard.html:195
-#: events/templates/event/event_detail.html:46
-#: notes/templates/note/_links.html:15
-#: places/templates/place/blocks/parent.html:9
-#: places/templates/place/place_overview.html:11
-#: places/templates/place/place_overview.html:17 templates/navigation.html:36
+#: content/templates/content/content_detail.html:231 core/search.py:53 dashboard/housekeeping.py:270 dashboard/housekeeping.py:284 dashboard/templates/dashboard/dashboard.html:195 events/templates/event/event_detail.html:46 notes/templates/note/_links.html:15 places/templates/place/blocks/parent.html:9 places/templates/place/place_overview.html:11 places/templates/place/place_overview.html:17 templates/navigation.html:36
 msgid "places"
 msgstr "plaatsen"
 
-#: content/templates/content/content_detail.html:235
-#: events/templates/event/event_detail.html:49
-#: notes/templates/note/_links.html:14
+#: content/templates/content/content_detail.html:235 events/templates/event/event_detail.html:49 notes/templates/note/_links.html:14
 msgid "add a place"
 msgstr "plaats toevoegen"
 
-#: content/templates/content/content_detail.html:253
-#: content/templates/content/inbox.html:39
+#: content/templates/content/content_detail.html:253 content/templates/content/inbox.html:39
 msgid "added"
 msgstr "toegevoegd"
 
-#: content/templates/content/content_detail.html:265
-#: notes/templates/note/_links.html:16
-#: people/templates/person/functions/get_tags.html:15
+#: content/templates/content/content_detail.html:265 notes/templates/note/_links.html:16 people/templates/person/functions/get_tags.html:15
 msgid "add a tag"
 msgstr "tag toevoegen"
 
@@ -1110,50 +988,23 @@ msgstr "tag toevoegen"
 msgid "parts"
 msgstr "delen"
 
-#: content/templates/content/content_detail.html:288
-#: content/templates/content/inbox.html:55 core/search.py:49
-#: core/templates/tag/tag_detail.html:53 dashboard/growth.py:36
-#: dashboard/housekeeping.py:269 dashboard/housekeeping.py:281
-#: dashboard/templates/dashboard/dashboard.html:192
-#: dashboard/templates/dashboard/loose_end.html:31
-#: events/templates/event/event_detail.html:32
-#: notes/templates/note/_links.html:9
-#: people/templates/people/person_create.html:14
-#: people/templates/people/person_list.html:4
-#: people/templates/people/person_list.html:20 templates/navigation.html:27
+#: content/templates/content/content_detail.html:288 content/templates/content/inbox.html:55 core/search.py:49 core/templates/tag/tag_detail.html:53 dashboard/growth.py:36 dashboard/housekeeping.py:269 dashboard/housekeeping.py:281 dashboard/templates/dashboard/dashboard.html:192 dashboard/templates/dashboard/loose_end.html:31 events/templates/event/event_detail.html:32 notes/templates/note/_links.html:9 people/templates/people/person_create.html:14 people/templates/people/person_list.html:4 people/templates/people/person_list.html:20 templates/navigation.html:27
 msgid "people"
 msgstr "personen"
 
-#: content/templates/content/content_detail.html:294
-#: events/templates/event/event_detail.html:37
-#: notes/templates/note/_links.html:8
+#: content/templates/content/content_detail.html:294 events/templates/event/event_detail.html:37 notes/templates/note/_links.html:8
 msgid "add a person"
 msgstr "persoon toevoegen"
 
-#: content/templates/content/content_detail.html:310
-#: content/templates/content/inbox.html:62 core/search.py:51
-#: dashboard/growth.py:37 dashboard/housekeeping.py:282
-#: dashboard/templates/dashboard/dashboard.html:194
-#: events/templates/event/event_calendar.html:16
-#: events/templates/event/event_detail.html:17
-#: events/templates/event/event_overview.html:10
-#: events/templates/event/event_overview.html:16
-#: notes/templates/note/_links.html:13
-#: people/templates/people/person_detail.html:118
-#: places/templates/place/place_detail.html:58 templates/navigation.html:33
+#: content/templates/content/content_detail.html:310 content/templates/content/inbox.html:62 core/search.py:51 dashboard/growth.py:37 dashboard/housekeeping.py:282 dashboard/templates/dashboard/dashboard.html:194 events/templates/event/event_calendar.html:16 events/templates/event/event_detail.html:17 events/templates/event/event_overview.html:10 events/templates/event/event_overview.html:16 notes/templates/note/_links.html:13 people/templates/people/person_detail.html:118 places/templates/place/place_detail.html:58 templates/navigation.html:33
 msgid "events"
 msgstr "gebeurtenissen"
 
-#: content/templates/content/content_detail.html:316
-#: notes/templates/note/_links.html:12
-#: people/templates/person/functions/get_visible_events.html:34
+#: content/templates/content/content_detail.html:316 notes/templates/note/_links.html:12 people/templates/person/functions/get_visible_events.html:34
 msgid "add an event"
 msgstr "gebeurtenis toevoegen"
 
-#: content/templates/content/content_detail.html:317
-#: events/templates/event/event_overview.html:22
-#: notes/templates/note/_links.html:12
-#: people/templates/person/functions/get_visible_events.html:34
+#: content/templates/content/content_detail.html:317 events/templates/event/event_overview.html:22 notes/templates/note/_links.html:12 people/templates/person/functions/get_visible_events.html:34
 msgid "new event"
 msgstr "nieuwe gebeurtenis"
 
@@ -1161,18 +1012,14 @@ msgstr "nieuwe gebeurtenis"
 msgid "make an event from this item"
 msgstr "maak een gebeurtenis van dit stuk"
 
-#: content/templates/content/content_list.html:14
-#: core/templates/tag/_count.html:6 core/templates/tag/tag_detail.html:39
-#: events/templates/event/_event.html:49 places/templates/place/_count.html:5
-#: places/templates/place/place_detail.html:31
+#: content/templates/content/content_list.html:14 core/templates/tag/_count.html:6 core/templates/tag/tag_detail.html:39 events/templates/event/_event.html:49 places/templates/place/_count.html:5 places/templates/place/place_detail.html:31
 #, python-format
 msgid "%(counter)s item"
 msgid_plural "%(counter)s items"
 msgstr[0] "%(counter)s stuk"
 msgstr[1] "%(counter)s stukken"
 
-#: content/templates/content/content_list.html:19
-#: core/templates/search/_results.html:27
+#: content/templates/content/content_list.html:19 core/templates/search/_results.html:27
 msgid "nothing matches"
 msgstr "niets gevonden"
 
@@ -1184,9 +1031,7 @@ msgstr "nog niets te zien"
 msgid "Most of this archive is visible to signed-in family and community members. Sign in to see it."
 msgstr "Het meeste in dit archief is zichtbaar voor ingelogde familie en leden. Log in om het te zien."
 
-#: content/templates/content/content_list.html:26
-#: dashboard/templates/dashboard/dashboard.html:26
-#: people/templates/person/person_list.html:56 templates/header.html:100
+#: content/templates/content/content_list.html:26 dashboard/templates/dashboard/dashboard.html:26 people/templates/person/person_list.html:56 templates/header.html:100
 msgid "sign in"
 msgstr "inloggen"
 
@@ -1194,23 +1039,15 @@ msgstr "inloggen"
 msgid "no content yet"
 msgstr "nog geen stukken"
 
-#: content/templates/content/content_list_page.html:4
-#: content/templates/content/content_list_page.html:19
-#: templates/navigation.html:28
+#: content/templates/content/content_list_page.html:4 content/templates/content/content_list_page.html:19 templates/navigation.html:28
 msgid "photos & documents"
 msgstr "foto's & documenten"
 
-#: content/templates/content/content_list_page.html:20
-#: content/templates/content/inbox.html:22
-#: content/templates/content/upload.html:9
-#: content/templates/content/upload.html:16
-#: events/templates/event/event_detail.html:105
-#: notes/templates/note/_links.html:10 templates/navigation.html:44
+#: content/templates/content/content_list_page.html:20 content/templates/content/inbox.html:22 content/templates/content/upload.html:9 content/templates/content/upload.html:16 events/templates/event/event_detail.html:105 notes/templates/note/_links.html:10 templates/navigation.html:44
 msgid "add content"
 msgstr "stukken toevoegen"
 
-#: content/templates/content/content_list_page.html:25
-#: content/templates/content/content_list_page.html:26
+#: content/templates/content/content_list_page.html:25 content/templates/content/content_list_page.html:26
 msgid "search by name or description"
 msgstr "zoek op naam of beschrijving"
 
@@ -1229,9 +1066,7 @@ msgstr "meer resultaten - typ meer om te verfijnen"
 msgid "nothing found"
 msgstr "niets gevonden"
 
-#: content/templates/content/favorites.html:8
-#: content/templates/content/favorites.html:19
-#: dashboard/templates/dashboard/dashboard.html:91 templates/navigation.html:38
+#: content/templates/content/favorites.html:8 content/templates/content/favorites.html:19 dashboard/templates/dashboard/dashboard.html:91 templates/navigation.html:38
 msgid "your favorites"
 msgstr "je favorieten"
 
@@ -1246,30 +1081,15 @@ msgstr[1] "%(counter)s stukken, de laatste favoriet eerst."
 msgid "Nothing yet - the heart on an item's page adds it here."
 msgstr "Nog niets - het hartje op de pagina van een stuk zet het hier."
 
-#: content/templates/content/forms/date.html:22
-#: content/templates/content/forms/thumbnail.html:30
-#: core/templates/comment/comment.html:57
-#: core/templates/preferences/preferences.html:54
-#: notes/templates/note/forms/section.html:18
-#: people/templates/person/forms/_life_event.html:25
-#: people/templates/person/forms/portrait.html:48
+#: content/templates/content/forms/date.html:22 content/templates/content/forms/thumbnail.html:30 core/templates/comment/comment.html:57 core/templates/preferences/preferences.html:54 notes/templates/note/forms/section.html:18 people/templates/person/forms/_life_event.html:25 people/templates/person/forms/portrait.html:48
 msgid "save"
 msgstr "opslaan"
 
-#: content/templates/content/forms/date.html:23
-#: content/templates/content/forms/thumbnail.html:32
-#: dashboard/templates/dashboard/housekeeping_confirm.html:49
-#: events/templates/event/forms/new.html:87
-#: notes/templates/note/forms/section.html:19
-#: people/templates/person/forms/_life_event.html:27
-#: people/templates/person/forms/new.html:12
-#: people/templates/person/forms/portrait.html:50
+#: content/templates/content/forms/date.html:23 content/templates/content/forms/thumbnail.html:32 dashboard/templates/dashboard/housekeeping_confirm.html:49 events/templates/event/forms/new.html:87 notes/templates/note/forms/section.html:19 people/templates/person/forms/_life_event.html:27 people/templates/person/forms/new.html:12 people/templates/person/forms/portrait.html:50
 msgid "cancel"
 msgstr "annuleren"
 
-#: content/templates/content/forms/date.html:24
-#: people/templates/people/_person_create_fields.html:58
-#: people/templates/person/forms/_life_event.html:28
+#: content/templates/content/forms/date.html:24 people/templates/people/_person_create_fields.html:58 people/templates/person/forms/_life_event.html:28
 msgid "Leave unknown parts empty"
 msgstr "Laat onbekende delen leeg"
 
@@ -1356,8 +1176,7 @@ msgstr "oorspronkelijke tekst"
 msgid "Delpher text"
 msgstr "Delpher-tekst"
 
-#: content/templates/content/transcribe.html:40
-#: core/templates/comment/comment_overview.html:39
+#: content/templates/content/transcribe.html:40 core/templates/comment/comment_overview.html:39
 msgid "pages"
 msgstr "pagina's"
 
@@ -1438,8 +1257,7 @@ msgstr "Toegevoegd - openen"
 msgid "Already in the archive (deleted - it can be restored in the admin)."
 msgstr "Al in het archief (verwijderd - het kan in de beheeromgeving worden hersteld)."
 
-#: content/templates/content/upload.html:28
-#: dashboard/templates/dashboard/dashboard.html:151
+#: content/templates/content/upload.html:28 dashboard/templates/dashboard/dashboard.html:151
 msgid "Drop files here, or"
 msgstr "Sleep bestanden hierheen, of"
 
@@ -1604,9 +1422,7 @@ msgstr "sinds %(day)s"
 msgid "before %(day)s"
 msgstr "voor %(day)s"
 
-#: core/admin.py:67 core/templates/comment/_target.html:27
-#: people/models/Person.py:183 people/models/Person.py:215
-#: people/templates/person/functions/get_full_name.html:58
+#: core/admin.py:67 core/templates/comment/_target.html:27 people/models/Person.py:183 people/models/Person.py:215 people/templates/person/functions/get_full_name.html:58
 msgid "person"
 msgstr "persoon"
 
@@ -1614,19 +1430,15 @@ msgstr "persoon"
 msgid "Who this account is in the family tree. Only living people without an account yet."
 msgstr "Wie dit account is in de stamboom. Alleen levende personen die nog geen account hebben."
 
-#: core/admin.py:98 core/forms.py:283 dashboard/housekeeping.py:258
-#: people/forms.py:260 people/forms.py:294 people/models/Person.py:43
-#: people/views/PersonListView.py:24
+#: core/admin.py:98 core/forms.py:283 dashboard/housekeeping.py:258 people/forms.py:260 people/forms.py:294 people/models/Person.py:43 people/views/PersonListView.py:24
 msgid "family"
 msgstr "familie"
 
-#: core/admin.py:99 people/models/Person.py:44
-#: people/views/PersonListView.py:24
+#: core/admin.py:99 people/models/Person.py:44 people/views/PersonListView.py:24
 msgid "possibly family"
 msgstr "mogelijk familie"
 
-#: core/admin.py:100 people/views/PersonListView.py:25
-#: templates/navigation.html:40
+#: core/admin.py:100 people/views/PersonListView.py:25 templates/navigation.html:40
 msgid "outsiders"
 msgstr "buitenstaanders"
 
@@ -1848,24 +1660,11 @@ msgstr "Gebruikers die als familie gelden voor stukken die zichtbaar zijn voor '
 msgid "Show star signs on people's pages"
 msgstr "Sterrenbeelden tonen op de pagina's van personen"
 
-#: core/search.py:52 dashboard/templates/dashboard/dashboard.html:121
-#: dashboard/templates/dashboard/dashboard.html:197
-#: dashboard/templates/dashboard/loose_end.html:33 notes/apps.py:7
-#: notes/models.py:118 notes/templates/note/_notes_section.html:11
-#: notes/templates/note/note_detail.html:17
-#: notes/templates/note/note_overview.html:9
-#: notes/templates/note/note_overview.html:15 templates/navigation.html:37
+#: core/search.py:52 dashboard/templates/dashboard/dashboard.html:121 dashboard/templates/dashboard/dashboard.html:197 dashboard/templates/dashboard/loose_end.html:33 notes/apps.py:7 notes/models.py:118 notes/templates/note/_notes_section.html:11 notes/templates/note/note_detail.html:17 notes/templates/note/note_overview.html:9 notes/templates/note/note_overview.html:15 templates/navigation.html:37
 msgid "notes"
 msgstr "notities"
 
-#: core/search.py:54 core/templates/tag/blocks/parent.html:9
-#: core/templates/tag/tag_overview.html:10
-#: core/templates/tag/tag_overview.html:16
-#: dashboard/templates/dashboard/dashboard.html:198
-#: notes/templates/note/_links.html:17
-#: people/templates/person/functions/get_tags.html:11
-#: people/templates/person/functions/get_tags.html:20
-#: templates/navigation.html:35
+#: core/search.py:54 core/templates/tag/blocks/parent.html:9 core/templates/tag/tag_overview.html:10 core/templates/tag/tag_overview.html:16 dashboard/templates/dashboard/dashboard.html:198 notes/templates/note/_links.html:17 people/templates/person/functions/get_tags.html:11 people/templates/person/functions/get_tags.html:20 templates/navigation.html:35
 msgid "tags"
 msgstr "tags"
 
@@ -1877,8 +1676,7 @@ msgstr "sectie"
 msgid "That section isn't there any more - reload the page."
 msgstr "Die sectie is er niet meer - laad de pagina opnieuw."
 
-#: core/templates/comment/_target.html:33
-#: dashboard/templates/dashboard/housekeeping/linked-twice.html:21
+#: core/templates/comment/_target.html:33 dashboard/templates/dashboard/housekeeping/linked-twice.html:21
 msgid "event"
 msgstr "gebeurtenis"
 
@@ -1929,13 +1727,11 @@ msgstr "Of laat ze - wie je opmerking leest is jouw keuze."
 msgid "edited"
 msgstr "bewerkt"
 
-#: core/templates/comment/comment.html:31
-#: dashboard/templates/dashboard/housekeeping/revoked.html:31
+#: core/templates/comment/comment.html:31 dashboard/templates/dashboard/housekeeping/revoked.html:31
 msgid "hidden"
 msgstr "verborgen"
 
-#: core/templates/comment/comment.html:52
-#: dashboard/templates/dashboard/accounts.html:34 templates/header.html:35
+#: core/templates/comment/comment.html:52 dashboard/templates/dashboard/accounts.html:34 templates/header.html:35
 msgid "edit"
 msgstr "bewerken"
 
@@ -1951,11 +1747,7 @@ msgstr "tonen"
 msgid "hide"
 msgstr "verbergen"
 
-#: core/templates/comment/comment_overview.html:11
-#: core/templates/comment/comment_overview.html:16
-#: core/templates/comment/comments.html:11
-#: dashboard/templates/dashboard/dashboard.html:196
-#: people/templates/people/person_detail.html:115 templates/navigation.html:34
+#: core/templates/comment/comment_overview.html:11 core/templates/comment/comment_overview.html:16 core/templates/comment/comments.html:11 dashboard/templates/dashboard/dashboard.html:196 people/templates/people/person_detail.html:115 templates/navigation.html:34
 msgid "comments"
 msgstr "opmerkingen"
 
@@ -1971,8 +1763,7 @@ msgstr "nieuwer"
 msgid "older"
 msgstr "ouder"
 
-#: core/templates/comment/comment_overview.html:48
-#: core/templates/comment/thread.html:16
+#: core/templates/comment/comment_overview.html:48 core/templates/comment/thread.html:16
 msgid "no comments yet"
 msgstr "nog geen opmerkingen"
 
@@ -2044,8 +1835,7 @@ msgstr "beschrijving van"
 msgid "Remove the link from this text - its words stay"
 msgstr "Haal de link uit deze tekst - de woorden blijven"
 
-#: core/templates/mention/_list.html:29
-#: dashboard/templates/dashboard/housekeeping/mentions.html:23
+#: core/templates/mention/_list.html:29 dashboard/templates/dashboard/housekeeping/mentions.html:23
 msgid "remove link"
 msgstr "link weghalen"
 
@@ -2060,8 +1850,7 @@ msgstr[1] "en nog %(counter)s vermeldingen in deze tekst"
 msgid "mentioned in"
 msgstr "genoemd in"
 
-#: core/templates/preferences/preferences.html:10
-#: core/templates/preferences/preferences.html:16 templates/header.html:55
+#: core/templates/preferences/preferences.html:10 core/templates/preferences/preferences.html:16 templates/header.html:55
 msgid "preferences"
 msgstr "voorkeuren"
 
@@ -2104,9 +1893,7 @@ msgstr "typ minstens twee letters"
 msgid "Names, titles and descriptions - and the text of transcripts, biographies and notes."
 msgstr "Namen, titels en beschrijvingen - en de tekst van transcripties, levensverhalen en notities."
 
-#: core/templates/search/search.html:3 core/templates/search/search.html:14
-#: core/templates/search/search.html:20 templates/header.html:18
-#: templates/header.html:20
+#: core/templates/search/search.html:3 core/templates/search/search.html:14 core/templates/search/search.html:20 templates/header.html:18 templates/header.html:20
 msgid "search"
 msgstr "zoeken"
 
@@ -2123,8 +1910,7 @@ msgstr "Alleen %(label)s"
 msgid "search everything"
 msgstr "alles doorzoeken"
 
-#: core/templates/tag/_count.html:6 core/templates/tag/tag_detail.html:39
-#: people/templates/person/person_list.html:30
+#: core/templates/tag/_count.html:6 core/templates/tag/tag_detail.html:39 people/templates/person/person_list.html:30
 #, python-format
 msgid "%(counter)s person"
 msgid_plural "%(counter)s people"
@@ -2245,19 +2031,35 @@ msgstr "losse plaatsen (nergens onder, niets eronder)"
 msgid "items"
 msgstr "stukken"
 
-#: dashboard/growth.py:176
+#: dashboard/growth.py:54
+msgid "documents"
+msgstr "documenten"
+
+#: dashboard/growth.py:55
+msgid "photos & artworks"
+msgstr "foto's & kunstwerken"
+
+#: dashboard/growth.py:56
+msgid "books"
+msgstr "boeken"
+
+#: dashboard/growth.py:57
+msgid "other items"
+msgstr "andere stukken"
+
+#: dashboard/growth.py:211
 msgid "everything"
 msgstr "alles"
 
-#: dashboard/growth.py:176
+#: dashboard/growth.py:211
 msgid "last 12 months"
 msgstr "laatste 12 maanden"
 
-#: dashboard/growth.py:178
+#: dashboard/growth.py:213
 msgid "since FMLY 3.0"
 msgstr "sinds FMLY 3.0"
 
-#: dashboard/growth.py:232
+#: dashboard/growth.py:267
 #, python-format
 msgid "week of %(day)s"
 msgstr "week van %(day)s"
@@ -2535,8 +2337,7 @@ msgstr "inloglink sturen"
 msgid "copy login link"
 msgstr "inloglink kopiëren"
 
-#: dashboard/templates/dashboard/_account_row.html:36
-#: dashboard/templates/dashboard/accounts.html:34
+#: dashboard/templates/dashboard/_account_row.html:36 dashboard/templates/dashboard/accounts.html:34
 msgid "edit the account in the admin"
 msgstr "het account bewerken in de admin"
 
@@ -2544,8 +2345,7 @@ msgstr "het account bewerken in de admin"
 msgid "back on the list"
 msgstr "terug op de lijst"
 
-#: dashboard/templates/dashboard/_dismiss.html:15
-#: dashboard/templates/dashboard/loose_end.html:17
+#: dashboard/templates/dashboard/_dismiss.html:15 dashboard/templates/dashboard/loose_end.html:17
 msgid "fine as it is"
 msgstr "prima zo"
 
@@ -2557,9 +2357,7 @@ msgstr "waarom (optioneel)"
 msgid "off the list"
 msgstr "van de lijst"
 
-#: dashboard/templates/dashboard/_growth_chart.html:11
-#: dashboard/templates/dashboard/growth.html:8
-#: dashboard/templates/dashboard/growth.html:17
+#: dashboard/templates/dashboard/_growth_chart.html:11 dashboard/templates/dashboard/growth.html:8 dashboard/templates/dashboard/growth.html:17
 msgid "the archive over the years"
 msgstr "het archief door de jaren"
 
@@ -2582,17 +2380,11 @@ msgid_plural "%(counter)s more"
 msgstr[0] "nog %(counter)s"
 msgstr[1] "nog %(counter)s"
 
-#: dashboard/templates/dashboard/accounts.html:11
-#: dashboard/templates/dashboard/accounts.html:18
-#: dashboard/templates/dashboard/dashboard.html:172 templates/header.html:63
+#: dashboard/templates/dashboard/accounts.html:11 dashboard/templates/dashboard/accounts.html:18 dashboard/templates/dashboard/dashboard.html:172 templates/header.html:63
 msgid "accounts"
 msgstr "accounts"
 
-#: dashboard/templates/dashboard/accounts.html:17
-#: dashboard/templates/dashboard/dashboard.html:13
-#: dashboard/templates/dashboard/growth.html:16
-#: dashboard/templates/dashboard/housekeeping.html:16
-#: dashboard/templates/dashboard/loose_end.html:14 templates/navigation.html:26
+#: dashboard/templates/dashboard/accounts.html:17 dashboard/templates/dashboard/dashboard.html:13 dashboard/templates/dashboard/growth.html:16 dashboard/templates/dashboard/housekeeping.html:16 dashboard/templates/dashboard/loose_end.html:14 templates/navigation.html:26
 msgid "dashboard"
 msgstr "dashboard"
 
@@ -2654,10 +2446,7 @@ msgstr "Een nieuw account wordt gecontroleerd voordat je het kunt gebruiken."
 msgid "on this day"
 msgstr "op deze dag"
 
-#: dashboard/templates/dashboard/dashboard.html:45
-#: dashboard/templates/dashboard/dashboard.html:55
-#: events/templates/event/event_calendar.html:10
-#: events/templates/event/event_overview.html:19
+#: dashboard/templates/dashboard/dashboard.html:45 dashboard/templates/dashboard/dashboard.html:55 events/templates/event/event_calendar.html:10 events/templates/event/event_overview.html:19
 msgid "calendar"
 msgstr "kalender"
 
@@ -2743,7 +2532,7 @@ msgid_plural "in %(counter)s items"
 msgstr[0] "in %(counter)s stuk"
 msgstr[1] "in %(counter)s stukken"
 
-#: dashboard/templates/dashboard/dashboard.html:190
+#: dashboard/templates/dashboard/dashboard.html:190 dashboard/views.py:87
 msgid "the archive"
 msgstr "het archief"
 
@@ -2755,42 +2544,43 @@ msgstr "hoe het groeide"
 msgid "Nothing in the archive yet."
 msgstr "Nog niets in het archief."
 
-#: dashboard/templates/dashboard/growth.html:25
-#: dashboard/templates/dashboard/growth.html:50
+#: dashboard/templates/dashboard/growth.html:25 people/templates/people/person_list.html:36
+msgid "show"
+msgstr "tonen"
+
+#: dashboard/templates/dashboard/growth.html:28 dashboard/templates/dashboard/growth.html:53
 msgid "period"
 msgstr "periode"
 
-#: dashboard/templates/dashboard/growth.html:36
+#: dashboard/templates/dashboard/growth.html:39
 msgid "added in this period"
 msgstr "toegevoegd in deze periode"
 
-#: dashboard/templates/dashboard/growth.html:42
+#: dashboard/templates/dashboard/growth.html:45
 msgid "Click a bar to zoom in."
 msgstr "Klik op een staaf om in te zoomen."
 
-#: dashboard/templates/dashboard/growth.html:42
+#: dashboard/templates/dashboard/growth.html:45
 msgid "The numbers in the table lead to what was added."
 msgstr "De getallen in de tabel leiden naar wat er is toegevoegd."
 
-#: dashboard/templates/dashboard/growth.html:43
+#: dashboard/templates/dashboard/growth.html:46
+msgid "Photos and artworks together, recordings and objects as other items."
+msgstr "Foto's en kunstwerken samen, opnames en voorwerpen als andere stukken."
+
+#: dashboard/templates/dashboard/growth.html:46
 msgid "As you may see them; people: family only. Counted from what's in the archive today, by when it was added - something deleted since is missing from earlier periods too."
 msgstr "Zoals jij ze mag zien; personen: alleen familie. Geteld vanuit wat nu in het archief staat, naar wanneer het is toegevoegd - wat sindsdien is verwijderd, ontbreekt ook in eerdere perioden."
 
-#: dashboard/templates/dashboard/growth.html:47
+#: dashboard/templates/dashboard/growth.html:50
 msgid "show as table"
 msgstr "als tabel tonen"
 
-#: dashboard/templates/dashboard/growth.html:54
+#: dashboard/templates/dashboard/growth.html:57
 msgid "what was added"
 msgstr "wat er is toegevoegd"
 
-#: dashboard/templates/dashboard/housekeeping.html:10
-#: dashboard/templates/dashboard/housekeeping.html:17
-#: dashboard/templates/dashboard/housekeeping_confirm.html:9
-#: dashboard/templates/dashboard/housekeeping_confirm.html:15
-#: dashboard/templates/dashboard/housekeeping_section.html:11
-#: dashboard/templates/dashboard/housekeeping_section.html:28
-#: templates/header.html:67
+#: dashboard/templates/dashboard/housekeeping.html:10 dashboard/templates/dashboard/housekeeping.html:17 dashboard/templates/dashboard/housekeeping_confirm.html:9 dashboard/templates/dashboard/housekeeping_confirm.html:15 dashboard/templates/dashboard/housekeeping_section.html:11 dashboard/templates/dashboard/housekeeping_section.html:28 templates/header.html:67
 msgid "housekeeping"
 msgstr "onderhoud"
 
@@ -2802,15 +2592,11 @@ msgstr "Opslag, met het oog gecontroleerd. Verwijderen gebeurt hier definitief -
 msgid "Hidden from everyone, but still there. Purge removes it for good, with its links: an item with its file, thumbnails and parts; a person with their family relations and the events only they are in. Texts that mention it keep the words - the link then shows under mentions that lead nowhere."
 msgstr "Voor iedereen verborgen, maar nog aanwezig. Opruimen verwijdert het definitief, met de koppelingen: een stuk met het bestand, de miniaturen en de delen; een persoon met de familierelaties en de gebeurtenissen waar alleen die persoon in staat. Teksten die het noemen houden de woorden - de link staat dan onder vermeldingen die nergens heen leiden."
 
-#: dashboard/templates/dashboard/housekeeping/deleted.html:11
-#: dashboard/templates/dashboard/housekeeping/orphans.html:9
-#: dashboard/templates/dashboard/housekeeping/unused-places.html:9
-#: dashboard/templates/dashboard/housekeeping/unused-tags.html:9
+#: dashboard/templates/dashboard/housekeeping/deleted.html:11 dashboard/templates/dashboard/housekeeping/orphans.html:9 dashboard/templates/dashboard/housekeeping/unused-places.html:9 dashboard/templates/dashboard/housekeeping/unused-tags.html:9
 msgid "select all"
 msgstr "alles selecteren"
 
-#: dashboard/templates/dashboard/housekeeping/deleted.html:17
-#: dashboard/templates/dashboard/housekeeping/duplicates.html:12
+#: dashboard/templates/dashboard/housekeeping/deleted.html:17 dashboard/templates/dashboard/housekeeping/duplicates.html:12
 msgid "purge selected…"
 msgstr "selectie definitief verwijderen…"
 
@@ -2829,11 +2615,7 @@ msgid_plural "%(counter)s %(kind)ss"
 msgstr[0] "%(counter)s × %(kind)s"
 msgstr[1] "%(counter)s × %(kind)s"
 
-#: dashboard/templates/dashboard/housekeeping/life-events.html:16
-#: events/templates/event/_event.html:33
-#: events/templates/event/event_overview.html:46
-#: people/templates/person/blocks/birth.html:14
-#: people/templates/person/blocks/death.html:16
+#: dashboard/templates/dashboard/housekeeping/life-events.html:16 events/templates/event/_event.html:33 events/templates/event/event_overview.html:46 people/templates/person/blocks/birth.html:14 people/templates/person/blocks/death.html:16
 msgid "date unknown"
 msgstr "datum onbekend"
 
@@ -2873,9 +2655,7 @@ msgstr "Links in teksten naar iets dat weg, ingetrokken of verwijderd is - lezer
 msgid "gone"
 msgstr "weg"
 
-#: dashboard/templates/dashboard/housekeeping/mentions.html:14
-#: dashboard/templates/dashboard/housekeeping/revoked.html:32
-#: dashboard/templates/dashboard/housekeeping/revoked.html:35
+#: dashboard/templates/dashboard/housekeeping/mentions.html:14 dashboard/templates/dashboard/housekeeping/revoked.html:32 dashboard/templates/dashboard/housekeeping/revoked.html:35
 msgid "revoked"
 msgstr "ingetrokken"
 
@@ -2915,8 +2695,7 @@ msgstr "Niets te beoordelen."
 msgid "Places nothing lies in or happened at, and not another era's name of a place - keep the ones meant for later."
 msgstr "Plaatsen waar niets ligt of gebeurde, en die geen naam uit een andere tijd van een plaats zijn - houd de plaatsen die voor later bedoeld zijn."
 
-#: dashboard/templates/dashboard/housekeeping/unused-places.html:19
-#: dashboard/templates/dashboard/housekeeping/unused-tags.html:19
+#: dashboard/templates/dashboard/housekeeping/unused-places.html:19 dashboard/templates/dashboard/housekeeping/unused-tags.html:19
 msgid "delete selected…"
 msgstr "geselecteerde verwijderen…"
 
@@ -3046,81 +2825,85 @@ msgid_plural "%(n)s years ago"
 msgstr[0] "%(n)s jaar geleden"
 msgstr[1] "%(n)s jaar geleden"
 
-#: dashboard/views.py:105
+#: dashboard/views.py:88
+msgid "items by kind"
+msgstr "stukken per soort"
+
+#: dashboard/views.py:114
 msgid "by month"
 msgstr "per maand"
 
-#: dashboard/views.py:105
+#: dashboard/views.py:114
 msgid "by week"
 msgstr "per week"
 
-#: dashboard/views.py:105
+#: dashboard/views.py:114
 msgid "by day"
 msgstr "per dag"
 
-#: dashboard/views.py:106
+#: dashboard/views.py:115
 msgid "added per month"
 msgstr "toegevoegd per maand"
 
-#: dashboard/views.py:106
+#: dashboard/views.py:115
 msgid "added per week"
 msgstr "toegevoegd per week"
 
-#: dashboard/views.py:106
+#: dashboard/views.py:115
 msgid "added per day"
 msgstr "toegevoegd per dag"
 
-#: dashboard/views.py:217
+#: dashboard/views.py:226
 msgid "Back on the list."
 msgstr "Terug op de lijst."
 
-#: dashboard/views.py:223
+#: dashboard/views.py:232
 msgid "Off the list - fine as it is."
 msgstr "Van de lijst - prima zo."
 
-#: dashboard/views.py:282
+#: dashboard/views.py:291
 #, python-format
 msgid "%(n)s record purged."
 msgid_plural "%(n)s records purged."
 msgstr[0] "%(n)s record definitief verwijderd."
 msgstr[1] "%(n)s records definitief verwijderd."
 
-#: dashboard/views.py:292
+#: dashboard/views.py:301
 #, python-format
 msgid "%(n)s file deleted."
 msgid_plural "%(n)s files deleted."
 msgstr[0] "%(n)s bestand verwijderd."
 msgstr[1] "%(n)s bestanden verwijderd."
 
-#: dashboard/views.py:302
+#: dashboard/views.py:311
 #, python-format
 msgid "%(n)s tag deleted."
 msgid_plural "%(n)s tags deleted."
 msgstr[0] "%(n)s tag verwijderd."
 msgstr[1] "%(n)s tags verwijderd."
 
-#: dashboard/views.py:302
+#: dashboard/views.py:311
 #, python-format
 msgid "%(n)s place deleted."
 msgid_plural "%(n)s places deleted."
 msgstr[0] "%(n)s plaats verwijderd."
 msgstr[1] "%(n)s plaatsen verwijderd."
 
-#: dashboard/views.py:306
+#: dashboard/views.py:315
 msgid "Nothing selected."
 msgstr "Niets geselecteerd."
 
-#: dashboard/views.py:375
+#: dashboard/views.py:384
 #, python-format
 msgid "%(name)s can sign in now."
 msgstr "%(name)s kan nu inloggen."
 
-#: dashboard/views.py:380
+#: dashboard/views.py:389
 #, python-format
 msgid "%(name)s was declined and removed."
 msgstr "%(name)s is afgewezen en verwijderd."
 
-#: dashboard/views.py:382
+#: dashboard/views.py:391
 #, python-format
 msgid "%(name)s isn't waiting for approval."
 msgstr "%(name)s wacht niet op goedkeuring."
@@ -3169,9 +2952,7 @@ msgstr "zoek een plaats"
 msgid "+ new place"
 msgstr "+ nieuwe plaats"
 
-#: events/forms.py:161 events/templates/event/forms/new.html:65
-#: people/templates/people/_person_row.html:99
-#: people/templates/person/functions/get_children.html:14
+#: events/forms.py:161 events/templates/event/forms/new.html:65 people/templates/people/_person_row.html:99 people/templates/person/functions/get_children.html:14
 msgid "with"
 msgstr "met"
 
@@ -3213,13 +2994,11 @@ msgstr "Je mag hun familie niet wijzigen."
 msgid "%(name)s wasn't linked as a partner: %(reason)s"
 msgstr "%(name)s is niet als partner gekoppeld: %(reason)s"
 
-#: events/models.py:35 events/models.py:320
-#: people/templates/person/blocks/birth.html:18
+#: events/models.py:35 events/models.py:320 people/templates/person/blocks/birth.html:18
 msgid "birth"
 msgstr "geboorte"
 
-#: events/models.py:36 events/models.py:320
-#: people/templates/person/blocks/death.html:20
+#: events/models.py:36 events/models.py:320 people/templates/person/blocks/death.html:20
 msgid "death"
 msgstr "overlijden"
 
@@ -3310,16 +3089,11 @@ msgstr "kies een andere pagina"
 msgid "choose a page"
 msgstr "kies een pagina"
 
-#: events/templates/event/_item.html:32
-#: people/templates/people/_similar.html:18
+#: events/templates/event/_item.html:32 people/templates/people/_similar.html:18
 msgid "use this one"
 msgstr "deze gebruiken"
 
-#: events/templates/event/_place.html:8 events/templates/event/_place.html:10
-#: places/templates/field/places/name.html:1
-#: places/templates/place/_alternative.html:11
-#: places/templates/place/_alternative.html:13
-#: places/templates/place/blocks/parent.html:10
+#: events/templates/event/_place.html:8 events/templates/event/_place.html:10 places/templates/field/places/name.html:1 places/templates/place/_alternative.html:11 places/templates/place/_alternative.html:13 places/templates/place/blocks/parent.html:10
 msgid "you came here through this place"
 msgstr "je kwam hier via deze plaats"
 
@@ -3414,9 +3188,7 @@ msgstr "%(name)s is eraan toegevoegd."
 msgid "Documented by “%(item)s”. Its description stays with it."
 msgstr "Bewezen door “%(item)s”. De beschrijving blijft bij het stuk."
 
-#: events/templates/event/forms/new.html:86
-#: people/templates/people/person_create.html:32
-#: people/templates/person/forms/new.html:11
+#: events/templates/event/forms/new.html:86 people/templates/people/person_create.html:32 people/templates/person/forms/new.html:11
 msgid "add"
 msgstr "toevoegen"
 
@@ -3536,8 +3308,7 @@ msgstr "nieuwe notitie"
 msgid "only you"
 msgstr "alleen jij"
 
-#: notes/templates/note/_note_row.html:16
-#: notes/templates/note/note_detail.html:38
+#: notes/templates/note/_note_row.html:16 notes/templates/note/note_detail.html:38
 msgid "changed"
 msgstr "gewijzigd"
 
@@ -3605,8 +3376,7 @@ msgstr "getrouwde naam"
 msgid "nickname"
 msgstr "bijnaam"
 
-#: people/forms.py:41 people/templates/person/blocks/biography.html:9
-#: people/templates/person/fields/biography.html:3
+#: people/forms.py:41 people/templates/person/blocks/biography.html:9 people/templates/person/fields/biography.html:3
 msgid "biography"
 msgstr "levensverhaal"
 
@@ -3730,8 +3500,7 @@ msgstr "Personen"
 msgid "private"
 msgstr "privé"
 
-#: people/models/Person.py:192
-#: people/templates/person/functions/get_full_name.html:50
+#: people/models/Person.py:192 people/templates/person/functions/get_full_name.html:50
 msgid "née"
 msgstr "geb."
 
@@ -3739,8 +3508,7 @@ msgstr "geb."
 msgid "A person needs at least one of given names, last name, married name, called name or nickname."
 msgstr "Een persoon heeft minstens een voornaam, achternaam, getrouwde naam, roepnaam of bijnaam nodig."
 
-#: people/models/PersonRelations.py:7 people/models/RelationshipLabel.py:33
-#: people/relatives.py:97
+#: people/models/PersonRelations.py:7 people/models/RelationshipLabel.py:33 people/relatives.py:97
 msgid "parent"
 msgstr "ouder"
 
@@ -4002,13 +3770,11 @@ msgstr "%(connection)s, net als %(name)s"
 msgid "Leave unpressed when the other parent is unknown."
 msgstr "Laat leeg als de andere ouder onbekend is."
 
-#: people/templates/people/_person_create_fields.html:51
-#: people/templates/person/blocks/birth.html:12
+#: people/templates/people/_person_create_fields.html:51 people/templates/person/blocks/birth.html:12
 msgid "born"
 msgstr "geboren"
 
-#: people/templates/people/_person_create_fields.html:55
-#: people/templates/person/blocks/death.html:14
+#: people/templates/people/_person_create_fields.html:55 people/templates/person/blocks/death.html:14
 msgid "died"
 msgstr "overleden"
 
@@ -4070,14 +3836,9 @@ msgstr "familie"
 msgid "add person"
 msgstr "persoon toevoegen"
 
-#: people/templates/people/person_list.html:26
-#: people/templates/people/person_list.html:27
+#: people/templates/people/person_list.html:26 people/templates/people/person_list.html:27
 msgid "search by name"
 msgstr "zoek op naam"
-
-#: people/templates/people/person_list.html:36
-msgid "show"
-msgstr "tonen"
 
 #: people/templates/person/_relative_suggestions.html:15
 msgid "other parent of their child"
@@ -4095,8 +3856,7 @@ msgstr "andere ouder van een broer of zus"
 msgid "No biography yet."
 msgstr "Nog geen levensverhaal."
 
-#: people/templates/person/blocks/birth.html:14
-#: people/templates/person/blocks/death.html:16
+#: people/templates/person/blocks/birth.html:14 people/templates/person/blocks/death.html:16
 msgid "add date"
 msgstr "datum toevoegen"
 
@@ -4108,8 +3868,7 @@ msgstr "geboorte toevoegen"
 msgid "add death record"
 msgstr "overlijden toevoegen"
 
-#: people/templates/person/forms/portrait.html:39
-#: people/templates/person/forms/portrait.html:49
+#: people/templates/person/forms/portrait.html:39 people/templates/person/forms/portrait.html:49
 msgid "whole photo"
 msgstr "hele foto"
 
@@ -4304,8 +4063,7 @@ msgstr "Je mag geen plaats toevoegen."
 msgid "additional name(s)"
 msgstr "andere naam of namen"
 
-#: places/templates/place/_count.html:5
-#: places/templates/place/place_detail.html:31
+#: places/templates/place/_count.html:5 places/templates/place/place_detail.html:31
 #, python-format
 msgid "%(counter)s event"
 msgid_plural "%(counter)s events"

@@ -818,3 +818,30 @@ class AddedFilterTests(GrowthTests):
     self.assertIn('/content/?date_created__gte=2026-10-12&date_created__lt=2026-10-13', html)   # its day, in the table
     self.assertIn('/events/?kind=all&date_created__gte=2026-10-01', html)   # every kind, not only historical
     self.assertNotIn('/people/?date_created', html)                         # none added: no link
+
+
+class GrowthByKindTests(GrowthTests):
+  """?by=kind: the items by kind group, over the same timeline."""
+
+  def test_groups(self):
+    from .growth import growth
+    self.item('Oud', date(2024, 1, 10), kind='photo')
+    self.item('Brief', date(2026, 10, 20), kind='document')
+    self.item('Schilderij', date(2026, 10, 21), kind='artwork')
+    self.item('Plaat', date(2026, 10, 22), kind='recording')
+    data = growth(self.request(self.editor), today=date(2026, 12, 1), by='kind')
+    self.assertEqual(data['start'], date(2024, 1, 1))                     # from the first item, by month
+    self.assertEqual([s.key for s in data['series']], ['documents', 'pictures', 'books', 'other'])
+    self.assertEqual(data['periods'][-1].totals, {'documents': 1, 'pictures': 2, 'books': 0, 'other': 1})
+
+  def test_the_page(self):
+    self.item('Oud', date(2024, 1, 10), kind='photo')
+    self.item('Brief', date(2026, 10, 20), kind='document')
+    client = Client()
+    self.reader.save()
+    client.force_login(self.reader)
+    html = client.get('/dashboard/growth/?by=kind').content.decode().replace('&amp;', '&').replace('"', '')
+    self.assertIn('Documents', html)
+    self.assertIn('href=?by=kind&from=', html)                            # the presets stay in this view
+    html = client.get('/dashboard/growth/?by=kind&from=2026-10&to=2026-10').content.decode().replace('&amp;', '&')
+    self.assertIn('/content/?kind=document&date_created__gte=2026-10-20&date_created__lt=2026-10-21', html)
