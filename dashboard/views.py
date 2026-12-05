@@ -74,6 +74,7 @@ class GrowthView(LoginRequiredMixin, TemplateView):
   a day 2023-12-04) zooms in; each period's bar is a link to it. ?by=kind:
   the items by kind. For everyone signed in."""
   template_name = 'dashboard/growth.html'
+  square = False
 
   def get_context_data(self, **kwargs):
     from . import growth
@@ -102,7 +103,9 @@ class GrowthView(LoginRequiredMixin, TemplateView):
 
     zoomed = bool(start or end)
     context.update({
-      'chart': growth.chart(data, zoom_url),
+      'chart': growth.chart(data, None, growth.SQUARE) if self.square else growth.chart(data, zoom_url),
+      # The square image of this same view, to share (GrowthImageView).
+      'image_url': reverse('dashboard:growth_image') + address(**{'from': get.get('from'), 'to': get.get('to')}).rstrip('?'),
       'presets': [
         {'label': label, 'url': address(**{'from': f, 'to': t}),
          'active': (get.get('from', ''), get.get('to', '')) == (f, t)}
@@ -123,6 +126,22 @@ class GrowthView(LoginRequiredMixin, TemplateView):
         for links in [growth.added_links(data['start'], data['end'], by)] for s in data['series']
       ] if zoomed else None,
     })
+    return context
+
+
+class GrowthImageView(GrowthView):
+  """dashboard/growth/image.svg - the chart as shown (same ?from=&to=&by=),
+  square and light, with its title, period and the site: an image to
+  share in a post. An SVG - the page turns it into a PNG in the browser
+  (growth.html), so nothing to install on the server."""
+  template_name = 'dashboard/growth_image.svg'
+  content_type = 'image/svg+xml'
+  square = True
+
+  def get_context_data(self, **kwargs):
+    from django.utils import timezone
+    context = super().get_context_data(**kwargs)
+    context.update({'site': self.request.get_host(), 'today': timezone.localdate()})
     return context
 
 

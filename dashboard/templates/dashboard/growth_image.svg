@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>{% load text_filters %}
+{% comment %}
+  The archive over the years as a square, light image to share
+  (dashboard.views.GrowthImageView): title and period above, the chart
+  (dashboard/growth.py chart(), SQUARE), the site and the day below. Its
+  own colours, not the site's CSS variables: an image stands alone - and
+  stays light, whatever the viewer's mode. No links, no hover.
+{% endcomment %}
+<svg xmlns="http://www.w3.org/2000/svg" width="{{ chart.width }}" height="{{ chart.height }}" viewBox="0 0 {{ chart.width }} {{ chart.height }}" role="img" aria-labelledby="title">
+  <title id="title">{% translate "the archive over the years"|capfirst %}</title>
+  <style>
+    text { font-family: Archivo, -apple-system, "Helvetica Neue", Arial, sans-serif; fill: #6B6259; font-size: 22px; }
+    .title { font-family: Lora, Georgia, "Times New Roman", serif; font-size: 50px; font-weight: 700; fill: #2B2622; }
+    .sub { font-size: 24px; }
+    .legend { font-size: 24px; fill: #2B2622; }
+    .legend tspan.n { font-weight: 700; }
+    .panel { font-size: 18px; font-weight: 700; letter-spacing: 0.08em; fill: #9C9186; }
+    .tick { fill: #9C9186; font-size: 20px; }
+    .grid { stroke: #E4DDD1; stroke-width: 1.5; }
+    .axis { stroke: #9C9186; stroke-width: 1.5; }
+    .launch line { stroke: #9C9186; stroke-width: 1.5; }
+    .launch text { font-size: 18px; }
+    .line { fill: none; stroke-width: 3.5; stroke-linejoin: round; }
+    .end { stroke: #FFFFFF; stroke-width: 3; }
+    .label { font-size: 23px; }
+    .label tspan.n { font-weight: 700; fill: #2B2622; }
+    .footer { font-size: 20px; fill: #9C9186; }
+  </style>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+
+  <text class="title" x="{{ chart.left }}" y="92">{% translate "the archive over the years"|capfirst %}</text>
+  <text class="sub" x="{{ chart.left }}" y="134">{{ data.start|date:"j F Y" }} – {{ data.end|date:"j F Y" }}{% if by %} · {% translate "items by kind" %}{% endif %}</text>
+  <text class="legend" x="{{ chart.left }}" y="186">{% for line in chart.lines %}<tspan fill="{{ line.series.colour }}"{% if not forloop.first %} dx="30"{% endif %}>■</tspan> {{ line.series.label|capfirst }} <tspan class="n">{{ line.total }}</tspan>{% endfor %}</text>
+
+  <text class="panel" x="{{ chart.left }}" y="{{ chart.panel_label_y }}">{% translate "in the archive"|upper %}</text>
+  <text class="panel" x="{{ chart.left }}" y="{{ chart.added_label_y }}">{{ added_label|upper }}</text>
+
+  {% for tick in chart.total_ticks %}<line class="grid" x1="{{ chart.left }}" x2="{{ chart.right_edge }}" y1="{{ tick.y }}" y2="{{ tick.y }}"/><text class="tick" x="{{ chart.tick_x }}" y="{{ tick.y }}" dy="0.32em" text-anchor="end">{{ tick.value }}</text>{% endfor %}
+  {% for tick in chart.added_ticks %}<line class="grid" x1="{{ chart.left }}" x2="{{ chart.right_edge }}" y1="{{ tick.y }}" y2="{{ tick.y }}"/><text class="tick" x="{{ chart.tick_x }}" y="{{ tick.y }}" dy="0.32em" text-anchor="end">{{ tick.value }}</text>{% endfor %}
+
+  {% if chart.launch %}<g class="launch"><line x1="{{ chart.launch.x }}" x2="{{ chart.launch.x }}" y1="{{ chart.lines_top }}" y2="{{ chart.bars_bottom }}"/><text x="{{ chart.launch.label_x }}" y="{{ chart.launch_label_y }}">FMLY 3.0</text></g>{% endif %}
+
+  {% for column in chart.columns %}{% for segment in column.segments %}<rect x="{{ column.bar_x }}" y="{{ segment.y }}" width="{{ column.width }}" height="{{ segment.height }}" fill="{{ segment.series.colour }}"/>{% endfor %}{% endfor %}
+
+  {% for line in chart.lines %}
+    <path class="line" d="{{ line.path }}" stroke="{{ line.series.colour }}"/>
+    <circle class="end" cx="{{ chart.right_edge }}" cy="{{ line.y }}" r="6" fill="{{ line.series.colour }}"/>
+    <text class="label" x="{{ chart.label_x }}" y="{{ line.label_y }}" dy="0.32em"><tspan class="n">{{ line.total }}</tspan> {{ line.series.label }}</text>
+  {% endfor %}
+
+  <line class="axis" x1="{{ chart.left }}" x2="{{ chart.right_edge }}" y1="{{ chart.bars_bottom }}" y2="{{ chart.bars_bottom }}"/>
+  {% for label in chart.time_labels %}<text class="tick" x="{{ label.x }}" y="{{ chart.axis_y }}" text-anchor="middle">{{ label.text }}</text>{% endfor %}
+
+  <text class="footer" x="{{ chart.left }}" y="{{ chart.footer_y }}">{{ site }}</text>
+  <text class="footer" x="{{ chart.footer_right }}" y="{{ chart.footer_y }}" text-anchor="end">{{ today|date:"j F Y" }}</text>
+</svg>

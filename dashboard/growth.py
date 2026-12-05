@@ -216,13 +216,20 @@ def presets(first, today=None):
 
 # The drawing ---------------------------------------------------------------
 
-WIDTH = 960
-LEFT, RIGHT = 44, 150          # the y-axis numbers; the line labels at the end
-TOP, LINES_HEIGHT = 24, 260    # the totals: a staircase per kind
-GAP, BARS_HEIGHT = 36, 110     # added per period: stacked bars
-AXIS = 28                      # the time labels
-HEIGHT = TOP + LINES_HEIGHT + GAP + BARS_HEIGHT + AXIS
-LABEL_SPACE = 16               # the line labels at least this far apart
+# Where everything goes: the page's chart (WIDE) and the square image to
+# share (SQUARE: a header above the panels, a footer under them, bigger
+# text - dashboard/growth_image.svg).
+Layout = namedtuple('Layout', [
+  'width', 'height',
+  'left', 'right',               # the y-axis numbers; the line labels at the end
+  'top', 'lines_height',         # the totals: a staircase per kind
+  'gap', 'bars_height',          # added per period: stacked bars
+  'axis',                        # the time labels, below the bars
+  'label_space',                 # the line labels at least this far apart
+  'time_label_space',            # the time labels at least this far apart
+])
+WIDE = Layout(960, None, 44, 150, 24, 260, 36, 110, 28, 16, 48)
+SQUARE = Layout(1080, 1080, 72, 310, 250, 460, 76, 170, 46, 28, 84)
 
 
 def nice_max(value):
@@ -268,7 +275,7 @@ def period_label(period, step, full=False):
   return date_format(period.start, 'l j F Y' if full else 'j F Y')
 
 
-def time_labels(periods, step):
+def time_labels(periods, step, layout=WIDE):
   """[(index, text)] under the bars: a year at each January (months), a
   month at its first week (weeks), a day each Monday (days) - thinned out
   so they don't crowd."""
@@ -281,11 +288,11 @@ def time_labels(periods, step):
       labels.append((i, date_format(day, 'b Y' if i == 0 or day.month == 1 else 'b')))
     elif step == DAY and (i == 0 or day.weekday() == 0):
       labels.append((i, date_format(day, 'j b')))
-  room = (WIDTH - LEFT - RIGHT) / max(len(periods), 1)
+  room = (layout.width - layout.left - layout.right) / max(len(periods), 1)
   every = 1
   while len(labels) > 1 and every * room * min(
     (b[0] - a[0] for a, b in zip(labels, labels[1:])), default=1,
-  ) < 48:
+  ) < layout.time_label_space:
     every += 1
   return labels[::every]
 
@@ -296,12 +303,16 @@ def coord(value):
   return f'{value:.1f}'
 
 
-def chart(data, zoom_url):
+def chart(data, zoom_url=None, layout=WIDE):
   """The geometry of the SVG for growth()'s data: the totals as a
   staircase per kind, what was added as stacked bars - each period a link
-  to zoom in (zoom_url(period) - None for a day), with its numbers on
-  hover. Template: dashboard/_growth_chart.html."""
+  to zoom in (zoom_url(period) - None for a day, or no zoom_url), with its
+  numbers on hover. Templates: dashboard/_growth_chart.html (WIDE),
+  dashboard/growth_image.svg (SQUARE)."""
   periods, step, series = data['periods'], data['step'], data['series']
+  WIDTH, LEFT, RIGHT, TOP = layout.width, layout.left, layout.right, layout.top
+  LINES_HEIGHT, GAP, BARS_HEIGHT = layout.lines_height, layout.gap, layout.bars_height
+  HEIGHT = layout.height or TOP + LINES_HEIGHT + GAP + BARS_HEIGHT + layout.axis
   count = len(periods)
   plot = WIDTH - LEFT - RIGHT
   slot = plot / count
@@ -331,7 +342,7 @@ def chart(data, zoom_url):
       lines.append({'series': s, 'path': ''.join(path), 'total': periods[-1].totals[s.key], 'y': y_total(periods[-1].totals[s.key])})
   for line, label_y in zip(
     sorted(lines, key=lambda line: line['y']),
-    spread(sorted(line['y'] for line in lines), LABEL_SPACE, TOP + 4, TOP + LINES_HEIGHT),
+    spread(sorted(line['y'] for line in lines), layout.label_space, TOP + 4, TOP + LINES_HEIGHT),
   ):
     line['label_y'] = coord(label_y)
   for line in lines:
@@ -355,26 +366,27 @@ def chart(data, zoom_url):
       'x': coord(x(i)), 'bar_x': coord(x(i) + (slot - width) / 2), 'width': coord(width),
       'segments': segments, 'period': period,
       'label': period_label(period, step, full=True),
-      'url': zoom_url(period) if step != DAY else None,
+      'url': zoom_url(period) if zoom_url and step != DAY else None,
     })
 
   launch = None
   if periods[0].start <= LAUNCH <= periods[-1].end:
     i = next(i for i, p in enumerate(periods) if p.start <= LAUNCH <= p.end)
-    launch = {'x': coord(x(i)), 'label_x': coord(x(i) + 4)}
+    launch = {'x': coord(x(i)), 'label_x': coord(x(i) + layout.label_space // 4)}
 
   # Every number the template writes into the SVG: a string (coord), or an int.
   return {
-    'width': WIDTH, 'height': HEIGHT, 'left': LEFT, 'tick_x': LEFT - 6,
-    'right_edge': WIDTH - RIGHT, 'label_x': WIDTH - RIGHT + 10,
+    'width': WIDTH, 'height': HEIGHT, 'left': LEFT, 'tick_x': LEFT - round(layout.label_space * 0.4),
+    'right_edge': WIDTH - RIGHT, 'label_x': WIDTH - RIGHT + round(layout.label_space * 0.6),
     'lines': lines, 'columns': columns, 'slot': coord(slot),
     'total_ticks': [{'value': v, 'y': coord(y_total(v))} for v in ticks(top_total)],
     'added_ticks': [{'value': v, 'y': coord(bars_top + BARS_HEIGHT - v * scale)} for v in ticks(top_added, 2)],
-    'lines_top': TOP, 'panel_label_y': TOP - 12, 'added_label_y': bars_top - 12,
+    'lines_top': TOP, 'panel_label_y': TOP - round(layout.label_space * 0.75), 'added_label_y': bars_top - round(layout.label_space * 0.75),
     'hit_height': LINES_HEIGHT + GAP + BARS_HEIGHT,
     'bars_bottom': bars_top + BARS_HEIGHT,
-    'launch_label_y': TOP + 10,
-    'time_labels': [{'x': coord(x(i) + slot / 2), 'text': text} for i, text in time_labels(periods, step)],
-    'axis_y': bars_top + BARS_HEIGHT + 18,
+    'launch_label_y': TOP + round(layout.label_space * 0.65),
+    'time_labels': [{'x': coord(x(i) + slot / 2), 'text': text} for i, text in time_labels(periods, step, layout)],
+    'axis_y': bars_top + BARS_HEIGHT + round(layout.axis * 0.65),
+    'footer_right': WIDTH - LEFT, 'footer_y': HEIGHT - 40,
     'launch': launch,
   }

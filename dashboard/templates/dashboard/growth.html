@@ -46,6 +46,12 @@
       {% if by == 'kind' %}{% translate "Photos and artworks together, recordings and objects as other items." %} {% endif %}{% translate "As you may see them; people: family only. Counted from what's in the archive today, by when it was added - something deleted since is missing from earlier periods too." %}
     </p>
 
+    {# The same view as a square, light image for a post: a PNG made in the browser from image.svg; the SVG itself as a link. #}
+    <p class="growth__share">
+      <button type="button" class="btn btn--secondary btn--sm" id="growth-download" data-src="{{ image_url }}" data-filename="fmly-{% if by %}{{ by }}-{% endif %}{% now 'Y-m-d' %}.png" data-busy="{% translate 'making the image…' %}" hidden><i class="bi bi-download"></i> {% translate "download as image"|capfirst %}</button>
+      <a class="growth__share-svg" href="{{ image_url }}" download="fmly-{% if by %}{{ by }}-{% endif %}{% now 'Y-m-d' %}.svg">{% translate "as SVG" %}</a>
+    </p>
+
     <details class="growth__table">
       <summary>{% translate "show as table"|capfirst %}</summary>
       <table class="table table-sm">
@@ -61,4 +67,42 @@
     </details>
   {% endif %}
 </div>
+{% endblock %}
+
+{% block template_js %}
+<script>
+  // Download as image: image.svg (this view, square and light) drawn on a
+  // canvas at twice its size, saved as a PNG - for a post. Without JS the
+  // button stays hidden; the SVG link works either way.
+  (() => {
+    const button = document.getElementById('growth-download');
+    if (!button) return;
+    button.hidden = false;
+    const label = button.innerHTML;
+    button.addEventListener('click', async () => {
+      button.disabled = true;
+      button.textContent = button.dataset.busy;
+      try {
+        const svg = await (await fetch(button.dataset.src, {credentials: 'same-origin'})).text();
+        const url = URL.createObjectURL(new Blob([svg], {type: 'image/svg+xml'}));
+        const image = new Image();
+        await new Promise((resolve, reject) => { image.onload = resolve; image.onerror = reject; image.src = url; });
+        const canvas = document.createElement('canvas');
+        canvas.width = image.naturalWidth * 2;
+        canvas.height = image.naturalHeight * 2;
+        canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+        URL.revokeObjectURL(url);
+        const png = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+        const link = Object.assign(document.createElement('a'), {href: URL.createObjectURL(png), download: button.dataset.filename});
+        document.body.append(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+      } finally {
+        button.disabled = false;
+        button.innerHTML = label;
+      }
+    });
+  })();
+</script>
 {% endblock %}

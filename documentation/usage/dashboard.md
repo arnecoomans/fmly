@@ -60,6 +60,7 @@ Your own record in the family, and what you've added.
 - *Everything*, *last 12 months* or *since FMLY 3.0* above the chart.
 - **Items by kind**: the items as documents, photos & artworks, books and other items (recordings, objects). Its links open the items of that kind, with the other kinds one click away.
 - **Zoom in**: click a bar. Over two years the chart goes by month, from three months by week, below that by day - clicking a month shows its days. Each view has its own address, to bookmark or send.
+- **Download as image**: the view you're looking at - the period, by kind or not - as a square, light picture for a post or a message, with its title, the period and the site on it. A PNG; *as SVG* for the drawing itself. It shows what you may see.
 - Point at a period for its numbers; *show as table* lists them all.
 - **What was added**: zoomed in, *added in this period* links to the items, people and events added then (transcripts have no list of their own); in the table each *+number* does the same for its month, week or day. The list shows the period as a chip - its × shows the whole list again; a search stays within the period.
 

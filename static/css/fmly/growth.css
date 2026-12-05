@@ -53,3 +53,6 @@ a.growth__column:focus-visible .growth__hit { fill: var(--color-accent-soft); }
 
 .growth__period-added { margin: var(--space-3) 0 0; font-size: var(--text-sm); color: var(--color-ink-2); }
 .growth__period-added a { font-weight: 600; }
+
+.growth__share { display: flex; align-items: center; gap: var(--space-3); margin: 0 0 var(--space-3); }
+.growth__share-svg { font-size: var(--text-sm); color: var(--color-ink-2); }

@@ -845,3 +845,29 @@ class GrowthByKindTests(GrowthTests):
     self.assertIn('href=?by=kind&from=', html)                            # the presets stay in this view
     html = client.get('/dashboard/growth/?by=kind&from=2026-10&to=2026-10').content.decode().replace('&amp;', '&')
     self.assertIn('/content/?kind=document&date_created__gte=2026-10-20&date_created__lt=2026-10-21', html)
+
+
+class GrowthImageTests(GrowthTests):
+  """dashboard/growth/image.svg - the view shown, square and light, to share."""
+
+  def test_the_image(self):
+    self.item('Oud', date(2024, 1, 10))
+    self.item('Brief', date(2026, 10, 20), kind='document')
+    self.assertEqual(Client().get('/dashboard/growth/image.svg').status_code, 302)   # signed in only
+    client = Client()
+    self.reader.save()
+    client.force_login(self.reader)
+    response = client.get('/dashboard/growth/image.svg?by=kind&from=2026-10', HTTP_ACCEPT_LANGUAGE='nl')
+    self.assertEqual(response['Content-Type'], 'image/svg+xml')
+    svg = response.content.decode()
+    self.assertTrue(svg.startswith('<?xml'))
+    self.assertIn('width="1080" height="1080"', svg)
+    self.assertIn('Documenten', svg)
+    self.assertIn('stukken per soort', svg)
+    self.assertNotIn('<a ', svg)                                          # no links in an image
+    self.assertNotIn('var(--', svg)                                       # its own colours
+    self.assertNotRegex(svg, r'(x|y|width|height)="\d+,\d')                # never a decimal comma
+    from xml.dom import minidom
+    minidom.parseString(response.content)                                  # well-formed
+    page = client.get('/dashboard/growth/?by=kind&from=2026-10').content.decode().replace('&amp;', '&').replace('"', '')
+    self.assertIn('data-src=/dashboard/growth/image.svg?by=kind&from=2026-10', page)   # the view shown
