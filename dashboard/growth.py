@@ -29,12 +29,13 @@ from cmnsd.models.access import filter_accessible
 LAUNCH = date(2026, 10, 6)
 
 # The kinds counted: key, label, colour (the validated categorical order,
-# the dataviz reference palette: blue, orange, aqua).
+# the dataviz reference palette: blue, orange, aqua, yellow).
 Series = namedtuple('Series', 'key label colour')
 SERIES = (
   Series('content', _("items"), '#2a78d6'),
   Series('people', _("people"), '#eb6834'),
   Series('events', _("events"), '#1baf7a'),
+  Series('transcripts', _("transcripts"), '#eda100'),
 )
 
 MONTH, WEEK, DAY = 'month', 'week', 'day'
@@ -50,22 +51,27 @@ def added_links(start, last):
   from django.urls import reverse
   from core.added import added_url
   return {key: added_url(reverse(name), start, last + timedelta(days=1), **extra) for key, (name, extra) in LISTS.items()}
+  # Transcripts have no list of their own: no link.
 
 
 def counted(request):
   """{key: queryset} - what the numbers block and this page count, as far
   as this viewer may see it. People: family only (outsiders and possibly
   family came with FMLY3 - family only is one line from the start). Items:
-  listable - a document with its pages once. Each a plain filter on pk:
+  listable - a document with its pages once. Transcripts: of every item
+  this viewer may see, pages too (they start with FMLY3: before it, a
+  transcript was a description). Each a plain filter on pk:
   the visibility filters can be distinct(), which would merge records
   with the same timestamp when grouped."""
-  from content.models import Content
+  from content.models import Content, Transcript
   from events.models import Event
   from people.models import Person
   querysets = {
     'content': Content.objects.visible_to(request).listable(),
     'people': filter_accessible(Person.objects.filter(family_connection=Person.FamilyConnection.FAMILY), request),
     'events': filter_accessible(Event.objects.all(), request),
+    # A transcript is as visible as its item - a page's too, so not listable().
+    'transcripts': Transcript.objects.filter(content__in=Content.objects.visible_to(request).values('pk')),
   }
   return {key: qs.model.objects.filter(pk__in=qs.values('pk')) for key, qs in querysets.items()}
 
@@ -275,10 +281,19 @@ def chart(data, zoom_url):
   base = {s.key: periods[0].totals[s.key] - periods[0].added[s.key] for s in series}
   lines = []
   for s in series:
-    path = [f'M{x(0):.1f},{y_total(base[s.key]):.1f}']
+    # No line along zero while there's nothing yet: a kind starts where
+    # its first record came in (events, transcripts) - rising from zero
+    # there, so that first step shows too.
+    path = [f'M{x(0):.1f},{y_total(base[s.key]):.1f}'] if base[s.key] else []
     for i, period in enumerate(periods):
-      path.append(f'V{y_total(period.totals[s.key]):.1f}H{x(i + 1):.1f}')
-    lines.append({'series': s, 'path': ''.join(path), 'total': periods[-1].totals[s.key], 'y': y_total(periods[-1].totals[s.key])})
+      total = period.totals[s.key]
+      if not path:
+        if not total:
+          continue
+        path.append(f'M{x(i):.1f},{y_total(0):.1f}')
+      path.append(f'V{y_total(total):.1f}H{x(i + 1):.1f}')
+    if path:
+      lines.append({'series': s, 'path': ''.join(path), 'total': periods[-1].totals[s.key], 'y': y_total(periods[-1].totals[s.key])})
   for line, label_y in zip(
     sorted(lines, key=lambda line: line['y']),
     spread(sorted(line['y'] for line in lines), LABEL_SPACE, TOP + 4, TOP + LINES_HEIGHT),

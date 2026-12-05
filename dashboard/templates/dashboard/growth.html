@@ -34,7 +34,7 @@
 
     {% if period_added %}
       <p class="growth__period-added">{% translate "added in this period"|capfirst %}:
-        {% for added in period_added %}{{ added.series.label|capfirst }} {% if added.count %}<a href="{{ added.url }}">{{ added.count }}</a>{% else %}0{% endif %}{% if not forloop.last %} · {% endif %}{% endfor %}
+        {% for added in period_added %}{{ added.series.label|capfirst }} {% if added.count and added.url %}<a href="{{ added.url }}">{{ added.count }}</a>{% else %}{{ added.count }}{% endif %}{% if not forloop.last %} · {% endif %}{% endfor %}
       </p>
     {% endif %}
 
@@ -51,7 +51,7 @@
         </thead>
         <tbody>
           {% for row in rows %}
-            <tr><th scope="row">{{ row.label }}</th>{% for s in data.series %}<td class="text-end">{{ row.period.totals|get_item:s.key }}{% with n=row.period.added|get_item:s.key %}{% if n %} <a class="growth__added" href="{{ row.links|get_item:s.key }}" title="{% translate 'what was added' %}">+{{ n }}</a>{% endif %}{% endwith %}</td>{% endfor %}</tr>
+            <tr><th scope="row">{{ row.label }}</th>{% for s in data.series %}<td class="text-end">{{ row.period.totals|get_item:s.key }}{% with n=row.period.added|get_item:s.key %}{% if n %}{% with url=row.links|get_item:s.key %} {% if url %}<a class="growth__added" href="{{ url }}" title="{% translate 'what was added' %}">+{{ n }}</a>{% else %}<span class="growth__added">+{{ n }}</span>{% endif %}{% endwith %}{% endif %}{% endwith %}</td>{% endfor %}</tr>
           {% endfor %}
         </tbody>
       </table>

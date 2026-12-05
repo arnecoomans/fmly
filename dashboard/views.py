@@ -110,7 +110,7 @@ class GrowthView(LoginRequiredMixin, TemplateView):
       ],
       # Zoomed in: what was added in the whole period, each kind's list.
       'period_added': [
-        {'series': s, 'count': sum(p.added[s.key] for p in data['periods']), 'url': links[s.key]}
+        {'series': s, 'count': sum(p.added[s.key] for p in data['periods']), 'url': links.get(s.key)}
         for links in [growth.added_links(data['start'], data['end'])] for s in data['series']
       ] if zoomed else None,
     })

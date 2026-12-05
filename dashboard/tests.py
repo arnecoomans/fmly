@@ -711,7 +711,7 @@ class GrowthTests(DashboardTestCase):
     self.assertEqual(months[date(2026, 1, 1)].added['content'], 2)
     self.assertEqual(months[date(2026, 2, 1)].added['content'], 0)         # a month without anything
     self.assertEqual(months[date(2026, 2, 1)].totals['content'], 3)
-    self.assertEqual(months[date(2026, 3, 1)].added, {'content': 1, 'people': 1, 'events': 0})
+    self.assertEqual(months[date(2026, 3, 1)].added, {'content': 1, 'people': 1, 'events': 0, 'transcripts': 0})
     self.assertEqual(data['periods'][-1].totals['content'], 4)
 
   def test_only_what_the_viewer_may_see(self):
@@ -724,6 +724,28 @@ class GrowthTests(DashboardTestCase):
       self.assertEqual(data['periods'][-1].totals['content'], expected)
       self.assertEqual(data['periods'][-1].totals['people'], 0)
       self.assertEqual(data['periods'][-1].totals['content'], blocks.numbers(self.request(user))['content'])   # the tile
+
+  def test_transcripts_as_their_item(self):
+    from content.models import Transcript
+    from .growth import growth
+    shared, private = self.item('Brief', date(2026, 1, 10)), self.item('Dagboek', date(2026, 1, 10), visibility='q')
+    for item in (shared, private):
+      self.added(Transcript.objects.create(content=item, kind='original', language='nl', text='...'), date(2026, 2, 3))
+    for user, expected in ((self.editor, 2), (self.reader, 1)):
+      self.assertEqual(growth(self.request(user), today=date(2026, 3, 1))['periods'][-1].totals['transcripts'], expected)
+
+  def test_no_line_while_there_is_nothing(self):
+    """A kind starts where its first record came in - no line along zero;
+    one with nothing at all has no line."""
+    from .growth import chart, growth
+    self.item('Oud', date(2024, 1, 10))
+    self.added(self.person('Anna'), date(2025, 6, 1))
+    data = growth(self.request(self.editor), today=date(2026, 3, 1))
+    lines = {line['series'].key: line for line in chart(data, lambda period: None)['lines']}
+    self.assertEqual(set(lines), {'content', 'people'})                   # no events, no transcripts
+    self.assertTrue(lines['people']['path'].startswith('M'))
+    self.assertNotIn('M44.0', lines['people']['path'])                     # not from the left edge
+    self.assertRegex(lines['people']['path'], r'^M[\d.]+,284\.0V')         # but rising from zero where it starts
 
   def test_the_page(self):
     from .growth import growth

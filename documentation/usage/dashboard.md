@@ -55,12 +55,12 @@ Your own record in the family, and what you've added.
 
 ## The archive over the years
 
-*How it grew*, next to *The archive* (the numbers), opens a page of its own: how many items, people and events the archive held over time - a line per kind, labelled with today's number - and below it how many were added in each month, week or day. A line marks *FMLY 3.0*, the move to this site.
+*How it grew*, next to *The archive* (the numbers), opens a page of its own: how many items, people, events and transcripts the archive held over time - a line per kind, from its first record on, labelled with today's number - and below it how many were added in each month, week or day. A line marks *FMLY 3.0*, the move to this site.
 
 - *Everything*, *last 12 months* or *since FMLY 3.0* above the chart.
 - **Zoom in**: click a bar. Over two years the chart goes by month, from three months by week, below that by day - clicking a month shows its days. Each view has its own address, to bookmark or send.
 - Point at a period for its numbers; *show as table* lists them all.
-- **What was added**: zoomed in, *added in this period* links to the items, people and events added then; in the table each *+number* does the same for its month, week or day. The list shows the period as a chip - its × shows the whole list again; a search stays within the period.
+- **What was added**: zoomed in, *added in this period* links to the items, people and events added then (transcripts have no list of their own); in the table each *+number* does the same for its month, week or day. The list shows the period as a chip - its × shows the whole list again; a search stays within the period.
 
 It counts as the numbers on the dashboard do - what you may see, people only family, a document with its pages once - so the last point is the number on the dashboard. Counted from what's in the archive today, by when it was added: something deleted since is missing from earlier periods too.
 
