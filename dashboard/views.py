@@ -72,7 +72,9 @@ class GrowthView(LoginRequiredMixin, TemplateView):
   growth.py): items, people, events and transcripts as this viewer may
   see them, in total and added per period. ?from=&to= (a month 2023-12 or
   a day 2023-12-04) zooms in; each period's bar is a link to it. ?by=kind:
-  the items by kind. For everyone signed in."""
+  the items by kind. ?by=date: not when things were added but the years
+  they're about - items and events per decade (growth.by_date), its own
+  chart and table, no periods. For everyone signed in."""
   template_name = 'dashboard/growth.html'
   square = False
 
@@ -81,13 +83,31 @@ class GrowthView(LoginRequiredMixin, TemplateView):
     context = super().get_context_data(**kwargs)
     get = self.request.GET
     start, end = growth.parse_bound(get.get('from')), growth.parse_bound(get.get('to'), end=True)
-    by = growth.KIND if get.get('by') == growth.KIND else None
-    data = growth.growth(self.request, start, end, by=by)
-    context['data'] = data
+    by = get.get('by') if get.get('by') in (growth.KIND, growth.DATE) else None
     context['views'] = [
       {'label': _("the archive"), 'url': '?', 'active': by is None},
       {'label': _("items by kind"), 'url': '?by=kind', 'active': by == growth.KIND},
+      {'label': _("by date"), 'url': '?by=date', 'active': by == growth.DATE},
     ]
+    context['by'] = by
+    if by == growth.DATE:
+      dated = growth.by_date(self.request)
+      panel = get.get('panel') if get.get('panel') in growth.DATE_PANELS else None
+      layout = (growth.DATE_SINGLE if panel else growth.DATE_SQUARE) if self.square else growth.DATE_WIDE
+      image = reverse('dashboard:growth_image') + '?by=date'
+      context.update({
+        'dated': dated, 'data': dated,
+        'decade_chart': growth.decade_chart(dated, layout, only=panel if self.square else None) if dated else None,
+        'image_url': image,
+        # Each panel as an image of its own, too.
+        'panel_images': [
+          {'label': label, 'url': f'{image}&panel={key}', 'name': f'date-{key}'}
+          for key, label in zip(growth.DATE_PANELS, (_("items"), _("events"), _("family members alive")))
+        ],
+      })
+      return context
+    data = growth.growth(self.request, start, end, by=by)
+    context['data'] = data
     if data is None:
       return context
 
@@ -102,10 +122,19 @@ class GrowthView(LoginRequiredMixin, TemplateView):
       return address(**{'from': period.start.isoformat(), 'to': period.end.isoformat()})
 
     zoomed = bool(start or end)
+    added_label = {growth.MONTH: _("added per month"), growth.WEEK: _("added per week"), growth.DAY: _("added per day")}[data['step']]
+    panel = get.get('panel') if get.get('panel') in growth.PANELS else None
+    image = reverse('dashboard:growth_image') + address(**{'from': get.get('from'), 'to': get.get('to')}).rstrip('?')
     context.update({
-      'chart': growth.chart(data, None, growth.SQUARE) if self.square else growth.chart(data, zoom_url),
-      # The square image of this same view, to share (GrowthImageView).
-      'image_url': reverse('dashboard:growth_image') + address(**{'from': get.get('from'), 'to': get.get('to')}).rstrip('?'),
+      'chart': growth.chart(data, None, growth.PANELS.get(panel, growth.SQUARE)) if self.square else growth.chart(data, zoom_url),
+      'panel': panel,
+      # The square image of this same view, to share (GrowthImageView) -
+      # and each panel on its own.
+      'image_url': image,
+      'panel_images': [
+        {'label': label, 'url': image + ('&' if '?' in image else '?') + f'panel={key}', 'name': f'{by or "archive"}-{key}'}
+        for key, label in (('totals', _("in the archive")), ('added', added_label))
+      ],
       'presets': [
         {'label': label, 'url': address(**{'from': f, 'to': t}),
          'active': (get.get('from', ''), get.get('to', '')) == (f, t)}
@@ -115,7 +144,7 @@ class GrowthView(LoginRequiredMixin, TemplateView):
       'zoomed': zoomed,
       'step': data['step'],
       'step_label': {growth.MONTH: _("by month"), growth.WEEK: _("by week"), growth.DAY: _("by day")}[data['step']],
-      'added_label': {growth.MONTH: _("added per month"), growth.WEEK: _("added per week"), growth.DAY: _("added per day")}[data['step']],
+      'added_label': added_label,
       'rows': [
         {'label': growth.period_label(p, data['step']), 'period': p, 'links': growth.added_links(p.start, p.end, by)}
         for p in data['periods']
@@ -137,6 +166,10 @@ class GrowthImageView(GrowthView):
   template_name = 'dashboard/growth_image.svg'
   content_type = 'image/svg+xml'
   square = True
+
+  def get_template_names(self):
+    # By date: its own chart, its own image.
+    return ['dashboard/growth_date_image.svg' if self.request.GET.get('by') == 'date' else self.template_name]
 
   def get_context_data(self, **kwargs):
     from django.utils import timezone

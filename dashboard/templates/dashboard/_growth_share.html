@@ -1,0 +1,12 @@
+{% comment %}
+  Download as image (dashboard/growth.html): the view shown as a square,
+  light image for a post - a PNG made in the browser from image_url (the
+  page's template_js); by date, each panel too (panel_images). Without JS
+  nothing shows: the PNG needs the browser. Context: image_url, by,
+  panel_images.
+{% endcomment %}
+<p class="growth__share">
+  {% if panel_images %}<span class="growth__share-label" hidden data-growth-download-label><i class="bi bi-download"></i> {% translate "download as image"|capfirst %}:</span>{% endif %}
+  <button type="button" class="btn btn--secondary btn--sm" data-growth-download data-src="{{ image_url }}" data-filename="fmly-{% if by %}{{ by }}-{% endif %}{% now 'Y-m-d' %}.png" data-busy="{% translate 'making the image…' %}" hidden>{% if panel_images %}{% translate "all"|capfirst %}{% else %}<i class="bi bi-download"></i> {% translate "download as image"|capfirst %}{% endif %}</button>
+  {% for image in panel_images %}<button type="button" class="btn btn--secondary btn--sm" data-growth-download data-src="{{ image.url }}" data-filename="fmly-{{ image.name }}-{% now 'Y-m-d' %}.png" data-busy="{% translate 'making the image…' %}" hidden>{{ image.label|capfirst }}</button>{% endfor %}
+</p>

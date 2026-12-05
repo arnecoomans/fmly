@@ -2,7 +2,8 @@
 {% load static %}{% load text_filters %}
 {% comment %}
   The archive over the years (dashboard.views.GrowthView, dashboard/growth.py):
-  presets, the chart (_growth_chart.html), the numbers as a table.
+  presets, the chart (_growth_chart.html), the numbers as a table. By date
+  (?by=date): its own chart and table (_growth_by_date.html), no periods.
 {% endcomment %}
 
 {% block title %}{% translate "the archive over the years"|capfirst %}{% endblock %}
@@ -15,16 +16,21 @@
     <div class="tag-page__intro">
       <a class="tag-page__parent" href="{% url 'dashboard:home' %}">{% translate "dashboard"|capfirst %} <i class="bi bi-chevron-right"></i></a>
       <h1 class="tag-page__name">{% translate "the archive over the years"|capfirst %}</h1>
-      {% if data %}<p class="tag-page__counts">{{ data.start|date:"j F Y" }} – {{ data.end|date:"j F Y" }} · {{ step_label }}</p>{% endif %}
+      {% if by == 'date' %}{% if dated %}<p class="tag-page__counts">{{ dated.first }} – {{ dated.last }} · {% translate "per decade" %}</p>{% endif %}
+      {% elif data %}<p class="tag-page__counts">{{ data.start|date:"j F Y" }} – {{ data.end|date:"j F Y" }} · {{ step_label }}</p>{% endif %}
     </div>
   </header>
 
-  {% if not data %}
-    <p>{% translate "Nothing in the archive yet." %}</p>
-  {% else %}
+  {% if data %}
     <nav class="content-grid-pills growth__views" aria-label="{% translate 'show'|capfirst %}">
       {% for view in views %}<a class="content-grid-pill{% if view.active %} is-active{% endif %}" href="{{ view.url }}"{% if view.active %} aria-current="page"{% endif %}>{{ view.label|capfirst }}</a>{% endfor %}
     </nav>
+  {% endif %}
+  {% if not data %}
+    <p>{% if by == 'date' %}{% translate "Nothing with a date yet." %}{% else %}{% translate "Nothing in the archive yet." %}{% endif %}</p>
+  {% elif by == 'date' %}
+    {% include 'dashboard/_growth_by_date.html' %}
+  {% else %}
     <nav class="content-grid-pills growth__presets" aria-label="{% translate 'period'|capfirst %}">
       {% for preset in presets %}<a class="content-grid-pill{% if preset.active %} is-active{% endif %}" href="{{ preset.url }}"{% if preset.active %} aria-current="page"{% endif %}>{{ preset.label|capfirst }}</a>{% endfor %}
     </nav>
@@ -46,11 +52,7 @@
       {% if by == 'kind' %}{% translate "Photos and artworks together, recordings and objects as other items." %} {% endif %}{% translate "As you may see them; people: family only. Counted from what's in the archive today, by when it was added - something deleted since is missing from earlier periods too." %}
     </p>
 
-    {# The same view as a square, light image for a post: a PNG made in the browser from image.svg; the SVG itself as a link. #}
-    <p class="growth__share">
-      <button type="button" class="btn btn--secondary btn--sm" id="growth-download" data-src="{{ image_url }}" data-filename="fmly-{% if by %}{{ by }}-{% endif %}{% now 'Y-m-d' %}.png" data-busy="{% translate 'making the image…' %}" hidden><i class="bi bi-download"></i> {% translate "download as image"|capfirst %}</button>
-      <a class="growth__share-svg" href="{{ image_url }}" download="fmly-{% if by %}{{ by }}-{% endif %}{% now 'Y-m-d' %}.svg">{% translate "as SVG" %}</a>
-    </p>
+    {% include 'dashboard/_growth_share.html' %}
 
     <details class="growth__table">
       <summary>{% translate "show as table"|capfirst %}</summary>
@@ -72,36 +74,37 @@
 {% block template_js %}
 <script>
   // Download as image: image.svg (this view, square and light) drawn on a
-  // canvas at twice its size, saved as a PNG - for a post. Without JS the
-  // button stays hidden; the SVG link works either way.
+  // canvas at twice its size, saved as a PNG - for a post; each button its
+  // own image (by date: each panel too). Without JS the buttons stay hidden.
   (() => {
-    const button = document.getElementById('growth-download');
-    if (!button) return;
-    button.hidden = false;
-    const label = button.innerHTML;
-    button.addEventListener('click', async () => {
-      button.disabled = true;
-      button.textContent = button.dataset.busy;
-      try {
-        const svg = await (await fetch(button.dataset.src, {credentials: 'same-origin'})).text();
-        const url = URL.createObjectURL(new Blob([svg], {type: 'image/svg+xml'}));
-        const image = new Image();
-        await new Promise((resolve, reject) => { image.onload = resolve; image.onerror = reject; image.src = url; });
-        const canvas = document.createElement('canvas');
-        canvas.width = image.naturalWidth * 2;
-        canvas.height = image.naturalHeight * 2;
-        canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
-        URL.revokeObjectURL(url);
-        const png = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
-        const link = Object.assign(document.createElement('a'), {href: URL.createObjectURL(png), download: button.dataset.filename});
-        document.body.append(link);
-        link.click();
-        link.remove();
-        setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-      } finally {
-        button.disabled = false;
-        button.innerHTML = label;
-      }
+    document.querySelectorAll('[data-growth-download-label]').forEach((label) => { label.hidden = false; });
+    document.querySelectorAll('[data-growth-download]').forEach((button) => {
+      button.hidden = false;
+      const label = button.innerHTML;
+      button.addEventListener('click', async () => {
+        button.disabled = true;
+        button.textContent = button.dataset.busy;
+        try {
+          const svg = await (await fetch(button.dataset.src, {credentials: 'same-origin'})).text();
+          const url = URL.createObjectURL(new Blob([svg], {type: 'image/svg+xml'}));
+          const image = new Image();
+          await new Promise((resolve, reject) => { image.onload = resolve; image.onerror = reject; image.src = url; });
+          const canvas = document.createElement('canvas');
+          canvas.width = image.naturalWidth * 2;
+          canvas.height = image.naturalHeight * 2;
+          canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+          URL.revokeObjectURL(url);
+          const png = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+          const link = Object.assign(document.createElement('a'), {href: URL.createObjectURL(png), download: button.dataset.filename});
+          document.body.append(link);
+          link.click();
+          link.remove();
+          setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+        } finally {
+          button.disabled = false;
+          button.innerHTML = label;
+        }
+      });
     });
   })();
 </script>

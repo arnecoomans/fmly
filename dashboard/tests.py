@@ -871,3 +871,109 @@ class GrowthImageTests(GrowthTests):
     minidom.parseString(response.content)                                  # well-formed
     page = client.get('/dashboard/growth/?by=kind&from=2026-10').content.decode().replace('&amp;', '&').replace('"', '')
     self.assertIn('data-src=/dashboard/growth/image.svg?by=kind&from=2026-10', page)   # the view shown
+
+  def test_each_panel(self):
+    """?panel=totals or added: that panel alone, the view's period kept."""
+    self.item('Oud', date(2024, 1, 10))
+    self.item('Brief', date(2026, 10, 20), kind='document')
+    client = Client()
+    self.reader.save()
+    client.force_login(self.reader)
+    page = client.get('/dashboard/growth/?by=kind&from=2026-10').content.decode().replace('&amp;', '&').replace('"', '')
+    self.assertIn('data-src=/dashboard/growth/image.svg?by=kind&from=2026-10&panel=added', page)
+    self.assertIn('data-src=/dashboard/growth/image.svg?panel=totals', client.get('/dashboard/growth/').content.decode().replace('"', ''))
+    totals = client.get('/dashboard/growth/image.svg?panel=totals').content.decode()
+    self.assertIn('IN THE ARCHIVE', totals)
+    self.assertNotIn('ADDED PER', totals)
+    added = client.get('/dashboard/growth/image.svg?panel=added').content.decode()
+    self.assertIn('ADDED PER', added)
+    self.assertNotIn('IN THE ARCHIVE', added)
+    self.assertNotIn('class="line"', added)
+    from xml.dom import minidom
+    minidom.parseString(added.encode())
+
+
+class GrowthByDateTests(GrowthTests):
+  """?by=date: items by their own date and events by when they happened,
+  per decade - books left out, the chart from the first dated item."""
+
+  def event(self, kind, year):
+    from events.models import Event
+    return Event.objects.create(kind=kind, year=year, user=self.editor, status='p')
+
+  def test_per_decade(self):
+    from .growth import by_date
+    today = date(2026, 12, 1)
+    self.item('Brief', today, kind='document', year=1913)
+    self.item('Foto', today, kind='photo', year=1918)
+    self.item('Schilderij', today, kind='artwork', year=1932)
+    self.item('Roman', today, kind='book', year=2010)        # published: left out
+    self.item('Zonder jaar', today, kind='document')
+    self.event('birth', 1650)                                 # before the first item
+    self.event('birth', 1911)
+    self.event('marriage', 1935)
+    self.event('residence', 1936)
+    data = by_date(self.request(self.editor))
+    self.assertEqual(data['decades'][0].start, 1650)          # the table: everything
+    self.assertEqual([d.start for d in data['shown']], [1910, 1920, 1930])
+    self.assertEqual(data['earlier'], {'events': 1, 'from': 1650})
+    self.assertEqual(data['shown'][0].items, {'documents': 1, 'pictures': 1, 'other': 0})
+    self.assertEqual(data['shown'][2].events, {'births': 0, 'deaths': 0, 'marriages': 1, 'other': 1})
+    self.assertEqual(data['undated']['items'], 1)
+    self.assertEqual(data['books'], 1)
+
+  def test_the_page(self):
+    self.item('Brief', date(2026, 12, 1), kind='document', year=1913)
+    self.event('birth', 1911)
+    client = Client()
+    self.reader.save()
+    client.force_login(self.reader)
+    html = client.get('/dashboard/growth/?by=date').content.decode()
+    self.assertIn('1910 – 1919', html)
+    self.assertIn('By date', html)
+    self.assertIn('/dashboard/growth/image.svg?by=date', html)            # download as image
+    image = client.get('/dashboard/growth/image.svg?by=date')
+    self.assertEqual(image['Content-Type'], 'image/svg+xml')
+    svg = image.content.decode()
+    self.assertIn('FAMILY MEMBERS ALIVE', svg)
+    self.assertIn('width="1080" height="1080"', svg)
+    # Each panel on its own, too.
+    self.assertIn('image.svg?by=date&panel=alive', html.replace('&amp;', '&'))
+    svg = client.get('/dashboard/growth/image.svg?by=date&panel=events').content.decode()
+    self.assertIn('EVENTS, BY WHEN THEY HAPPENED', svg)
+    self.assertNotIn('FAMILY MEMBERS ALIVE', svg)
+
+  def test_nothing_dated(self):
+    client = Client()
+    self.reader.save()
+    client.force_login(self.reader)
+    self.assertIn('Nothing with a date yet', client.get('/dashboard/growth/?by=date').content.decode())
+
+  def test_alive(self):
+    """Alive from birth to death; without a death to today, at most a
+    hundred years; dead without a year up to their last dated event; no
+    birth year: not counted. Family only."""
+    from events.models import Event
+    from people.models import Person
+    from .growth import alive_per_decade
+    def person(name, **fields):
+      return Person.objects.create(given_name=name, user=self.editor, status='p', visibility='c', family_connection='family', **fields)
+    def life(who, kind, year):
+      event = self.event(kind, year)
+      event.people.add(who)
+    anna, bram, cor, dirk, eef = (person(n) for n in ('Anna', 'Bram', 'Cor', 'Dirk', 'Eef'))
+    life(anna, 'birth', 1901); life(anna, 'death', 1925)
+    life(bram, 'birth', 1990)                                  # living: to today
+    life(cor, 'birth', 1850)                                   # no death, long ago: a hundred years
+    life(dirk, 'birth', 1900); life(dirk, 'death', None); life(dirk, 'marriage', 1928)
+    life(eef, 'death', 1950)                                   # no birth year
+    outsider = Person.objects.create(given_name='Fien', user=self.editor, status='p', visibility='c', family_connection='outsider')
+    life(outsider, 'birth', 1901)
+    alive, unborn = alive_per_decade(Person.objects.filter(family_connection='family'), Event.objects.all(), today=date(2026, 12, 1))
+    self.assertEqual(alive[1900], 3)          # Anna, Cor, Dirk - not Fien
+    self.assertEqual(alive[1920], 3)          # Anna to 1925, Dirk to his marriage, Cor
+    self.assertEqual(alive[1930], 1)          # Cor
+    self.assertEqual(alive[1950], 1)          # Cor's hundredth year
+    self.assertEqual(alive[1960], 0)
+    self.assertEqual(alive[2020], 1)          # Bram
+    self.assertEqual(unborn, 1)               # Eef

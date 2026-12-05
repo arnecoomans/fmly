@@ -398,3 +398,47 @@ class PurgeRecordsTests(TestCase):
     from notes.models import Note
     Note.objects.create(title='Onderzoek', body=f'Zie [Willem](person:{self.person.token})', user=self.staff, status='p')
     self.assertIn('mentioned in 1 text', self.client.get('/dashboard/housekeeping/deleted/').content.decode())
+
+
+class TagsToReviewAndPurgeTests(TestCase):
+  """A deleted tag is listed to purge, a revoked one to review - not under
+  unused tags. Purged, its links go and what carried it stays; a tag with
+  tags under it isn't purged (they hold on to it)."""
+
+  def setUp(self):
+    from core.models import Tag
+    User = get_user_model()
+    self.staff = User.objects.create(username='beheer', is_staff=True)
+    for codename in ('delete_content', 'delete_tag'):
+      self.staff.user_permissions.add(Permission.objects.get(codename=codename))
+    self.staff.save()
+    self.client = Client()
+    self.client.force_login(self.staff)
+    self.tag = Tag.objects.create(name='Oud label', user=self.staff, status='x')
+
+  def purge(self, *values, confirm=True):
+    return self.client.post('/dashboard/housekeeping/deleted/', {'action': 'purge', 'item': list(values), **({'confirm': '1'} if confirm else {})})
+
+  def test_listed_and_purged(self):
+    from core.models import Tag
+    item = Content.objects.create(name='Foto', kind='photo', user=self.staff, status='p', visibility='c')
+    item.tags.add(self.tag)
+    page = self.client.get('/dashboard/housekeeping/deleted/').content.decode().replace('"', '')
+    self.assertIn(f'value=tag:{self.tag.token}', page)
+    self.assertIn('on 1 item', page)
+    self.assertNotIn('Oud label', self.client.get('/dashboard/housekeeping/unused-tags/').content.decode())
+    self.purge(f'tag:{self.tag.token}')
+    self.assertFalse(Tag.objects.filter(pk=self.tag.pk).exists())
+    self.assertTrue(Content.objects.filter(pk=item.pk).exists())
+
+  def test_not_with_tags_under_it(self):
+    from core.models import Tag
+    Tag.objects.create(name='Kind', parent=self.tag, user=self.staff, status='p')
+    self.assertIn('has tags under it', self.client.get('/dashboard/housekeeping/deleted/').content.decode())
+    self.purge(f'tag:{self.tag.token}')
+    self.assertTrue(Tag.objects.filter(pk=self.tag.pk).exists())
+
+  def test_revoked_to_review(self):
+    from core.models import Tag
+    Tag.objects.create(name='Twijfelachtig', user=self.staff, status='r')
+    self.assertIn('Twijfelachtig', self.client.get('/dashboard/housekeeping/revoked/').content.decode())

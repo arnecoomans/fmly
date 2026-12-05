@@ -1,12 +1,12 @@
 {% load mentions %}
 {% comment %}
   Housekeeping: revoked, to review (dashboard/housekeeping.py SECTIONS) -
-  on its own page (housekeeping_section.html). People, content, events and
-  notes, by kind (review_kind). Each with its discussion: every comment on
+  on its own page (housekeeping_section.html). People, content, events,
+  notes and tags, by kind (review_kind). Each with its discussion: every comment on
   it, oldest first - the revocation reasons titled - so the case reads
   here; decided on its page: Republish, or Delete - then purged under
   "deleted, to purge". No delete here: purging for good goes through one
-  place. A note has no comments, so no discussion.
+  place. A note or tag has no comments, so no discussion.
 {% endcomment %}
 <p class="housekeeping__intro">{% translate "Pulled back by staff and waiting for a decision. Open one to republish it or delete it - then purge it under deleted, to purge." %}</p>
 {% regroup revoked by review_kind as kinds %}

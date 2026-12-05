@@ -1,0 +1,88 @@
+{% load text_filters %}
+{% comment %}
+  The archive over the years, by date (?by=date, dashboard/growth.py by_date,
+  decade_chart): items by their own date, events by when they happened and
+  family members alive, per decade - three panels over one axis, each its own scale; each decade's
+  numbers on hover (<title>) and in the table. Books left out: their date
+  is when they were published. Text in ink, never in the series' colours.
+  Context: dated, decade_chart. The table's last column, alive, is the
+  chart's last panel (its header from the panel's series).
+{% endcomment %}
+{% with chart=decade_chart %}
+  {% for panel in chart.panels %}
+    <ul class="growth__legend">
+      <li class="growth__legend-title">{% if panel.key == 'items' %}{% translate "items"|capfirst %}{% elif panel.key == 'events' %}{% translate "events"|capfirst %}{% else %}{% translate "people"|capfirst %}{% endif %}</li>
+      {% for s in panel.series %}<li><span class="growth__swatch" style="background: {{ s.colour }}"></span>{{ s.label|capfirst }} <strong>{% if panel.key == 'alive' %}{% blocktranslate with n=panel.totals.alive %}at most {{ n }}{% endblocktranslate %}{% else %}{{ panel.totals|get_item:s.key }}{% endif %}</strong></li>{% endfor %}
+    </ul>
+  {% endfor %}
+
+  <figure class="growth__figure">
+    <svg class="growth__chart" viewBox="0 0 {{ chart.width }} {{ chart.height }}" role="img" aria-labelledby="growth-date-title">
+      <title id="growth-date-title">{% translate "items and events per decade"|capfirst %}</title>
+      {% for panel in chart.panels %}
+        <g class="growth__grid">
+          {% for tick in panel.ticks %}
+            <line x1="{{ chart.left }}" x2="{{ chart.right_edge }}" y1="{{ tick.y }}" y2="{{ tick.y }}"/>
+            <text x="{{ chart.tick_x }}" y="{{ tick.y }}" dy="0.32em" text-anchor="end">{{ tick.value }}</text>
+          {% endfor %}
+        </g>
+        <g class="growth__panels"><text x="{{ chart.left }}" y="{{ panel.label_y }}">{% if panel.key == 'items' %}{% translate "items, by their date"|capfirst %}{% elif panel.key == 'events' %}{% translate "events, by when they happened"|capfirst %}{% else %}{% translate "family members alive"|capfirst %}{% endif %}</text></g>
+        {% for column in panel.columns %}
+          {% if column.total %}
+            <g class="growth__column">
+              <title>{{ column.decade.start }} – {{ column.decade.start|add:9 }}{% for s in panel.series %}{% with n=column.values|get_item:s.key %}{% if n %}
+{{ s.label|capfirst }}: {{ n }}{% endif %}{% endwith %}{% endfor %}</title>
+              <rect class="growth__hit" x="{{ column.x }}" y="{{ panel.top }}" width="{{ chart.slot }}" height="{{ chart.panel_height }}"/>
+              {% for segment in column.segments %}
+                <rect x="{{ column.bar_x }}" y="{{ segment.y }}" width="{{ chart.width_bar }}" height="{{ segment.height }}" rx="{% if forloop.last %}2{% else %}0{% endif %}" fill="{{ segment.series.colour }}"/>
+              {% endfor %}
+            </g>
+          {% endif %}
+        {% endfor %}
+        <g class="growth__axis"><line x1="{{ chart.left }}" x2="{{ chart.right_edge }}" y1="{{ panel.bottom }}" y2="{{ panel.bottom }}"/></g>
+      {% endfor %}
+      <g class="growth__axis">
+        {% for label in chart.time_labels %}<text x="{{ label.x }}" y="{{ chart.axis_y }}" text-anchor="middle">{{ label.text }}</text>{% endfor %}
+      </g>
+    </svg>
+  </figure>
+
+
+  <p class="growth__caption">
+    {% blocktranslate trimmed with items=dated.undated.items events=dated.undated.events %}
+      Without a year, not in the chart: {{ items }} items, {{ events }} events.
+    {% endblocktranslate %}
+    {% blocktranslate trimmed count people=dated.undated.people %}
+      Alive: family members from their birth to their death; without a death, to today - at most a hundred years; dead without a year, up to the last thing known of them. {{ people }} without a year of birth isn't counted.
+    {% plural %}
+      Alive: family members from their birth to their death; without a death, to today - at most a hundred years; dead without a year, up to the last thing known of them. {{ people }} without a year of birth aren't counted.
+    {% endblocktranslate %}
+    {% if dated.earlier.events %}{% blocktranslate trimmed count events=dated.earlier.events with first=dated.first decade=dated.earlier.from %}
+      The chart starts at the first dated item ({{ first }}); {{ events }} event is older, back to the {{ decade }}s - in the table.
+    {% plural %}
+      The chart starts at the first dated item ({{ first }}); {{ events }} events are older, back to the {{ decade }}s - in the table.
+    {% endblocktranslate %}{% endif %}
+    {% blocktranslate trimmed count books=dated.books %}
+      Books are left out ({{ books }}): their date is when they were published, not something that happened in the family.
+    {% plural %}
+      Books are left out ({{ books }}): their date is when they were published, not something that happened in the family.
+    {% endblocktranslate %}
+    {% translate "As you may see them." %}
+  </p>
+
+  {% include 'dashboard/_growth_share.html' %}
+
+  <details class="growth__table">
+    <summary>{% translate "show as table"|capfirst %}</summary>
+    <table class="table table-sm">
+      <thead>
+        <tr><th scope="col">{% translate "decade"|capfirst %}</th>{% for panel in chart.panels %}{% for s in panel.series %}<th scope="col" class="text-end">{{ s.label|capfirst }}</th>{% endfor %}{% endfor %}</tr>
+      </thead>
+      <tbody>
+        {% for decade in dated.decades %}
+          <tr><th scope="row">{{ decade.start }} – {{ decade.start|add:9 }}</th>{% for s in dated.items %}<td class="text-end">{{ decade.items|get_item:s.key }}</td>{% endfor %}{% for s in dated.events %}<td class="text-end">{{ decade.events|get_item:s.key }}</td>{% endfor %}<td class="text-end">{{ decade.alive.alive }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </details>
+{% endwith %}

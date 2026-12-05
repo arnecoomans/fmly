@@ -2,7 +2,9 @@
 {% comment %}
   The archive over the years as a square, light image to share
   (dashboard.views.GrowthImageView): title and period above, the chart
-  (dashboard/growth.py chart(), SQUARE), the site and the day below. Its
+  (dashboard/growth.py chart(), SQUARE), the site and the day below.
+  ?panel=totals or added: that panel alone (SQUARE_TOTALS, SQUARE_ADDED) -
+  the bars' legend then counts what was added in the period. Its
   own colours, not the site's CSS variables: an image stands alone - and
   stays light, whatever the viewer's mode. No links, no hover.
 {% endcomment %}
@@ -30,23 +32,27 @@
 
   <text class="title" x="{{ chart.left }}" y="92">{% translate "the archive over the years"|capfirst %}</text>
   <text class="sub" x="{{ chart.left }}" y="134">{{ data.start|date:"j F Y" }} – {{ data.end|date:"j F Y" }}{% if by %} · {% translate "items by kind" %}{% endif %}</text>
+  {% if panel == 'added' %}
+  <text class="legend" x="{{ chart.left }}" y="186">{% for sum in chart.added_sums %}<tspan fill="{{ sum.series.colour }}"{% if not forloop.first %} dx="30"{% endif %}>■</tspan> {{ sum.series.label|capfirst }} <tspan class="n">+{{ sum.total }}</tspan>{% endfor %}</text>
+  {% else %}
   <text class="legend" x="{{ chart.left }}" y="186">{% for line in chart.lines %}<tspan fill="{{ line.series.colour }}"{% if not forloop.first %} dx="30"{% endif %}>■</tspan> {{ line.series.label|capfirst }} <tspan class="n">{{ line.total }}</tspan>{% endfor %}</text>
+  {% endif %}
 
-  <text class="panel" x="{{ chart.left }}" y="{{ chart.panel_label_y }}">{% translate "in the archive"|upper %}</text>
-  <text class="panel" x="{{ chart.left }}" y="{{ chart.added_label_y }}">{{ added_label|upper }}</text>
+  {% if panel != 'added' %}<text class="panel" x="{{ chart.left }}" y="{{ chart.panel_label_y }}">{% translate "in the archive"|upper %}</text>{% endif %}
+  {% if panel != 'totals' %}<text class="panel" x="{{ chart.left }}" y="{{ chart.added_label_y }}">{{ added_label|upper }}</text>{% endif %}
 
-  {% for tick in chart.total_ticks %}<line class="grid" x1="{{ chart.left }}" x2="{{ chart.right_edge }}" y1="{{ tick.y }}" y2="{{ tick.y }}"/><text class="tick" x="{{ chart.tick_x }}" y="{{ tick.y }}" dy="0.32em" text-anchor="end">{{ tick.value }}</text>{% endfor %}
-  {% for tick in chart.added_ticks %}<line class="grid" x1="{{ chart.left }}" x2="{{ chart.right_edge }}" y1="{{ tick.y }}" y2="{{ tick.y }}"/><text class="tick" x="{{ chart.tick_x }}" y="{{ tick.y }}" dy="0.32em" text-anchor="end">{{ tick.value }}</text>{% endfor %}
+  {% if panel != 'added' %}{% for tick in chart.total_ticks %}<line class="grid" x1="{{ chart.left }}" x2="{{ chart.right_edge }}" y1="{{ tick.y }}" y2="{{ tick.y }}"/><text class="tick" x="{{ chart.tick_x }}" y="{{ tick.y }}" dy="0.32em" text-anchor="end">{{ tick.value }}</text>{% endfor %}{% endif %}
+  {% if panel != 'totals' %}{% for tick in chart.added_ticks %}<line class="grid" x1="{{ chart.left }}" x2="{{ chart.right_edge }}" y1="{{ tick.y }}" y2="{{ tick.y }}"/><text class="tick" x="{{ chart.tick_x }}" y="{{ tick.y }}" dy="0.32em" text-anchor="end">{{ tick.value }}</text>{% endfor %}{% endif %}
 
   {% if chart.launch %}<g class="launch"><line x1="{{ chart.launch.x }}" x2="{{ chart.launch.x }}" y1="{{ chart.lines_top }}" y2="{{ chart.bars_bottom }}"/><text x="{{ chart.launch.label_x }}" y="{{ chart.launch_label_y }}">FMLY 3.0</text></g>{% endif %}
 
-  {% for column in chart.columns %}{% for segment in column.segments %}<rect x="{{ column.bar_x }}" y="{{ segment.y }}" width="{{ column.width }}" height="{{ segment.height }}" fill="{{ segment.series.colour }}"/>{% endfor %}{% endfor %}
+  {% if panel != 'totals' %}{% for column in chart.columns %}{% for segment in column.segments %}<rect x="{{ column.bar_x }}" y="{{ segment.y }}" width="{{ column.width }}" height="{{ segment.height }}" fill="{{ segment.series.colour }}"/>{% endfor %}{% endfor %}{% endif %}
 
-  {% for line in chart.lines %}
+  {% if panel != 'added' %}{% for line in chart.lines %}
     <path class="line" d="{{ line.path }}" stroke="{{ line.series.colour }}"/>
     <circle class="end" cx="{{ chart.right_edge }}" cy="{{ line.y }}" r="6" fill="{{ line.series.colour }}"/>
     <text class="label" x="{{ chart.label_x }}" y="{{ line.label_y }}" dy="0.32em"><tspan class="n">{{ line.total }}</tspan> {{ line.series.label }}</text>
-  {% endfor %}
+  {% endfor %}{% endif %}
 
   <line class="axis" x1="{{ chart.left }}" x2="{{ chart.right_edge }}" y1="{{ chart.bars_bottom }}" y2="{{ chart.bars_bottom }}"/>
   {% for label in chart.time_labels %}<text class="tick" x="{{ label.x }}" y="{{ chart.axis_y }}" text-anchor="middle">{{ label.text }}</text>{% endfor %}

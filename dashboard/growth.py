@@ -230,6 +230,11 @@ Layout = namedtuple('Layout', [
 ])
 WIDE = Layout(960, None, 44, 150, 24, 260, 36, 110, 28, 16, 48)
 SQUARE = Layout(1080, 1080, 72, 310, 250, 460, 76, 170, 46, 28, 84)
+# One panel on its own, square (?panel=): the other gets no height - and
+# the image template leaves it out.
+SQUARE_TOTALS = Layout(1080, 1080, 72, 310, 250, 690, 0, 0, 46, 28, 84)
+SQUARE_ADDED = Layout(1080, 1080, 72, 40, 250, 0, 0, 690, 46, 28, 84)
+PANELS = {'totals': SQUARE_TOTALS, 'added': SQUARE_ADDED}
 
 
 def nice_max(value):
@@ -352,6 +357,7 @@ def chart(data, zoom_url=None, layout=WIDE):
   bars_top = TOP + LINES_HEIGHT + GAP
   top_added = nice_max(max((sum(p.added.values()) for p in periods), default=0))
   scale = BARS_HEIGHT / top_added
+  added_sums = [{'series': s, 'total': sum(p.added[s.key] for p in periods)} for s in series]
   width = max(slot - 2, 1)          # a 2px gap between neighbours
   columns = []
   for i, period in enumerate(periods):
@@ -379,8 +385,9 @@ def chart(data, zoom_url=None, layout=WIDE):
     'width': WIDTH, 'height': HEIGHT, 'left': LEFT, 'tick_x': LEFT - round(layout.label_space * 0.4),
     'right_edge': WIDTH - RIGHT, 'label_x': WIDTH - RIGHT + round(layout.label_space * 0.6),
     'lines': lines, 'columns': columns, 'slot': coord(slot),
+    'added_sums': [a for a in added_sums if a['total']],   # the legend of the bars on their own
     'total_ticks': [{'value': v, 'y': coord(y_total(v))} for v in ticks(top_total)],
-    'added_ticks': [{'value': v, 'y': coord(bars_top + BARS_HEIGHT - v * scale)} for v in ticks(top_added, 2)],
+    'added_ticks': [{'value': v, 'y': coord(bars_top + BARS_HEIGHT - v * scale)} for v in ticks(top_added, 4 if BARS_HEIGHT > 300 else 2)],
     'lines_top': TOP, 'panel_label_y': TOP - round(layout.label_space * 0.75), 'added_label_y': bars_top - round(layout.label_space * 0.75),
     'hit_height': LINES_HEIGHT + GAP + BARS_HEIGHT,
     'bars_bottom': bars_top + BARS_HEIGHT,
@@ -389,4 +396,180 @@ def chart(data, zoom_url=None, layout=WIDE):
     'axis_y': bars_top + BARS_HEIGHT + round(layout.axis * 0.65),
     'footer_right': WIDTH - LEFT, 'footer_y': HEIGHT - 40,
     'launch': launch,
+  }
+
+
+# The view by date (?by=date): not when things were added, but the years
+# they're about - items by their own date, events by when they happened,
+# per decade: what's known of each stretch of the family's past, and where
+# the events have little behind them. Books are left out: a book's date is
+# when it was published - what someone read, not the family's history.
+DATE = 'date'
+DATED_ITEMS = (
+  Series('documents', _("documents"), '#2a78d6'),
+  Series('pictures', _("photos & artworks"), '#eb6834'),
+  Series('other', _("other items"), '#eda100'),
+)
+DATED_ITEM_KINDS = {'documents': ('document',), 'pictures': ('photo', 'artwork')}
+DATED_EVENTS = (
+  Series('births', _("births"), '#2a78d6'),
+  Series('deaths', _("deaths"), '#eb6834'),
+  Series('marriages', _("marriages"), '#1baf7a'),
+  Series('other', _("other events"), '#eda100'),
+)
+DATED_EVENT_KINDS = {'births': ('birth',), 'deaths': ('death',), 'marriages': ('marriage',)}
+
+DATED_ALIVE = (Series('alive', _("family members alive"), '#eb6834'),)   # people's colour, as on the growth chart
+
+Decade = namedtuple('Decade', 'start items events alive')
+
+# Without a death, someone born longer ago than this is taken to have
+# lived this long - not to today (born over a hundred years ago without a
+# death is a loose end of its own).
+LIFESPAN = 100
+
+
+def alive_per_decade(people, events, today=None):
+  """({decade: how many of `people` were alive in it}, how many have no
+  birth year). Alive from the birth year up to and including the death
+  year; without a death, to today - or LIFESPAN years, born longer ago;
+  dead without a year: as far as known, up to their last dated event (a
+  marriage, a move) or their birth. Births and deaths from `events`: what
+  this viewer may see."""
+  from collections import Counter
+  year_now = (today or timezone.localdate()).year
+  ids = set(people.values_list('pk', flat=True))
+  mine = events.filter(people__in=ids)
+  born, died, dead, last = {}, {}, set(), {}
+  for pk, kind, year in mine.filter(kind__in=('birth', 'death')).values_list('people', 'kind', 'year'):
+    if pk not in ids:
+      continue
+    if kind == 'birth' and year:
+      born[pk] = year
+    elif kind == 'death':
+      dead.add(pk)
+      if year:
+        died[pk] = year
+  for pk, year in mine.exclude(year=None).values_list('people', 'year'):
+    if pk in ids:
+      last[pk] = max(year, last.get(pk, year))
+  alive = Counter()
+  for pk, birth in born.items():
+    if pk in died:
+      end = died[pk]
+    elif pk in dead:
+      end = max(last.get(pk, birth), birth)
+    else:
+      end = min(year_now, birth + LIFESPAN)
+    for decade in range(birth // 10 * 10, max(end, birth) // 10 * 10 + 1, 10):
+      alive[decade] += 1
+  return alive, len(ids) - len(born)
+
+
+def _group(kind, kinds):
+  """The group a kind counts in - 'other' for any not named."""
+  return next((key for key, named in kinds.items() if kind in named), 'other')
+
+
+def by_date(request):
+  """Items (not books) and events this viewer may see, per decade of their
+  own year - from the first decade with either to the last (`decades`,
+  for the table); how many have no year, and how many books were left out.
+  The chart (`shown`) starts at the first dated item: a few events reach
+  centuries further back (a line of descent), which would squeeze the rest
+  - counted in `earlier`. None when nothing is dated."""
+  from collections import defaultdict
+  querysets = counted(request)
+  items = querysets['content'].exclude(kind='book')
+  events = querysets['events']
+  counts = {'items': defaultdict(lambda: dict.fromkeys((s.key for s in DATED_ITEMS), 0)),
+            'events': defaultdict(lambda: dict.fromkeys((s.key for s in DATED_EVENTS), 0))}
+  for name, queryset, kinds in (('items', items, DATED_ITEM_KINDS), ('events', events, DATED_EVENT_KINDS)):
+    for year, kind, n in queryset.exclude(year=None).values_list('year', 'kind').annotate(n=Count('pk')).order_by():
+      counts[name][year // 10 * 10][_group(kind, kinds)] += n
+  alive, unborn = alive_per_decade(querysets['people'], events)
+  dated = set(counts['items']) | set(counts['events']) | set(alive)
+  if not dated:
+    return None
+  begin = min(counts['items']) if counts['items'] else min(dated)   # before the lookups below fill in every decade
+  decades = [
+    Decade(start, counts['items'][start], counts['events'][start], {'alive': alive.get(start, 0)})
+    for start in range(min(dated), max(dated) + 1, 10)
+  ]
+  shown = [d for d in decades if d.start >= begin]
+  earlier = [d for d in decades if d.start < begin]
+  return {
+    'decades': decades, 'shown': shown,
+    'earlier': {'events': sum(sum(d.events.values()) for d in earlier), 'from': earlier[0].start if earlier else None},
+    'first': shown[0].start, 'last': min(shown[-1].start + 9, timezone.localdate().year),
+    'items': DATED_ITEMS, 'events': DATED_EVENTS, 'alive': DATED_ALIVE,
+    'totals': {
+      'items': {s.key: sum(d.items[s.key] for d in decades) for s in DATED_ITEMS},
+      'events': {s.key: sum(d.events[s.key] for d in decades) for s in DATED_EVENTS},
+      'alive': {'alive': max((d.alive['alive'] for d in decades), default=0)},   # the most at once, not a sum
+    },
+    'undated': {'items': items.filter(year=None).count(), 'events': events.filter(year=None).count(), 'people': unborn},
+    'books': querysets['content'].filter(kind='book').count(),
+  }
+
+
+# height: None - as high as the panels need; a number - the image's (square).
+DateLayout = namedtuple('DateLayout', 'width height left right top panel_height gap axis label_space')
+DATE_WIDE = DateLayout(960, None, 44, 16, 24, 160, 44, 28, 44)
+DATE_SQUARE = DateLayout(1080, 1080, 72, 40, 318, 166, 66, 46, 84)
+DATE_SINGLE = DateLayout(1080, 1080, 72, 40, 250, 690, 0, 46, 84)   # one panel, square (?panel=)
+
+# The panels of the view by date, in order - each also an image of its own.
+DATE_PANELS = ('items', 'events', 'alive')
+
+
+def decade_chart(data, layout=DATE_WIDE, only=None):
+  """Three panels over one axis of decades: items, events, family alive -
+  each a (stacked) bar per decade on a scale of its own; `only`: that one (the numbers differ; one
+  scale per panel, never two on one). Coordinates as strings (coord)."""
+  decades = data['shown']
+  inner = layout.width - layout.left - layout.right
+  slot = inner / len(decades)
+  width = max(slot - 2, 1)
+  panels = []
+  top = layout.top
+  for key in DATE_PANELS:
+    if only and key != only:
+      continue
+    series = data[key]
+    highest = nice_max(max(sum(getattr(d, key).values()) for d in decades))
+    bottom = top + layout.panel_height
+    scale = layout.panel_height / highest
+    columns = []
+    for i, decade in enumerate(decades):
+      values = getattr(decade, key)
+      base, segments = bottom, []
+      for s in series:
+        n = values[s.key]
+        if n:
+          height = n * scale
+          segments.append({'series': s, 'y': coord(base - height), 'height': coord(height)})
+          base -= height
+      columns.append({'x': coord(layout.left + i * slot), 'bar_x': coord(layout.left + i * slot + (slot - width) / 2),
+                      'decade': decade, 'values': values, 'total': sum(values.values()), 'segments': segments})
+    panels.append({
+      'key': key, 'series': series, 'columns': columns,
+      'label_y': coord(top - 8), 'bottom': coord(bottom), 'top': coord(top),
+      'ticks': [{'value': v, 'y': coord(bottom - v * scale)} for v in ticks(highest)],
+      'totals': data['totals'][key],
+    })
+    top = bottom + layout.gap
+  bottom = top - layout.gap
+  # A year at each half century - every century when that crowds.
+  every = 50
+  while every / 10 * slot < layout.label_space:
+    every *= 2
+  labels = [{'x': coord(layout.left + i * slot + slot / 2), 'text': d.start}
+            for i, d in enumerate(decades) if d.start % every == 0]
+  return {
+    'width': layout.width, 'height': layout.height or int(bottom + layout.axis + 4),
+    'footer_right': layout.width - layout.left, 'footer_y': (layout.height or 0) - 40,
+    'left': layout.left, 'right_edge': coord(layout.width - layout.right), 'tick_x': layout.left - 6,
+    'slot': coord(slot), 'width_bar': coord(width), 'panels': panels, 'panel_height': layout.panel_height,
+    'bars_bottom': coord(bottom), 'axis_y': coord(bottom + layout.axis - 8), 'time_labels': labels,
   }

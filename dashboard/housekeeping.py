@@ -4,17 +4,18 @@ the archive's storage, checked by eye - for staff who may delete content.
 An overview of counts in groups (SECTIONS), each section a page of
 its own (/dashboard/housekeeping/<section>/).
 
-- revoked, to review: people, content, events and notes pulled back by
+- revoked, to review: people, content, events, notes and tags pulled back by
   staff, by kind, with the discussion -
   every revocation reason (a titled comment) and what was said since -
   republished or deleted on their page.
 
-- deleted items: content, people, events, notes and comments with status
+- deleted items: content, people, events, notes, tags and comments with status
   "deleted" (hidden from everyone, but the record - and an item's file -
   still there) - purge: for good, with its links. An item takes its file,
   thumbnails and parts (so one with parts that aren't deleted can't be
   purged); a person their family relations and the events only they are in
-  (their birth, their death); a person with a user account can't be purged.
+  (their birth, their death); a person with a user account can't be purged,
+  nor a tag with tags under it.
   Mentions of it in other texts then lead nowhere (listed there).
 - files without a record: files under MEDIA_ROOT/content/ no item points
   to (an old name, an abandoned upload) - delete the file.
@@ -131,11 +132,11 @@ def purge_models():
   """{kind: model} - what can be deleted and then purged here, in the
   page's order: (kind is the value's prefix in the form, 'person:<token>')."""
   from content.models import Content
-  from core.models import Comment
+  from core.models import Comment, Tag
   from events.models import Event
   from notes.models import Note
   from people.models import Person
-  return {'content': Content, 'person': Person, 'event': Event, 'note': Note, 'comment': Comment}
+  return {'content': Content, 'person': Person, 'event': Event, 'note': Note, 'tag': Tag, 'comment': Comment}
 
 
 def deleted_items():
@@ -225,11 +226,11 @@ def attach_admin_urls(items, user):
 
 
 def _record_consequences(item):
-  """A person, event, note or comment: its links, and texts mentioning it -
+  """A person, event, note, tag or comment: its links, and texts mentioning it -
   and `purge_related`: what it's linked to, still there, to open and check
   why it was deleted (a person: their family, and anyone of the same name)."""
   from cmnsd.models.mixins import StatusMixin
-  from core.models import Comment
+  from core.models import Comment, Tag
   from events.models import Event
   from notes.models import Note
   from people.models import Person
@@ -282,6 +283,23 @@ def _record_consequences(item):
       _related(gettext("events"), item.events.exclude(status=Event.Status.DELETED)),
       _related(gettext("content"), item.content.exclude(status=StatusMixin.Status.DELETED)),
       _related(gettext("places"), item.places.all()),
+    ]
+  elif isinstance(item, Tag):
+    # Its links go (what carries it stays); tags under it hold on to it
+    # (parent: PROTECT) - move or purge those first.
+    children = list(item.children.all())
+    counts = (
+      (item.content.count(), ngettext_lazy("on %(n)s item", "on %(n)s items", 'n')),
+      (item.people.count(), ngettext_lazy("on %(n)s person", "on %(n)s people", 'n')),
+      (item.notes.count(), ngettext_lazy("in %(n)s note", "in %(n)s notes", 'n')),
+      mentions,
+    )
+    if children:
+      item.blocked = gettext("has tags under it - move or purge those first")
+    item.purge_related = [
+      _related(gettext("under it"), children),
+      _related(gettext("content"), item.content.exclude(status=StatusMixin.Status.DELETED)),
+      _related(gettext("people"), item.people.exclude(status=Person.Status.DELETED), _lifespan),
     ]
   else:
     counts = ()
@@ -383,12 +401,13 @@ def delete_files(names):
 
 def unused_tags():
   """Tags nothing carries and nothing sits under - not the "Loose end" tag
-  (core.tags: found by its slug, used now and then)."""
+  (core.tags: found by its slug, used now and then), and not a deleted one:
+  that's under deleted, to purge."""
   from core.models import Tag
   from core.tags import LOOSE_END_SLUG
   return list(
     Tag.objects.filter(content__isnull=True, people__isnull=True, notes__isnull=True, children__isnull=True)
-    .exclude(slug=LOOSE_END_SLUG, parent=None).select_related('parent', 'user').distinct().order_by('name')
+    .exclude(slug=LOOSE_END_SLUG, parent=None).exclude(status=Tag.Status.DELETED).select_related('parent', 'user').distinct().order_by('name')
   )
 
 
@@ -426,7 +445,7 @@ def delete_unused(objects, user):
 
 
 def revoked_items():
-  """Everything under review: revoked people, content, events and notes -
+  """Everything under review: revoked people, content, events, notes and tags -
   by kind, newest first within each (`review_kind`: the kind's name, for
   the page's headings). Each with its discussion (`discussion`: every
   comment on it, oldest first - the revocation reasons, titled, made when
@@ -435,13 +454,13 @@ def revoked_items():
   comments: no discussion. Deleted comments left out; hidden ones shown -
   this is for staff. One query per kind, and one for the comments."""
   from content.models import Content
-  from core.models import Comment
+  from core.models import Comment, Tag
   from django.contrib.contenttypes.models import ContentType
   from events.models import Event
   from notes.models import Note
   from people.models import Person
   items = []
-  for model in (Person, Content, Event, Note):
+  for model in (Person, Content, Event, Note, Tag):
     found = list(model.objects.filter(status=model.Status.REVOKED).order_by('-date_modified'))
     for item in found:
       item.review_kind = model._meta.verbose_name_plural
