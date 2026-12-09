@@ -19,8 +19,9 @@ def may_manage_accounts(user):
 
 def waiting():
   """Accounts waiting for approval: inactive and never signed in - one that
-  was switched off later has signed in before, and isn't waiting."""
-  return get_user_model().objects.filter(is_active=False, last_login__isnull=True).order_by('-date_joined')
+  was switched off later has signed in before, and isn't waiting. With the
+  reason they gave (cmnsd RegistrationRequest), if any."""
+  return get_user_model().objects.filter(is_active=False, last_login__isnull=True).select_related('registration_request').order_by('-date_joined')
 
 
 def approve(user):

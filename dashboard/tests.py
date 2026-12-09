@@ -454,6 +454,26 @@ class AccountsTests(DashboardTestCase):
     self.client.force_login(self.staff)
     self.new = User.objects.create(username='nieuw', is_active=False)
 
+  def test_the_reason_they_gave(self):
+    """Why they'd like an account (cmnsd RegistrationRequest), under their
+    name - "no reason given" for one from before; declined, it goes too."""
+    from cmnsd.models import RegistrationRequest
+    User = get_user_model()
+    asked = User.objects.create(username='nicht', is_active=False)
+    RegistrationRequest.objects.create(user=asked, reason='Nicht van Eric, via de verjaardag')
+    page = self.client.get('/dashboard/accounts/').content.decode()
+    self.assertIn('Nicht van Eric, via de verjaardag', page)
+    self.assertIn('no reason given', page)                                  # nieuw, from before
+    self.client.post('/dashboard/accounts/', {'account': asked.pk, 'action': 'decline'})
+    self.assertFalse(RegistrationRequest.objects.exists())
+
+  def test_the_registration_form_asks(self):
+    """With approval, registering asks why - in this site's words."""
+    from django.test import override_settings
+    with override_settings(CMNSD_REGISTRATION_REQUIRES_APPROVAL=True):
+      page = Client().get('/accounts/register/').content.decode()
+    self.assertIn('how are you related to the family', page)
+
   def test_only_staff_who_may_change_users(self):
     other = Client()
     other.force_login(self.editor)

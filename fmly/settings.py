@@ -241,6 +241,10 @@ CMNSD_MARKDOWN_EXTENSIONS = [
 # When a user registers, the account requires approval before logging in.
 # If false, the user can log in immediately after registration. 
 CMNSD_REGISTRATION_REQUIRES_APPROVAL = env.bool('CMNSD_REGISTRATION_REQUIRES_APPROVAL', default=False)
+# With approval, registering asks why (CMNSD_REGISTRATION_REASON, unset: it
+# follows approval) - shown under Accounts, to know who's asking. The hint
+# under that field, in this site's words:
+CMNSD_REGISTRATION_REASON_HELP = _("Who are you - how are you related to the family, or who told you about this site?")
 # Login links (cmnsd/login_links.py): staff mail someone a link that logs them
 # in once, and the login page offers "mail me a login link". Off unless set.
 CMNSD_LOGIN_LINKS = env.bool('CMNSD_LOGIN_LINKS', default=False)

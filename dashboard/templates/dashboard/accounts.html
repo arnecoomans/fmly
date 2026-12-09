@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% comment %}
   Accounts (dashboard.views.AccountsView, dashboard/accounts.py): waiting
-  for approval - approve, or decline (deletes the account, after a
+  for approval - with the reason they gave - approve, or decline (deletes the account, after a
   question) - and every active account by most recent activity, with its
   email address. With login links on (login_links): "send login link" per
   account and its open invite (_account_row.html), "approve and send" for
@@ -27,6 +27,10 @@
           <li class="account-row">
             <span class="account-row__name">{{ account.get_full_name|default:account.username }}
               <span class="account-row__meta">{{ account.username }}{% if account.email %} · {{ account.email }}{% endif %} · {% blocktranslate with when=account.date_joined|timesince %}registered {{ when }} ago{% endblocktranslate %}</span>
+              {# Why they'd like an account (cmnsd RegistrationRequest) - in their words. #}
+              {% with reason=account.registration_request.reason %}
+                {% if reason %}<span class="account-row__reason">{{ reason|linebreaksbr }}</span>{% else %}<span class="account-row__meta">{% translate "no reason given" %}</span>{% endif %}
+              {% endwith %}
             </span>
             <span class="account-row__actions">
               <form method="post">{% csrf_token %}<input type="hidden" name="account" value="{{ account.pk }}"><input type="hidden" name="action" value="approve"><button type="submit" class="btn btn--primary btn--sm">{% translate "approve"|capfirst %}</button></form>

@@ -2101,6 +2101,7 @@ a.mention:hover { text-decoration-color: currentColor; }
 .account-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: 8px 0; border-bottom: 1px solid var(--color-border); }
 .account-row__name { display: flex; flex-direction: column; flex: 1; min-width: 0; font-size: var(--text-sm); overflow-wrap: anywhere; }
 .account-row__meta { font-size: var(--text-xs); color: var(--color-ink-3); }
+.account-row__reason { display: block; margin-top: var(--space-1); font-size: var(--text-sm); font-weight: 400; color: var(--color-ink-2); max-width: 40rem; }
 .account-row__when { flex-shrink: 0; text-align: right; font-size: var(--text-xs); color: var(--color-ink-3); }
 .account-row__actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 .account-row__inline { display: inline; margin: 0; }

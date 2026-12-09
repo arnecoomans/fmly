@@ -70,7 +70,7 @@ It counts as the numbers on the dashboard do - what you may see, people only fam
 ## Accounts
 
 For staff who may change users, under *Accounts* in the user menu (top right):
-- **Waiting for approval:** approve or decline each new account.
+- **Waiting for approval:** approve or decline each new account - with why they'd like one, in their own words: registering asks who they are and how they're related to the family, or who told them about the site (*no reason given* for accounts from before). The reason is also in the mail about a new registration, and on the account in the admin.
 - **Activity:** every active account, with its email address, last sign-in and last activity.
 - **With login links on** (`CMNSD_LOGIN_LINKS`): per account, icons - point at one for its name:
   - the envelope, *send login link*: a page for an optional message and a page to land on, and the link signs them in once, for 7 days. Staff accounts too, and your own: to sign in on another device. Greyed out where no link can be sent, saying why - usually no email address;

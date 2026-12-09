@@ -8,6 +8,7 @@ from django.utils.text import capfirst
 from django.utils.translation import gettext_lazy as _
 
 from cmnsd.admin.login_links import LoginLinkUserAdminMixin
+from cmnsd.admin.registration import RegistrationUserAdminMixin
 from cmnsd.admin.mixins import (
   TimestampAdminMixin, StatusAdminMixin, VisibilityAdminMixin, OwnershipAdminMixin,
   HierarchyAdminMixin, TranslationAliasAdminMixin,
@@ -119,7 +120,7 @@ admin.site.unregister(get_user_model())
 
 
 @admin.register(get_user_model())
-class UserAdmin(LoginLinkUserAdminMixin, DjangoUserAdmin):
+class UserAdmin(RegistrationUserAdminMixin, LoginLinkUserAdminMixin, DjangoUserAdmin):
   form = AccountChangeForm
   # Under personal info, next to the name and address.
   fieldsets = tuple(
