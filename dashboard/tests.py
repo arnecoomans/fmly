@@ -502,6 +502,28 @@ class AccountsTests(DashboardTestCase):
     self.client.post('/dashboard/accounts/', {'account': self.reader.pk, 'action': 'decline'})
     self.assertTrue(get_user_model().objects.filter(pk=self.reader.pk).exists())
 
+  def test_approved_they_get_an_email(self):
+    """Approve mails them that they can sign in - in their language, with
+    the sign-in page and their username; "approve and send" doesn't (a
+    login link comes instead); no address: staff are told."""
+    from django.core import mail
+    from django.test import override_settings
+    self.new.email = 'nieuw@example.org'
+    self.new.save()
+    with override_settings(EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend'):
+      response = self.client.post('/dashboard/accounts/', {'account': self.new.pk, 'action': 'approve'}, follow=True, HTTP_ACCEPT_LANGUAGE='nl')
+    self.assertEqual(len(mail.outbox), 1)
+    self.assertEqual(mail.outbox[0].to, ['nieuw@example.org'])
+    self.assertIn('/accounts/login/', mail.outbox[0].body)
+    self.assertIn('nieuw', mail.outbox[0].body)
+    self.assertIn('is approved', mail.outbox[0].subject)                    # the site's language - not staff's (nl)
+    self.assertIn('heeft een e-mail gekregen', response.content.decode())    # staff are told in theirs
+    quiet = get_user_model().objects.create(username='zonder', is_active=False)
+    with override_settings(EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend'):
+      response = self.client.post('/dashboard/accounts/', {'account': quiet.pk, 'action': 'approve'}, follow=True)
+    self.assertEqual(len(mail.outbox), 1)
+    self.assertIn('has no email address', response.content.decode())
+
   def test_email_and_login_links(self):
     """The email address on each account; with login links on, "send login
     link" (or why not), the open invite, and "approve and send"."""

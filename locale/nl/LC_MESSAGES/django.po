@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FMLY\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 20:46+0100\n"
+"POT-Creation-Date: 2026-12-09 20:53+0100\n"
 "PO-Revision-Date: 2026-10-31 12:00+0100\n"
 "Last-Translator: Arne Coomans\n"
 "Language-Team: Dutch\n"
@@ -2999,17 +2999,32 @@ msgstr[1] "%(n)s plaatsen verwijderd."
 msgid "Nothing selected."
 msgstr "Niets geselecteerd."
 
-#: dashboard/views.py:436
+#: dashboard/views.py:437
 #, python-format
 msgid "%(name)s can sign in now."
 msgstr "%(name)s kan nu inloggen."
 
-#: dashboard/views.py:441
+#: dashboard/views.py:443
+#, python-format
+msgid "%(name)s has no email address - let them know yourself."
+msgstr "%(name)s heeft geen e-mailadres - laat het hen zelf weten."
+
+#: dashboard/views.py:448
+#, python-format
+msgid "The mail to %(name)s didn't go out - let them know yourself."
+msgstr "De mail aan %(name)s is niet verstuurd - laat het hen zelf weten."
+
+#: dashboard/views.py:450
+#, python-format
+msgid "%(name)s has been sent an email."
+msgstr "%(name)s heeft een e-mail gekregen."
+
+#: dashboard/views.py:455
 #, python-format
 msgid "%(name)s was declined and removed."
 msgstr "%(name)s is afgewezen en verwijderd."
 
-#: dashboard/views.py:443
+#: dashboard/views.py:457
 #, python-format
 msgid "%(name)s isn't waiting for approval."
 msgstr "%(name)s wacht niet op goedkeuring."

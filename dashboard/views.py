@@ -409,7 +409,8 @@ class AccountsView(TemplateView):
   (dashboard/accounts.py). Staff who may change users only. With login
   links on (cmnsd CMNSD_LOGIN_LINKS): "send login link" per account - its
   open invite shown, to revoke - "copy login link" for a superuser, and
-  "approve and send" for one waiting."""
+  "approve and send" for one waiting. Approve mails them that they can
+  sign in (cmnsd registration.send_approved)."""
   template_name = 'dashboard/accounts.html'
 
   def dispatch(self, request, *args, **kwargs):
@@ -434,6 +435,19 @@ class AccountsView(TemplateView):
     action = request.POST.get('action')
     if action in ('approve', 'approve_send') and accounts.approve(account):
       messages.success(request, _("%(name)s can sign in now.") % {'name': name})
+      if action == 'approve':
+        # Tell them (cmnsd registration.send_approved) - "approve and send"
+        # mails them a login link instead.
+        from cmnsd import registration
+        if not account.email:
+          messages.warning(request, _("%(name)s has no email address - let them know yourself.") % {'name': name})
+        else:
+          try:
+            registration.send_approved(request, account)
+          except Exception:
+            messages.error(request, _("The mail to %(name)s didn't go out - let them know yourself.") % {'name': name})
+          else:
+            messages.info(request, _("%(name)s has been sent an email.") % {'name': name})
       if action == 'approve_send':
         # On to the send page (message, page to land on) - and back here.
         return redirect(reverse('login_link_send') + '?' + urlencode({'user': account.pk, 'back': reverse('dashboard:accounts')}))
