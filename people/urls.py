@@ -6,7 +6,7 @@ app_name = 'people'
 
 urlpatterns = [
   # person/<token>/<slug>/ - the token finds the person, the slug is for
-  # reading. person/<token>/ and old person/<slug>/ addresses redirect.
+  # reading (it follows the name and years). person/<token>/ redirects.
   path('person/<str:token>/<slug:slug>/', views.PersonDetailView.as_view(), name='person_detail'),
   path('person/<str:key>/', views.person_redirect, name='person_redirect'),
   path('people/', views.PersonListView.as_view(), name='person_list'),

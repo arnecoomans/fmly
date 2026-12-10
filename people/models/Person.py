@@ -1,3 +1,5 @@
+import re
+
 from django.contrib.contenttypes.fields import GenericRelation
 from django.db import models
 from django.conf import settings
@@ -284,11 +286,43 @@ class Person(MentionableSourceMixin, TimestampMixin, TokenMixin, SlugMixin, Stat
     # stay out of the comment list (there's nothing to link to).
     return queryset.filter(private=False)
 
+  # SlugMixin: the slug follows the name and the years (issue #503). It's
+  # only for reading - the token finds the person (person/<token>/<slug>/),
+  # a stale slug redirects - so it may change: when the names change (here,
+  # on save) or a birth or death does (people/signals.py). An open page
+  # keeps its address until the next visit. `manage.py update_slugs` brings
+  # every slug up to date (after an import, or a new standard).
+  slug_follows_source = True
+
   def get_slug_source(self):
-    # SlugMixin: set once from the full name, then fixed. The URL is led by
-    # the token (person/<token>/<slug>/); the slug stays fixed because old
-    # person/<slug>/ links in texts still find people by it (person_redirect).
-    return self.get_full_name()
+    """Given names, married name, last name at birth, then the year of
+    birth and of death where known - no "née", no nickname or called name
+    (those only when there's no other name):
+    anna-maria-jansen-de-vries-1921-2013. Without a birth year the death
+    year stands alone - display only, so that's fine."""
+    names = [name for name in (self.given_name, self.married_name, self.last_name) if name]
+    if not names:
+      names = [self.called_name or self.nickname or f"{self._meta.model_name} {self.pk or ''}"]
+    years = []
+    if self.pk:   # a new person has no events yet
+      years = [str(event.year) for event in (self.birth, self.death) if event and event.year]
+    return " ".join(names + years)
+
+  def _slug_matches_source(self, base):
+    # SlugMixin accepts base-<n> (a taken slug gets -2, -3); a year would
+    # pass for that suffix too - x-1921-2013 against x-1921 once the death
+    # is gone. Collisions never get that far: at most three digits.
+    return bool(re.fullmatch(rf'{re.escape(base)}(-\d{{1,3}})?', self.slug or ''))
+
+  def refresh_slug(self):
+    """Set the slug to the standard if it no longer is - without a save():
+    no modified date, no full_clean(), no signals. True when it changed."""
+    base = self._slug_base()
+    if self._slug_matches_source(base):
+      return False
+    self.slug = self._generate_unique_slug(base)
+    type(self)._default_manager.filter(pk=self.pk).update(slug=self.slug)
+    return True
 
   def save(self, *args, **kwargs):
     # Validate the model before saving

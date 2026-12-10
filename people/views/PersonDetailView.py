@@ -13,8 +13,8 @@ class PersonDetailView(VisibilityViewMixin, DetailView):
   hidden person; status and visibility (VisibilityViewMixin) apply on top."""
   model = Person
   # person/<token>/<slug>/ - the token finds the person, the slug is for
-  # reading; another slug redirects (keeping ?open= and the like). Old
-  # /person/<slug>/ addresses go through person_redirect.
+  # reading - it follows the name and years, so another slug redirects
+  # (keeping ?open= and the like). person/<token>/ goes through person_redirect.
   slug_field = 'token'
   slug_url_kwarg = 'token'
   context_object_name = 'person'
@@ -60,13 +60,13 @@ def _to_canonical(request, person):
 
 
 def person_redirect(request, key):
-  """person/<key>/ - a token-only address, or an old one by slug (links
-  in texts, bookmarks: /person/<slug>/ before tokens) - redirects to
-  person/<token>/<slug>/. Only a person this viewer may see - a private
+  """person/<token>/ - a token-only address - redirects to
+  person/<token>/<slug>/. By token only: a slug changes with the name and
+  years, and one let go may be someone else's next. Only a person this viewer may see - a private
   one only for themself, their parents and staff (404, like PersonDetailView)."""
   view = PersonDetailView()
   view.request = request
-  person = view.get_queryset().filter(Q(token=key) | Q(slug=key)).first()
+  person = view.get_queryset().filter(token=key).first()
   if person is None:
     raise Http404("No such person.")
   return _to_canonical(request, person)

@@ -26,7 +26,7 @@ NAME_LABELS = {
 
 class PersonNamesForm(forms.ModelForm):
   """All names in one block: together they make the name shown (Person.
-  get_full_name) - and the slug, set once, stays."""
+  get_full_name) - and the slug follows them (Person.get_slug_source)."""
   class Meta:
     model = Person
     fields = NAME_FIELDS

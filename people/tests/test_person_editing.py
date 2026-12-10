@@ -318,23 +318,24 @@ class SuggestedParentTests(PersonEditTestCase):
     self.assertEqual(suggested_partners(self.mother, request), [])
 
 class PersonAddressTests(PersonEditTestCase):
-  """person/<token>/<slug>/ - the token finds the person; token-only and
-  old person/<slug>/ addresses redirect (keeping the query)."""
+  """person/<token>/<slug>/ - the token finds the person; a token-only
+  address or another slug redirects (keeping the query). By token only:
+  person/<slug>/ finds nobody (issue #503)."""
 
   def test_canonical_and_redirects(self):
     url = self.son.get_absolute_url()
     self.assertEqual(url, f'/person/{self.son.token}/{self.son.slug}/')
     self.assertEqual(self.client.get(url).status_code, 200)
-    self.assertRedirects(self.client.get(f'/person/{self.son.slug}/'), url, status_code=301)            # old links in texts
+    self.assertEqual(self.client.get(f'/person/{self.son.slug}/').status_code, 404)                     # a slug changes: never an address
     self.assertRedirects(self.client.get(f'/person/{self.son.token}/'), url, status_code=301)
     self.assertRedirects(self.client.get(f'/person/{self.son.token}/wrong/?open=birth'), f'{url}?open=birth', status_code=301)
 
   def test_hidden_and_private_stay_hidden(self):
     hidden = Person.objects.create(given_name='Verborgen', user=self.user('other'), status='p', visibility='q')
-    self.assertEqual(self.client.get(f'/person/{hidden.slug}/').status_code, 404)
+    self.assertEqual(self.client.get(f'/person/{hidden.token}/').status_code, 404)
     self.assertEqual(self.client.get(f'/person/{hidden.token}/{hidden.slug}/').status_code, 404)
     private = self.person('Privé', 'Persoon', private=True)
-    self.assertEqual(self.client.get(f'/person/{private.slug}/').status_code, 404)
+    self.assertEqual(self.client.get(f'/person/{private.token}/').status_code, 404)
 
   def test_pills_only_outside_edit_mode(self):
     html = self.client.get(self.son.get_absolute_url()).content.decode()

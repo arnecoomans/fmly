@@ -94,7 +94,7 @@ class TimelineTests(TestCase):
     self.son.death.__class__.objects.filter(pk=self.son.death.pk).update(date_qualifier='before')
     self.assertEqual(age_at_death(self.son), '')                   # before: could be years off
     self.client.force_login(self.user)
-    html = self.client.get(self.willem.page_url()).content.decode()          # the left column's death row
+    html = self.client.get(self.willem.page_url(), follow=True).content.decode()          # the left column's death row
     self.assertIn('(aged 48)', html)
 
   def test_spouse_age_at_marriage(self):

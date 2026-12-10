@@ -21,7 +21,7 @@ class PersonPageEventContentTests(ContentTestCase):
     shown.events.add(event)
     hidden.events.add(event)
     self.client.force_login(member)
-    html = self.client.get(person.get_absolute_url()).content.decode()
+    html = self.client.get(person.get_absolute_url(), follow=True).content.decode()
     self.assertIn(shown.get_absolute_url(), html)
     self.assertNotIn(hidden.get_absolute_url(), html)
 

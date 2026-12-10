@@ -41,6 +41,13 @@ manage.py gedcom_export aa7d8ab2bc064d65ad5b --depth=2 > coomans.ged
 
 Living people - no death event - with initials only, no dates or notes; private people and outsiders left out, as is anything not published. Births and deaths, marriages on the families, partial dates as `ABT`/`BEF`/`AFT`, places with their parents, a biography as a note (mentions and links as text). Record ids from tokens, the same in every export.
 
+**`update_slugs`** (`people`) - brings every person's slug up to the standard: given names, married name, last name at birth, then the year of birth and of death where known (`anna-maria-jansen-de-vries-1921-2013`; no "née", nickname or called name). The slug is only for reading - the token finds the person, a stale slug redirects - so it follows the data by itself: a change of name, or of a birth or death (`people/signals.py`). This command catches what that misses: run it after an import or `loaddata`, after a `queryset.update()`, when the standard changes, or now and then as a safety net. Writes only the slugs - no modified dates (issue #503).
+
+```
+manage.py update_slugs --dry-run   # old -> new, nothing saved
+manage.py update_slugs             # how many changed; -v 2 lists them
+```
+
 ## After every update
 
 `.post_update.sh` in the project root runs `createcachetable`, `create_default_pages`, `login_links_cleanup` and `check` after each `update.sh` - see [Deploying](deploying.md).

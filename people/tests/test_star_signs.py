@@ -42,11 +42,11 @@ class StarSignTests(TestCase):
   def test_loaded_after_the_page(self):
     from django.test import override_settings
     self.superstitious()
-    html = self.client.get(self.person.get_absolute_url()).content.decode().replace('"', '')
+    html = self.client.get(self.person.get_absolute_url(), follow=True).content.decode().replace('"', '')
     self.assertIn('data-field=get_star_sign', html)          # a placeholder, filled through the API
     self.assertNotIn('person-star-sign', html)
     with override_settings(CMNSD_LOAD_ON_READY=False):       # deferred loading off: in the page itself
-      self.assertIn('person-star-sign', self.client.get(self.person.get_absolute_url()).content.decode())
+      self.assertIn('person-star-sign', self.client.get(self.person.get_absolute_url(), follow=True).content.decode())
 
   def test_badge_only_for_the_superstitious(self):
     self.assertNotIn('person-star-sign', self.page())        # off by default

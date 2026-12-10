@@ -36,7 +36,7 @@ class DateQualifierTests(TestCase):
     person = Person.objects.create(given_name='Pieter', user=user, status='p', visibility='p')
     birth = self.event(year=1880, date_qualifier='circa')
     birth.people.add(person)
-    html = self.client.get(person.get_absolute_url()).content.decode()
+    html = self.client.get(person.get_absolute_url(), follow=True).content.decode()
     self.assertIn('ca. 1880', html)
 
 
@@ -555,7 +555,7 @@ class EventProofTests(TestCase):
     client.force_login(user)
     page = client.get(event.get_absolute_url()).content.decode().replace('"', '')
     self.assertRegex(page, r'class=dashboard__thumb[^>]*href=' + passport.get_absolute_url() + '|href=' + passport.get_absolute_url() + '[^>]*class=dashboard__thumb')
-    timeline = client.get(person.page_url()).content.decode().replace('"', '')
+    timeline = client.get(person.page_url(), follow=True).content.decode().replace('"', '')
     self.assertIn('<details class=event__content>', timeline)
     self.assertIn('1 item', timeline)
 

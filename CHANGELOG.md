@@ -13,6 +13,8 @@
 - **The archive over the years, by date** - a third view: items by their own date, events by when they happened and family members alive, per decade - what's known of each stretch of the family's past, against how many there were, and where events have little behind them. Books left out (their date is when they were published); what has no year counted below; the numbers as a table, and as an image to download like the other views
 - **Each chart on its own** - *download as image* offers the whole view or each of its panels: in the archive, added per month (week, day); by date items, events or family members alive
 
+- **A person's address follows their name and years** - `person/<token>/anna-maria-jansen-de-vries-1921-2013/`: given names, married name, last name at birth, born and died - no "née", nickname or called name. Changes with a name, or a birth or death; an open page keeps its address, the old one redirects. `person/<slug>/` without the token no longer finds anyone. **After deploying:** `manage.py update_slugs` (`--dry-run` first) - the old site's slugs and the first ones of this site follow ([#503](https://github.com/arnecoomans/fmly/issues/503))
+
 ### Fixes
 - Registering without approval failed with more than one sign-in backend (cmnsd's throttle): the new account is now signed in with the backend named
 - Housekeeping: **deleted and revoked tags** were missing from *deleted, to purge* and *revoked, to review*. A tag is purged with its links - what carries it stays - but not while tags sit under it; a deleted tag no longer shows under *unused tags*
