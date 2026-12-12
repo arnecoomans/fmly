@@ -18,6 +18,7 @@
 - **How old they were** - on a timeline, a parent's, partner's or child's death gives their age then, beside their name; the row's own age is still the person's
 
 ### Fixes
+- **Registration mails that didn't arrive left no trace** - the mail about a new registration failed silently, and a failing approval mail only told staff on the page: both are now logged with the reason (cmnsd), a sent approval mail too. Accounts needing approval without `REGISTRATION_NOTIFY_EMAIL` set: a warning in `manage.py check` (`cmnsd.auth.W003`) - shown after each update
 - Registering without approval failed with more than one sign-in backend (cmnsd's throttle): the new account is now signed in with the backend named
 - Housekeeping: **deleted and revoked tags** were missing from *deleted, to purge* and *revoked, to review*. A tag is purged with its links - what carries it stays - but not while tags sit under it; a deleted tag no longer shows under *unused tags*
 
