@@ -1,6 +1,9 @@
 {% comment %}
   The person's name as shown (Person.get_full_name - given names, nickname,
   married name, née), with the called name marked - an editable block
-  (form: PersonNamesForm, all five name fields).
+  (form: PersonNamesForm, all five name fields). Outside edit mode the
+  family names link to everyone with that name (issue #504).
 {% endcomment %}
-<h1 class="person-profile-card__name">{% include 'person/functions/get_full_name.html' with person=person suppress_link=True %}</h1>
+{% load edit_mode %}
+{# Outside edit mode the family names are links: everyone with that name (issue #504); where a click edits the names, not. #}
+<h1 class="person-profile-card__name">{% if edit_mode and person|can_edit:request %}{% include 'person/functions/get_full_name.html' with person=person suppress_link=True %}{% else %}{% include 'person/functions/get_full_name.html' with person=person suppress_link=True family_name_links=True %}{% endif %}</h1>

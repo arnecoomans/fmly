@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FMLY\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 11:04+0100\n"
+"POT-Creation-Date: 2026-12-12 15:04+0100\n"
 "PO-Revision-Date: 2026-10-31 12:00+0100\n"
 "Last-Translator: Arne Coomans\n"
 "Language-Team: Dutch\n"
@@ -591,7 +591,7 @@ msgstr "bestand nog niet beschikbaar"
 #: dashboard/templates/dashboard/_growth_share.html:10
 #: dashboard/templates/dashboard/dashboard.html:172 dashboard/views.py:244
 #: events/views/EventListView.py:16 notes/templates/note/note_overview.html:24
-#: people/views/PersonListView.py:25
+#: people/views/PersonListView.py:31
 msgid "all"
 msgstr "alle"
 
@@ -1003,7 +1003,7 @@ msgid "transcribe"
 msgstr "transcriberen"
 
 #: content/templates/content/content_detail.html:134
-#: events/templates/event/_event.html:46
+#: events/templates/event/_event.html:50
 #: people/templates/person/fields/biography.html:9
 msgid "read more"
 msgstr "lees meer"
@@ -1171,7 +1171,7 @@ msgstr "maak een gebeurtenis van dit stuk"
 
 #: content/templates/content/content_list.html:14
 #: core/templates/tag/_count.html:6 core/templates/tag/tag_detail.html:39
-#: events/templates/event/_event.html:50 places/templates/place/_count.html:5
+#: events/templates/event/_event.html:54 places/templates/place/_count.html:5
 #: places/templates/place/place_detail.html:31
 #, python-format
 msgid "%(counter)s item"
@@ -1613,8 +1613,8 @@ msgid "before %(day)s"
 msgstr "voor %(day)s"
 
 #: core/admin.py:68 core/templates/comment/_target.html:27
-#: people/models/Person.py:185 people/models/Person.py:217
-#: people/templates/person/functions/get_full_name.html:58
+#: people/models/Person.py:196 people/models/Person.py:228
+#: people/templates/person/functions/get_full_name.html:61
 msgid "person"
 msgstr "persoon"
 
@@ -1624,16 +1624,16 @@ msgstr "Wie dit account is in de stamboom. Alleen levende personen die nog geen 
 
 #: core/admin.py:99 core/forms.py:283 dashboard/housekeeping.py:259
 #: people/forms.py:260 people/forms.py:294 people/models/Person.py:45
-#: people/views/PersonListView.py:24
+#: people/views/PersonListView.py:30
 msgid "family"
 msgstr "familie"
 
 #: core/admin.py:100 people/models/Person.py:46
-#: people/views/PersonListView.py:24
+#: people/views/PersonListView.py:30
 msgid "possibly family"
 msgstr "mogelijk familie"
 
-#: core/admin.py:101 people/views/PersonListView.py:25
+#: core/admin.py:101 people/views/PersonListView.py:31
 #: templates/navigation.html:40
 msgid "outsiders"
 msgstr "buitenstaanders"
@@ -2003,6 +2003,7 @@ msgid "added %(period)s"
 msgstr "toegevoegd %(period)s"
 
 #: core/templates/core/_added_filter.html:6
+#: people/templates/people/person_list.html:47
 msgid "show all"
 msgstr "alles tonen"
 
@@ -2140,6 +2141,15 @@ msgid_plural "%(counter)s people"
 msgstr[0] "%(counter)s persoon"
 msgstr[1] "%(counter)s personen"
 
+#: core/templates/tag/_count.html:6 core/templates/tag/tag_detail.html:39
+#: places/templates/place/_count.html:5
+#: places/templates/place/place_detail.html:31
+#, python-format
+msgid "%(counter)s event"
+msgid_plural "%(counter)s events"
+msgstr[0] "%(counter)s gebeurtenis"
+msgstr[1] "%(counter)s gebeurtenissen"
+
 #: core/templates/tag/_count.html:6
 #, python-format
 msgid "%(counter)s note"
@@ -2161,14 +2171,6 @@ msgid "%(counter)s tag under it is visible to more people than this (%(level)s) 
 msgid_plural "%(counter)s tags under it are visible to more people than this (%(level)s) - to them they read as tags of their own."
 msgstr[0] "%(counter)s tag eronder is voor meer mensen zichtbaar dan deze (%(level)s) - voor hen is het een tag op zichzelf."
 msgstr[1] "%(counter)s tags eronder zijn voor meer mensen zichtbaar dan deze (%(level)s) - voor hen zijn het tags op zichzelf."
-
-#: core/templates/tag/tag_detail.html:39 places/templates/place/_count.html:5
-#: places/templates/place/place_detail.html:31
-#, python-format
-msgid "%(counter)s event"
-msgid_plural "%(counter)s events"
-msgstr[0] "%(counter)s gebeurtenis"
-msgstr[1] "%(counter)s gebeurtenissen"
 
 #: core/templates/tag/tag_detail.html:79
 msgid "nothing with this tag yet"
@@ -2905,7 +2907,7 @@ msgid "per decade"
 msgstr "per decennium"
 
 #: dashboard/templates/dashboard/growth.html:25
-#: people/templates/people/person_list.html:36
+#: people/templates/people/person_list.html:61
 msgid "show"
 msgstr "tonen"
 
@@ -2992,7 +2994,7 @@ msgstr[0] "%(counter)s × %(kind)s"
 msgstr[1] "%(counter)s × %(kind)s"
 
 #: dashboard/templates/dashboard/housekeeping/life-events.html:16
-#: events/templates/event/_event.html:34
+#: events/templates/event/_event.html:36
 #: events/templates/event/event_overview.html:46
 #: people/templates/person/blocks/birth.html:14
 #: people/templates/person/blocks/death.html:16
@@ -3467,19 +3469,19 @@ msgstr "Een %(kind)s hoort bij één persoon - maak er een per persoon (ook bij 
 msgid "%(name)s already has a %(kind)s - change that one, or delete it first."
 msgstr "%(name)s heeft al een %(kind)s - wijzig die, of verwijder die eerst."
 
-#: events/templates/event/_event.html:29
+#: events/templates/event/_event.html:31
 msgid "you came here through this event"
 msgstr "je kwam hier via deze gebeurtenis"
 
-#: events/templates/event/_event.html:33
+#: events/templates/event/_event.html:35
 msgid "history"
 msgstr "geschiedenis"
 
-#: events/templates/event/_event.html:34
+#: events/templates/event/_event.html:36
 msgid "same day"
 msgstr "zelfde dag"
 
-#: events/templates/event/_event.html:37
+#: events/templates/event/_event.html:39
 msgid "background to"
 msgstr "achtergrond van"
 
@@ -3625,7 +3627,7 @@ msgstr "aanstellingen"
 msgid "discharges"
 msgstr "ontslagen"
 
-#: fmly/settings.py:247
+#: fmly/settings.py:251
 msgid "Who are you - how are you related to the family, or who told you about this site?"
 msgstr "Wie ben je - hoe hoor je bij de familie, of wie heeft je over deze site verteld?"
 
@@ -3903,12 +3905,12 @@ msgstr "Personen"
 msgid "private"
 msgstr "privé"
 
-#: people/models/Person.py:194
-#: people/templates/person/functions/get_full_name.html:50
+#: people/models/Person.py:205
+#: people/templates/person/functions/get_full_name.html:53
 msgid "née"
 msgstr "geb."
 
-#: people/models/Person.py:336
+#: people/models/Person.py:347
 msgid "A person needs at least one of given names, last name, married name, called name or nickname."
 msgstr "Een persoon heeft minstens een voornaam, achternaam, getrouwde naam, roepnaam of bijnaam nodig."
 
@@ -4253,6 +4255,24 @@ msgstr "persoon toevoegen"
 msgid "search by name"
 msgstr "zoek op naam"
 
+#: people/templates/people/person_list.html:36
+msgid "families"
+msgstr "families"
+
+#: people/templates/people/person_list.html:46
+#, python-format
+msgid "named %(name)s"
+msgstr "met de naam %(name)s"
+
+#: people/templates/people/person_list.html:52
+msgid "also"
+msgstr "ook"
+
+#: people/templates/people/person_list.html:56
+#, python-format
+msgid "search all names for “%(name)s”"
+msgstr "zoek “%(name)s” in alle namen"
+
 #: people/templates/person/_line_step.html:7 templates/header.html:49
 msgid "you"
 msgstr "jij"
@@ -4310,6 +4330,13 @@ msgstr "andere ouder niet bekend"
 #: people/templates/person/functions/get_children.html:26
 msgid "add a child"
 msgstr "kind toevoegen"
+
+#: people/templates/person/functions/get_full_name.html:52
+#: people/templates/person/functions/get_full_name.html:53
+#: people/templates/person/functions/get_full_name.html:55
+#, python-format
+msgid "Everyone named %(name)s"
+msgstr "Iedereen met de naam %(name)s"
 
 #: people/templates/person/functions/get_line_to_user.html:21
 msgid "your line"

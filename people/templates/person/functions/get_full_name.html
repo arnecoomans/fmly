@@ -23,6 +23,9 @@
   Context: `person` (Person instance). Optional `lifespan` (bool, default
   falsy) - when true, appends "(birth_year-death_year)" after the name,
   e.g. {% include '...get_full_name.html' with person=parent lifespan=True %}.
+  Optional `family_name_links` (the heading on their own page, outside
+  edit mode): the married name and the last name at birth each lead to
+  everyone with that family name (/people/?family_name=, issue #504).
   Only shown in the visible branch, never alongside the obfuscated
   fallback - an exact birth year is itself an identifying detail, not
   something to leak just because the name next to it was hidden.
@@ -46,10 +49,10 @@
       {% endif %}
       {% if person.nickname %}({{ person.nickname }}){% endif %}
       {% if person.married_name %}
-        <span class="person-name__married">{{ person.married_name }}</span>
-        {% if person.last_name %}({% translate "née" %} <span class="person-name__last">{{ person.last_name }}</span>){% endif %}
+        {% if family_name_links %}<a class="person-name__family" href="{% url 'people:person_list' %}?family_name={{ person.married_name|urlencode }}" title="{% blocktranslate with name=person.married_name %}Everyone named {{ name }}{% endblocktranslate %}">{% endif %}<span class="person-name__married">{{ person.married_name }}</span>{% if family_name_links %}</a>{% endif %}
+        {% if person.last_name %}({% translate "née" %} {% if family_name_links %}<a class="person-name__family" href="{% url 'people:person_list' %}?family_name={{ person.last_name|urlencode }}" title="{% blocktranslate with name=person.last_name %}Everyone named {{ name }}{% endblocktranslate %}">{% endif %}<span class="person-name__last">{{ person.last_name }}</span>{% if family_name_links %}</a>{% endif %}){% endif %}
       {% elif person.last_name %}
-        <span class="person-name__last">{{ person.last_name }}</span>
+        {% if family_name_links %}<a class="person-name__family" href="{% url 'people:person_list' %}?family_name={{ person.last_name|urlencode }}" title="{% blocktranslate with name=person.last_name %}Everyone named {{ name }}{% endblocktranslate %}">{% endif %}<span class="person-name__last">{{ person.last_name }}</span>{% if family_name_links %}</a>{% endif %}
       {% endif %}
       {% if not person.given_name and not person.nickname and not person.married_name and not person.last_name %}
         {{ person.called_name }}

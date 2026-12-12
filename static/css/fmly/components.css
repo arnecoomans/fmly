@@ -242,6 +242,10 @@ details.person-line:not([open]) { gap: 0; }
    already-bold heading. */
 .person-name__last,
 .person-name__married { font-weight: 700; }
+/* A family name as a link (person's page, issue #504): reads as the name,
+   underlined on hover - to everyone with that name. */
+.person-name__family { color: inherit; text-decoration: none; }
+.person-name__family:hover, .person-name__family:focus-visible { text-decoration: underline; text-underline-offset: 0.15em; }
 /* Concept or revoked person, shown only to its creator/staff: needs
    publishing (or resolving). A draft-colored edge plus a status badge in
    the meta line - distinct from --derived's dashed border, which is
@@ -2216,6 +2220,9 @@ a.mention:hover { text-decoration-color: currentColor; }
    On a list narrowed to what was added when - from the archive over the
    years. One chip, its × the whole list again. */
 .added-filter { margin: 0 0 var(--space-3); }
+/* Under a family-name chip (people list, issue #504): names that hold it, and a search. */
+.family-name-related { margin: calc(-1 * var(--space-2)) 0 var(--space-3); font-size: var(--text-sm); color: var(--color-ink-2); }
+.family-name-related__label, .family-name-related__count { color: var(--color-ink-3); }
 .added-filter__chip {
   display: inline-flex; align-items: center; gap: var(--space-2);
   padding: 4px 6px 4px 12px; border-radius: 999px;

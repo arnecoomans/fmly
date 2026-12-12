@@ -394,6 +394,8 @@
 }
 .person-list-connection:hover { color: var(--color-ink); }
 .person-list-connection.is-active { color: var(--color-accent-hover); background: var(--color-accent-soft); }
+/* The archive's families (settings.FAMILIES), above the chips: closer to them than to the connections below. */
+.person-list-families { margin-bottom: var(--space-3); }
 /* On the person page: "possibly family" / "outsider". */
 .person-connection-pill {
   display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px;

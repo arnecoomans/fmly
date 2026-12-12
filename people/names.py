@@ -3,7 +3,11 @@ new person, whose dialog opens with what was typed in a picker
 (PersonCreateForm.prepare). A guess, shown in the form to correct.
 
 And initials as a search word (initials_q): "P.W.A.", "p. w. a." or "pwa"
-finds Pieter Willem Anthonie - documents name people that way."""
+finds Pieter Willem Anthonie - documents name people that way.
+
+And related family names (related_family_names): browsing Bake, the
+names that hold it - de Menthon Bake, van der Wall Bake - suggested, not
+merged into it (issue #504)."""
 import re
 
 from django.db.models import Q
@@ -127,3 +131,26 @@ def likely_people(user, people):
     scored.append((score, person))
   best = max((score for score, _person in scored), default=0)
   return [person for score, person in scored if score == best] if best >= 2 else []
+
+
+RELATED_NAMES = 5
+
+
+def related_family_names(name, people, limit=RELATED_NAMES):
+  """([(family name, how many)], more) - the last and married names among
+  `people` (only those the viewer may see) that contain `name` but aren't
+  it: for Bake, de Menthon Bake and van der Wall Bake (and Baker - a
+  suggestion costs only a link). Most people first, then by name; at most
+  `limit`, `more` when there are others. Spelled as most of them write it."""
+  from collections import Counter
+  wanted = name.casefold()
+  counts, spelling = Counter(), {}
+  rows = people.filter(Q(last_name__icontains=name) | Q(married_name__icontains=name)).values_list('pk', 'last_name', 'married_name')
+  for _pk, *names in rows:
+    for found in {n.strip() for n in names if n and n.strip()}:
+      key = found.casefold()
+      if wanted in key and key != wanted:
+        counts[key] += 1
+        spelling.setdefault(key, Counter())[found] += 1
+  ranked = sorted(counts.items(), key=lambda item: (-item[1], item[0]))
+  return [(spelling[key].most_common(1)[0][0], n) for key, n in ranked[:limit]], len(ranked) > limit

@@ -26,16 +26,41 @@
              aria-label="{% translate 'search by name'|capfirst %}" autocomplete="off">
       {# Live search sends this too, so it searches within the active filter. #}
       <input type="hidden" name="family_connection" value="{{ active_connection }}">
+      {% if family_name %}<input type="hidden" name="family_name" value="{{ family_name }}">{% endif %}
       {% added_fields %}
     </form>
   </header>
+  {# The archive's families (settings.FAMILIES): each to everyone with that name; the one shown back to the whole list. #}
+  {% if families %}
+    <nav class="person-list-connections person-list-families" aria-label="{% translate 'families'|capfirst %}">
+      {% for name, active in families %}
+        <a class="person-list-connection{% if active %} is-active{% endif %}" href="{% if active %}{{ family_name_clear }}{% else %}?family_name={{ name|urlencode }}{% endif %}"{% if active %} aria-current="page"{% endif %}><i class="bi bi-people" aria-hidden="true"></i> {{ name }}</a>
+      {% endfor %}
+    </nav>
+  {% endif %}
   {% added_filter %}
+  {# A family name (issue #504): from a name on a person's page - × the list without it. #}
+  {% if family_name %}
+    <p class="added-filter">
+      <span class="added-filter__chip"><i class="bi bi-people" aria-hidden="true"></i> {% blocktranslate with name=family_name %}named {{ name }}{% endblocktranslate %}
+        <a class="added-filter__clear" href="{{ family_name_clear }}" title="{% translate 'show all'|capfirst %}" aria-label="{% translate 'show all'|capfirst %}"><i class="bi bi-x-lg"></i></a>
+      </span>
+    </p>
+    {# Names that hold it - de Menthon Bake - each its own list; then the name searched everywhere. #}
+    <p class="family-name-related">
+      {% if related_names %}<span class="family-name-related__label">{% translate "also"|capfirst %}:</span>
+        {% for related, count in related_names %}{% if not forloop.first %} · {% endif %}<a href="?family_name={{ related|urlencode }}">{{ related }}</a> <span class="family-name-related__count">({{ count }})</span>{% endfor %}{% if related_more %} …{% endif %}
+        ·
+      {% endif %}
+      <a href="?{{ search_character }}={{ family_name|urlencode }}&amp;family_connection="><i class="bi bi-search" aria-hidden="true"></i> {% blocktranslate with name=family_name %}search all names for “{{ name }}”{% endblocktranslate %}</a>
+    </p>
+  {% endif %}
 
   {# Who's listed: family by default; outsiders are people relevant to the archive but not related. #}
   <nav class="person-list-connections" aria-label="{% translate 'show'|capfirst %}">
     {% for value, label in connection_filters %}
       <a class="person-list-connection{% if value == active_connection %} is-active{% endif %}"
-         href="?family_connection={{ value }}{% if search_query %}&amp;{{ search_character }}={{ search_query|urlencode }}{% endif %}"
+         href="?family_connection={{ value }}{% if search_query %}&amp;{{ search_character }}={{ search_query|urlencode }}{% endif %}{% if family_name %}&amp;family_name={{ family_name|urlencode }}{% endif %}"
          {% if value == active_connection %}aria-current="page"{% endif %}>{{ label|capfirst }}</a>
     {% endfor %}
   </nav>

@@ -168,6 +168,17 @@ class Person(MentionableSourceMixin, TimestampMixin, TokenMixin, SlugMixin, Stat
     return self.page_url() if may_open_page(self, user) else None
 
   @classmethod
+  def api_filter_q(cls, name, value, request=None):
+    """?family_name=Bake (cmnsd.api.filtering - the people list, the API):
+    everyone born or married with that name, ignoring case - exact, so a
+    prefix is part of it (de Rochemont, not Rochemont). Issue #504."""
+    if name != 'family_name':
+      return None
+    if not value:
+      return models.Q()
+    return models.Q(last_name__iexact=value) | models.Q(married_name__iexact=value)
+
+  @classmethod
   def api_search_q(cls, term, request=None):
     """Extra free-text search (cmnsd.api.filtering - the people list, the
     pickers, @-mentions, /search/): a word written as initials ("P.W.A.",

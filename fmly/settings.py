@@ -224,6 +224,10 @@ REGISTER_DEFAULT_GROUPS = env.list('REGISTER_DEFAULT_GROUPS', default=['Visitors
 # App Config: CMNSD
 SITE_NAME = env('SITE_NAME', default='A Family Archive')
 META_DESCRIPTION = env('META_DESCRIPTION', default='An archive of a family\'s history, memories, and stories.')
+# The archive's families: a pill each above the people list, to everyone
+# born or married with that name (people list ?family_name=, issue #504).
+# Add one when a branch gets relevant: FAMILIES=Coomans,Bake,Warnaar in .env.
+FAMILIES = env.list('FAMILIES', default=['Coomans', 'Bake'])
 
 # CMNSD Settings
 # Default status for new objects created in the admin or via API. 'c' = concept, 
