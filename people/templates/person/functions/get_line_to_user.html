@@ -1,36 +1,54 @@
 {% load relationship %}{% load visibility %}
 {% comment %}
-  Function template for Person.get_line_to_user() - *your line* (issue
-  #506): every generation between this person and the viewer, each with
-  what they are to them. Loaded after the page (person_detail.html), or
-  through the API. Who's shown how follows the rules everywhere else
+  Function template for Person.get_line_to_user() - how this person is
+  related to the viewer (issue #506), loaded after the page
+  (person_detail.html) or through the API. Two shapes:
+  - *your line*: an ancestor or descendant - one list, the eldest first,
+    down to the youngest;
+  - *how you're related*: anyone else, folded until opened - the closest
+    common ancestor(s) at the top, then two branches down: their side (to
+    this person; someone married in after ⚭) and your side (to you). Side
+    by side, or one under the other on a narrow screen.
+  Who's shown how follows the rules everywhere else
   (person/functions/get_short_name.html): by name where the viewer may see
   them, linked where they may open the page; as initials where they may
-  not, never linked - the line stays whole, it says how, not who.
-  Context: `person`, `request`.
+  not, never linked - it says how, not who.
+  Family only (Person.line_to). Context: `person`, `request`.
 {% endcomment %}
-{% with steps=person|line_to_user:request %}
-  {% if steps %}
+{% with line=person|line_to_user:request %}
+  {% if line.direct %}
     <div class="person-line">
       <span class="person-line__title">{% translate "your line"|capfirst %}</span>
       <ol class="person-line__steps">
-        {% for step in steps %}
-          <li class="person-line__step{% if step.is_self %} is-self{% endif %}{% if step.is_viewer %} is-you{% endif %}">
-            <span class="person-line__name">
-              {% if step.is_viewer %}
-                {% translate "you"|capfirst %}
-              {% else %}
-                {% include 'person/_line_name.html' with person=step.person linked=step.is_self|yesno:",1" %}
-                {% if step.with %}&amp; {% include 'person/_line_name.html' with person=step.with linked=1 %}{% endif %}
-              {% endif %}
-            </span>
-            {% if step.word and not step.is_viewer %}<span class="person-line__word">{{ step.word }}</span>{% endif %}
-          </li>
-          {% if step.edge == 'partner' %}
-            <li class="person-line__edge" title="{% translate 'partner' %}">⚭</li>
-          {% endif %}
-        {% endfor %}
+        {% for step in line.steps %}{% include 'person/_line_step.html' %}{% endfor %}
       </ol>
     </div>
+  {% elif line %}
+    {# Folded: the way round through a common ancestor is there when asked for. #}
+    <details class="person-line person-line--related">
+      <summary class="person-line__title">{% translate "how you're related"|capfirst %}</summary>
+      <div class="person-line__top">
+        {% for step in line.top %}{% if not forloop.first %} &amp; {% endif %}<span{% include 'person/_lifespan_title.html' with person=step.person %}>{% include 'person/_line_name.html' with person=step.person linked=1 %}</span>{% endfor %}
+        {% with first=line.top|first %}{% if first.word %}<span class="person-line__word">{{ first.word }}</span>{% endif %}{% endwith %}
+      </div>
+      <div class="person-line__branches">
+        {% if line.theirs %}
+          <div class="person-line__branch">
+            <span class="person-line__side">{% translate "their side"|capfirst %}</span>
+            <ol class="person-line__steps">
+              {% for step in line.theirs %}{% include 'person/_line_step.html' %}{% endfor %}
+            </ol>
+          </div>
+        {% endif %}
+        {% if line.yours %}
+          <div class="person-line__branch">
+            <span class="person-line__side">{% translate "your side"|capfirst %}</span>
+            <ol class="person-line__steps">
+              {% for step in line.yours %}{% include 'person/_line_step.html' %}{% endfor %}
+            </ol>
+          </div>
+        {% endif %}
+      </div>
+    </details>
   {% endif %}
 {% endwith %}

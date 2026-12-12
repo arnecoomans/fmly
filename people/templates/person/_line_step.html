@@ -1,0 +1,9 @@
+{% comment %}
+  One person in a line (get_line_to_user.html): their name - "you" for the
+  viewer, not linked for the person whose page this is - and what they are
+  to you. Someone married in gets ⚭ before the name. Born and died as its
+  title (_lifespan_title.html). Context: `step`.
+{% endcomment %}<li class="person-line__step{% if step.is_self %} is-self{% endif %}{% if step.is_viewer %} is-you{% endif %}"{% include 'person/_lifespan_title.html' with person=step.person %}>
+  <span class="person-line__name">{% if step.married_in %}<span class="person-line__married" title="{% translate 'partner' %}">⚭</span> {% endif %}{% if step.is_viewer %}{% translate "you"|capfirst %}{% else %}{% include 'person/_line_name.html' with person=step.person linked=step.is_self|yesno:",1" %}{% endif %}</span>
+  {% if step.word and not step.is_viewer %}<span class="person-line__word">{{ step.word }}</span>{% endif %}
+</li>

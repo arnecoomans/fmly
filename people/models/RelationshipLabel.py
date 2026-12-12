@@ -63,8 +63,9 @@ class RelationshipLabel(models.Model):
   (the profile card), not per relationship-row. The family is one graph
   in memory (people/lineage.py): one query, whatever the depth.
 
-  *Your line* (line_to, get_line_to_user, issue #506): every generation
-  between this person and the viewer - unbounded, in-laws too.
+  *Your line* or how you're related (line_to, get_line_to_user, issue
+  #506): every generation between this person and the viewer - unbounded,
+  in-laws too.
   """
 
   class Meta:
@@ -117,43 +118,52 @@ class RelationshipLabel(models.Model):
     return self.relationship_to(self.viewer_of(request))
 
   def line_to(self, viewer, family=None):
-    """*Your line* (issue #506): the people from this person to `viewer`,
-    each {'person', 'with' (a common ancestor's partner, at the top),
-    'word' (what they are to the viewer, or None), 'edge' (to the next:
-    'up', 'down' or 'partner'), 'is_viewer', 'is_self'} - or [] when
-    unrelated. An ancestor's line runs down to the viewer; a descendant's
-    starts at the viewer, down to them - the eldest first."""
-    from ..lineage import DOWN, UP, graph, line
+    """How this person is related to `viewer` (issue #506), or None:
+    {'direct': True, 'steps': [...]} - *your line*, the eldest first, down
+    to the youngest; or {'direct': False, 'top': [...], 'theirs': [...],
+    'yours': [...]} - from the closest common ancestor (and partner) down
+    to this person and to the viewer; someone married in at the end of
+    `theirs`, marked `married_in`. Each row {'person', 'word' (what they
+    are to the viewer, or None), 'is_viewer', 'is_self', 'married_in'}.
+    Only for family (family_connection)."""
+    from ..lineage import PARTNER, distances, graph, relation
     if not viewer or viewer.pk == self.pk:
-      return []
-    steps = line(family or graph(), viewer.pk, self.pk)
-    if not steps:
-      return []
-    pks = {step.pk for step in steps} | {step.with_pk for step in steps if step.with_pk}
-    people = self.__class__.objects.in_bulk(pks)
-    rows = [{
-      'person': people[step.pk], 'with': people.get(step.with_pk),
-      'word': label_for(step.distances, people[step.pk].gender), 'edge': step.edge,
-      'is_viewer': step.pk == viewer.pk, 'is_self': step.pk == self.pk,
-    } for step in steps]
-    if all(row['edge'] in (UP, None) for row in rows):
-      # Only up: the viewer is the eldest - shown from them down.
-      rows.reverse()
-      for row, below in zip(rows, rows[1:] + [None]):
-        row['edge'] = DOWN if below else None
-    return rows
+      return None
+    # Family only: an outsider is in the archive for another reason, and
+    # possibly family has no proven link to show.
+    if self.family_connection != self.FamilyConnection.FAMILY:
+      return None
+    family = family or graph()
+    found = relation(family, viewer.pk, self.pk)
+    if not found:
+      return None
+    people = self.__class__.objects.in_bulk(set(found.pks()))
+    # Births and deaths in one batch: each name's title (_line_step.html).
+    self.__class__._attach_lifespan(people.values())
 
-  def line_next(self, viewer, family=None):
-    """The pks of who comes next from this person towards `viewer` -
-    marked *your line* in the family block: on an ancestor's page the child
-    in the line, on a sibling's the shared parent(s). Empty when unrelated."""
-    from ..lineage import graph, line
-    if not viewer or viewer.pk == self.pk:
+    def row(pk, married_in=False):
+      person = people[pk]
+      return {
+        'person': person, 'word': label_for(distances(family, pk, viewer.pk), person.gender),
+        'is_viewer': pk == viewer.pk, 'is_self': pk == self.pk, 'married_in': married_in,
+      }
+
+    if found.direct:
+      return {'direct': True, 'steps': [row(pk) for pk in found.steps]}
+    # Down from the partner in the family to the one married in.
+    married = [row(pk, married_in=edge == PARTNER) for pk, edge in reversed(found.married)]
+    return {
+      'direct': False, 'top': [row(pk) for pk in found.top],
+      'theirs': [row(pk) for pk in found.theirs] + married, 'yours': [row(pk) for pk in found.yours],
+    }
+
+  def in_lineage(self, viewer, family=None):
+    """The viewer's direct line - their ancestors and descendants: the
+    chain icon on a row in a family block, whoever's page it is."""
+    from ..lineage import graph, lineage
+    if not viewer:
       return set()
-    steps = line(family or graph(), viewer.pk, self.pk)
-    if not steps or len(steps) < 2:
-      return set()
-    return {pk for pk in (steps[1].pk, steps[1].with_pk) if pk}
+    return lineage(family or graph(), viewer.pk)
 
   @staticmethod
   def viewer_of(request):
@@ -169,5 +179,7 @@ class RelationshipLabel(models.Model):
     (loaded after the page, like get_relation_to_user). The value itself
     is only how many steps it has - never names: the API returns the raw
     value too, and the template is what decides who's shown how."""
-    rows = self.line_to(self.viewer_of(request))
-    return len(rows) - 1 if rows else None
+    found = self.line_to(self.viewer_of(request))
+    if not found:
+      return None
+    return len(found['steps']) if found['direct'] else len(found['top'] + found['theirs'] + found['yours'])

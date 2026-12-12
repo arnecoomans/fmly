@@ -7,9 +7,11 @@ so no walking generation by generation and no depth limit. Deleted people
 aren't in it (as FamilyShorthand._drop_deleted): a deleted parent breaks
 the line through them, as it drops the siblings through them.
 
-line(viewer, person): blood first - up from both to the closest common
-ancestor, then down; only without a common ancestor partner steps too, as
-few as possible (an aunt by marriage: father, uncle, his wife).
+relation(viewer, person): blood first - a direct line when one descends
+from the other, else from the closest common ancestor down two branches;
+only without a common ancestor through a marriage, as few as possible (an
+aunt by marriage: the uncle's wife). lineage(pk): everyone in pk's direct
+line - the chain icon in a family block.
 """
 import heapq
 from collections import defaultdict, deque
@@ -75,61 +77,90 @@ def common_ancestor(family, a, b, max_depth=None):
 
 
 @dataclass
-class Step:
-  pk: int
-  # How the line goes on from here to the next one, towards the viewer.
-  edge: str = None
-  # With whom, at the top: a common ancestor's partner who's the other
-  # parent on both sides (full siblings, via father and mother).
-  with_pk: int = None
-  # (from the person, from the viewer) to the closest common ancestor -
-  # for the word (RelationshipLabel's _LABELS); None for someone married in.
-  distances: tuple = None
+class Relation:
+  """How a person and the viewer are related, as pks.
+
+  direct: one is the other's ancestor - `steps`, the eldest first, down to
+  the youngest (*your line*).
+  Otherwise from the closest common ancestor - `top` (with its partner
+  when that's the other parent on both sides: full siblings via father and
+  mother) - down two branches: `theirs` to the person, `yours` to the
+  viewer, neither including the top. `married`: someone married in, from
+  the person towards their partner in the family - [(pk, edge)], edge
+  'partner' or a step through the family by marriage; the end of
+  `theirs` (or the top) is that partner.
+  """
+  direct: bool
+  steps: list = field(default_factory=list)
+  top: list = field(default_factory=list)
+  theirs: list = field(default_factory=list)
+  yours: list = field(default_factory=list)
+  married: list = field(default_factory=list)
+
+  def pks(self):
+    return [*self.steps, *self.top, *self.theirs, *self.yours, *(pk for pk, edge in self.married)]
 
 
-def line(family, viewer_pk, person_pk):
-  """The steps from person to viewer, both included, or None when they
-  aren't related (or are the same). Blood first; partner steps only
-  without a common ancestor."""
+def relation(family, viewer_pk, person_pk):
+  """How person is related to the viewer (Relation), or None when they
+  aren't (or are the same). Blood first; only without a common ancestor
+  the way through a marriage, as few as possible."""
   if viewer_pk == person_pk:
     return None
+  married, anchor = [], person_pk
   found = common_ancestor(family, person_pk, viewer_pk)
-  if found:
-    steps = _blood_line(family, *found)
-  else:
-    steps = _married_line(family, person_pk, viewer_pk)
-    if steps is None:
+  if not found:
+    path = _married_line(family, person_pk, viewer_pk)
+    if path is None:
       return None
-  for step in steps:
-    step.distances = _distances(family, step.pk, viewer_pk)
-  return steps
+    # From the first one on the way who's blood family of the viewer.
+    for k, (pk, edge) in enumerate(path):
+      found = common_ancestor(family, pk, viewer_pk)
+      if found:
+        break
+    married, anchor = path[:k], path[k][0]
+  top, mine, theirs = found
+  down_theirs, down_yours = _below(top, mine), _below(top, theirs)
+  if not married and top in (person_pk, viewer_pk):
+    return Relation(direct=True, steps=[top] + (down_yours if top == person_pk else down_theirs))
+  couple = [top]
+  if down_theirs and down_yours:
+    shared = family.parents.get(down_theirs[0], set()) & family.parents.get(down_yours[0], set())
+    couple += sorted(shared - {top})[:1]
+  return Relation(direct=False, top=couple, theirs=down_theirs, yours=down_yours, married=married)
 
 
-def _blood_line(family, top, mine, theirs):
-  """Up from the person to `top`, then down to the viewer."""
-  up = []
-  pk = top
-  while pk is not None:           # top, ..., the person
-    up.append(pk)
-    pk = mine[pk][1]
-  down = []
-  pk = theirs[top][1]
-  while pk is not None:           # below top, ..., the viewer
-    down.append(pk)
-    pk = theirs[pk][1]
-  path = list(reversed(up)) + down
-  steps = []
-  for i, pk in enumerate(path):
-    edge = None if i == len(path) - 1 else (UP if pk != top and i < len(up) - 1 else DOWN)
-    steps.append(Step(pk, edge))
-  # A couple at the top: the other parent of both the ones below it.
-  i = len(up) - 1
-  if 0 < i < len(path) - 1:
-    shared = family.parents.get(path[i - 1], set()) & family.parents.get(path[i + 1], set())
-    others = sorted(shared - {top})
-    if others:
-      steps[i].with_pk = others[0]
-  return steps
+def _below(top, found):
+  """From just below `top` down to where `found` (ancestors()) started."""
+  chain = []
+  pk = found[top][1]
+  while pk is not None:
+    chain.append(pk)
+    pk = found[pk][1]
+  return chain
+
+
+def lineage(family, pk):
+  """Everyone in pk's direct line - ancestors and descendants, not pk."""
+  found = set()
+  for links in (family.parents, family.children):
+    queue = deque([pk])
+    while queue:
+      for nxt in links.get(queue.popleft(), ()):
+        if nxt not in found and nxt != pk:
+          found.add(nxt)
+          queue.append(nxt)
+  return found
+
+
+def distances(family, pk, viewer_pk):
+  """(from pk, from the viewer) to their closest common ancestor - for
+  the word (RelationshipLabel.label_for) - or None."""
+  found = common_ancestor(family, pk, viewer_pk)
+  if not found:
+    return None
+  top, mine, theirs = found
+  return mine[top][0], theirs[top][0]
 
 
 def _married_line(family, start, goal):
@@ -161,7 +192,7 @@ def _married_line(family, start, goal):
     pk = previous
   path.reverse()
   edges.reverse()
-  return [Step(pk, edges[i] if i < len(edges) else None) for i, pk in enumerate(path)]
+  return [(pk, edges[i] if i < len(edges) else None) for i, pk in enumerate(path)]
 
 
 def _neighbours(family, pk):
@@ -171,11 +202,3 @@ def _neighbours(family, pk):
     yield child, DOWN
   for partner in sorted(family.partners.get(pk, ())):
     yield partner, PARTNER
-
-
-def _distances(family, pk, viewer_pk):
-  found = common_ancestor(family, pk, viewer_pk)
-  if not found:
-    return None
-  top, mine, theirs = found
-  return mine[top][0], theirs[top][0]

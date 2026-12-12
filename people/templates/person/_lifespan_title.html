@@ -1,0 +1,6 @@
+{% load visibility %}{% comment %}
+  ` title="1836 Bangil – 1917 Bangil"` for an element in a line
+  (_line_step.html, get_line_to_user.html): born and died, as in a family
+  row, so the line shows how far back it goes. Nothing for someone this
+  viewer may not see by name - a year identifies too. Context: `person`.
+{% endcomment %}{% if person|status_visible_to:request.user and person|visible_to:request.user %}{% with birth=person.birth death=person.death %}{% if birth.year_display or death %} title="{% if birth.year_display %}{{ birth.year_display }}{% else %}*{% endif %}{% with place=birth.places.all.0 %}{% if place %} {{ place.name }}{% endif %}{% endwith %}{% if death %} – {% if death.year_display %}{{ death.year_display }}{% else %}†{% endif %}{% with place=death.places.all.0 %}{% if place %} {{ place.name }}{% endif %}{% endwith %}{% endif %}"{% endif %}{% endwith %}{% endif %}

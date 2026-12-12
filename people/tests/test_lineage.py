@@ -49,8 +49,11 @@ class LineageTestCase(TestCase):
   def partner(self, a, b):
     PersonRelation.objects.create(person_from=a, person_to=b, relation_type='partner')
 
+  def names(self, rows):
+    return [(row['person'].given_name, row['word'] and str(row['word'])) for row in rows]
+
   def line(self, person):
-    return [(row['person'].given_name, row['with'] and row['with'].given_name, row['word'] and str(row['word'])) for row in person.line_to(self.ik)]
+    return person.line_to(self.ik)
 
   def client_for(self, user):
     client = Client()
@@ -59,42 +62,58 @@ class LineageTestCase(TestCase):
 
 
 class LineTests(LineageTestCase):
-  def test_an_ancestor_runs_down_to_you(self):
-    self.assertEqual(self.line(self.oma), [
-      ('Oma', None, 'great-grandmother'), ('Grootvader', None, 'grandfather'), ('Vader', None, 'father'), ('Ik', None, None),
+  def test_an_ancestor_your_line(self):
+    line = self.line(self.oma)
+    self.assertTrue(line['direct'])
+    self.assertEqual(self.names(line['steps']), [
+      ('Oma', 'great-grandmother'), ('Grootvader', 'grandfather'), ('Vader', 'father'), ('Ik', None),
     ])
-    self.assertEqual(self.oma.line_next(self.ik), {self.grootvader.pk})        # the child in your line
 
-  def test_a_descendant_starts_at_you(self):
-    me = self.ik
-    self.assertEqual([row['person'] for row in self.oma.line_to(me)][0], self.oma)
-    rows = me.line_to(self.oma)                                                  # seen from oma: ik is her descendant
-    self.assertEqual([row['person'] for row in rows], [self.oma, self.grootvader, self.vader, self.ik])
-    self.assertEqual([row['edge'] for row in rows], ['down', 'down', 'down', None])
+  def test_a_descendant_your_line_from_you(self):
+    line = self.ik.line_to(self.oma)                                             # seen from oma
+    self.assertTrue(line['direct'])
+    self.assertEqual([row['person'] for row in line['steps']], [self.oma, self.grootvader, self.vader, self.ik])
 
   def test_a_sister_via_both_parents(self):
-    self.assertEqual(self.line(self.zus), [('Zus', None, 'sister'), ('Vader', 'Moeder', 'father'), ('Ik', None, None)])
-    self.assertEqual(self.zus.line_next(self.ik), {self.vader.pk, self.moeder.pk})
+    line = self.line(self.zus)
+    self.assertFalse(line['direct'])
+    self.assertEqual(self.names(line['top']), [('Vader', 'father'), ('Moeder', 'mother')])
+    self.assertEqual(self.names(line['theirs']), [('Zus', 'sister')])
+    self.assertEqual(self.names(line['yours']), [('Ik', None)])
 
-  def test_a_cousin_through_the_couple_at_the_top(self):
-    self.assertEqual(self.line(self.achterneef), [
-      ('Achterneef', None, None), ('Oudtante', None, None), ('Oma', 'Opa', 'great-grandmother'),
-      ('Grootvader', None, 'grandfather'), ('Vader', None, 'father'), ('Ik', None, None),
-    ])
+  def test_a_cousin_two_branches_down(self):
+    line = self.line(self.achterneef)
+    self.assertEqual(self.names(line['top']), [('Oma', 'great-grandmother'), ('Opa', 'great-grandfather')])
+    self.assertEqual(self.names(line['theirs']), [('Oudtante', None), ('Achterneef', None)])
+    self.assertEqual(self.names(line['yours']), [('Grootvader', 'grandfather'), ('Vader', 'father'), ('Ik', None)])
 
-  def test_married_in(self):
-    rows = self.aangetrouwd.line_to(self.ik)
-    self.assertEqual([row['person'] for row in rows], [self.aangetrouwd, self.oudtante, self.oma, self.grootvader, self.vader, self.ik])
-    self.assertEqual(rows[0]['edge'], 'partner')
+  def test_married_in_at_the_end_of_their_side(self):
+    line = self.line(self.aangetrouwd)
+    self.assertFalse(line['direct'])
+    self.assertEqual([row['person'] for row in line['theirs']], [self.oudtante, self.aangetrouwd])
+    self.assertEqual([row['married_in'] for row in line['theirs']], [False, True])
+
+  def test_married_to_an_ancestor(self):
+    stiefoma = self.person('Stiefoma', gender='f')
+    self.partner(stiefoma, self.grootvader)
+    line = self.line(stiefoma)
+    self.assertFalse(line['direct'])                                             # not in your line
+    self.assertEqual([row['person'] for row in line['top']], [self.grootvader])
+    self.assertEqual([(row['person'], row['married_in']) for row in line['theirs']], [(stiefoma, True)])
+    self.assertEqual([row['person'] for row in line['yours']], [self.vader, self.ik])
+
+  def test_family_only(self):
+    for connection in ('outsider', 'possibly_family'):
+      Person.objects.filter(pk=self.achterneef.pk).update(family_connection=connection)
+      self.assertIsNone(Person.objects.get(pk=self.achterneef.pk).line_to(self.ik))
 
   def test_unrelated_and_yourself(self):
-    self.assertEqual(self.outsider.line_to(self.ik), [])
-    self.assertEqual(self.ik.line_to(self.ik), [])
-    self.assertEqual(self.outsider.line_next(self.ik), set())
+    self.assertIsNone(self.line(self.outsider))
+    self.assertIsNone(self.ik.line_to(self.ik))
 
   def test_a_deleted_person_breaks_the_line(self):
     Person.objects.filter(pk=self.grootvader.pk).update(status='x')
-    self.assertEqual(self.oma.line_to(self.ik), [])                             # the only way down went through him
+    self.assertIsNone(self.line(self.oma))                                       # the only way down went through him
     self.assertIsNone(self.oma.relationship_to(self.ik))
 
   def test_deep(self):
@@ -104,10 +123,15 @@ class LineTests(LineageTestCase):
       parent = self.person(f'Voorouder{n}')
       PersonRelation.objects.create(person_from=parent, person_to=top, relation_type='parent')
       top = parent
-    rows = top.line_to(self.ik)
-    self.assertEqual(len(rows), 12)
-    self.assertIsNone(rows[0]['word'])                                          # no word that far up
+    steps = self.line(top)['steps']
+    self.assertEqual(len(steps), 12)
+    self.assertIsNone(steps[0]['word'])                                          # no word that far up
     self.assertIsNone(top.relationship_to(self.ik))
+
+  def test_in_lineage(self):
+    # Ancestors and descendants of the viewer - whoever's page it is.
+    self.assertEqual(self.zus.in_lineage(self.ik), {self.vader.pk, self.moeder.pk, self.grootvader.pk, self.oma.pk, self.opa.pk})
+    self.assertEqual(self.zus.in_lineage(None), set())
 
 
 class LabelTests(LineageTestCase):
@@ -146,6 +170,19 @@ class PageTests(LineageTestCase):
     self.assertIn('Grootvader', str(field))
     self.assertNotIn('Grootvader', str(data).split('person-line')[0])          # the raw value: a count, never names
 
+  def test_born_and_died_as_title(self):
+    from events.models import Event
+    birth = Event.objects.create(kind='birth', year=1836, user=self.staff, status='p')
+    birth.people.add(self.oma)
+    death = Event.objects.create(kind='death', year=1917, user=self.staff, status='p')
+    death.people.add(self.oma)
+    field = str(self.html(self.oma)['fields']['get_line_to_user']).replace('"', '')
+    self.assertIn('title=1836 – 1917', field.replace("'", ''))
+    field = str(self.html(self.achterneef)['fields']['get_line_to_user']).replace('"', '')
+    self.assertIn('title=1836 – 1917', field.replace("'", ''))                     # at the top of how you're related too
+    Person.objects.filter(pk=self.oma.pk).update(visibility='q')
+    self.assertNotIn('1836', str(self.html(self.achterneef)['fields']['get_line_to_user']))   # not seen by name: no years
+
   def test_not_seen_by_name_as_initials(self):
     Person.objects.filter(pk=self.grootvader.pk).update(visibility='q')
     field = str(self.html(self.oma)['fields']['get_line_to_user'])
@@ -167,8 +204,14 @@ class PageTests(LineageTestCase):
   def test_no_linked_person_nothing(self):
     self.assertNotIn('person-line', str(self.html(self.oma, self.staff)['fields']['get_line_to_user']))
 
-  def test_the_row_in_your_line(self):
+  def test_how_youre_related(self):
+    field = str(self.html(self.achterneef)['fields']['get_line_to_user'])
+    self.assertIn('person-line--related', field)
+    self.assertIn('<details', field)                                             # folded until asked for
+    self.assertIn('Oudtante', field)
+
+  def test_the_rows_in_your_line(self):
     html = self.client_for(self.me_user).get(f'/api/person/{self.oma.token}/get_relationships/').json()
     field = str(html['fields']['get_relationships'])
-    self.assertEqual(field.count('person-row--line'), 1)
-    self.assertEqual(field.count('person-row__line'), 1)                         # the chain in the role pill
+    self.assertEqual(field.count('person-row--line'), 2)                         # opa and grootvader, not oudtante
+    self.assertEqual(field.count('person-row__line'), 2)                         # the chain in each role pill

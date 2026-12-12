@@ -15,16 +15,17 @@ def relation_to_user(person, request):
 
 @register.filter
 def line_to_user(person, request):
-  """{% with steps=person|line_to_user:request %} - *your line*: the
-  people between this person and the viewer (Person.line_to)."""
+  """{% with line=person|line_to_user:request %} - *your line*, or how
+  they're related to the viewer (Person.line_to)."""
   return person.line_to(person.viewer_of(request))
 
 
 @register.filter
-def line_next(person, request):
-  """{% with line_next=person|line_next:request %} - who's next towards
-  the viewer, marked *your line* in the family block (_person_row.html)."""
-  return person.line_next(person.viewer_of(request))
+def in_lineage(person, request):
+  """{% with in_lineage=person|in_lineage:request %} - the viewer's
+  ancestors and descendants: the chain icon in the family block
+  (_person_row.html)."""
+  return person.in_lineage(person.viewer_of(request))
 
 
 @register.filter

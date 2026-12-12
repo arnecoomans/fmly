@@ -104,10 +104,10 @@
    any visibility icon. Same one regardless of what {{ relation }} says. */
 
 
-/* Your line (person/functions/get_line_to_user.html, issue #506): the
-   generations between a person and the viewer, one under the other along
-   a line - each name with what they are to you beside it; a marriage on
-   the way as ⚭. Left-aligned, also in the centred profile card. */
+/* Your line / how you're related (person/functions/get_line_to_user.html,
+   issue #506): the generations between a person and the viewer, one under
+   the other along a line - each name with what they are to you beside it;
+   someone married in after ⚭. Left-aligned, also in the centred card. */
 .person-line { display: flex; flex-direction: column; gap: 6px; margin-top: var(--space-3); text-align: left; align-self: stretch; }
 .person-line__title { font-size: var(--text-xs); font-weight: 600; color: var(--color-ink-3); }
 .person-line__steps { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0 0 0 14px; list-style: none; border-left: 2px solid var(--color-border); }
@@ -116,7 +116,16 @@
 .person-line__step.is-self::before, .person-line__step.is-you::before { background: var(--color-accent); border-color: var(--color-accent); }
 .person-line__step.is-self .person-line__name, .person-line__step.is-you .person-line__name { font-weight: 600; }
 .person-line__word { font-size: var(--text-xs); color: var(--color-ink-3); }
-.person-line__edge { font-size: var(--text-xs); color: var(--color-ink-3); line-height: 1; }
+.person-line__married { color: var(--color-ink-3); }
+details.person-line > summary { cursor: pointer; width: fit-content; }
+details.person-line:not([open]) { gap: 0; }
+/* How you're related: the common ancestor(s) on top, two branches down -
+   side by side where there's room, one under the other where not. */
+.person-line__top { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; font-size: var(--text-sm); font-weight: 600; }
+.person-line__top .person-line__word { font-weight: 400; }
+.person-line__branches { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: var(--space-3); }
+.person-line__branch { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.person-line__side { font-size: var(--text-xs); color: var(--color-ink-3); }
 /* The row of who's next towards you, in the family block (_person_row.html). */
 .person-row--line { box-shadow: inset 3px 0 0 var(--color-accent); border-radius: var(--radius-md); }
 .person-row__line { color: var(--color-accent); font-size: 11px; line-height: 1; }

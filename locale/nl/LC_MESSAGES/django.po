@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FMLY\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 09:27+0100\n"
+"POT-Creation-Date: 2026-12-12 09:39+0100\n"
 "PO-Revision-Date: 2026-10-31 12:00+0100\n"
 "Last-Translator: Arne Coomans\n"
 "Language-Team: Dutch\n"
@@ -3899,7 +3899,7 @@ msgid "parent"
 msgstr "ouder"
 
 #: people/models/PersonRelations.py:8 people/relatives.py:97
-#: people/templates/person/functions/get_line_to_user.html:30
+#: people/templates/person/_line_step.html:6
 msgid "partner"
 msgstr "partner"
 
@@ -4047,15 +4047,15 @@ msgstr "nicht"
 msgid "cousin"
 msgstr "neef of nicht"
 
-#: people/models/RelationshipLabel.py:85
+#: people/models/RelationshipLabel.py:86
 msgid "You"
 msgstr "Jij"
 
-#: people/models/RelationshipLabel.py:89
+#: people/models/RelationshipLabel.py:90
 msgid "Your partner"
 msgstr "Je partner"
 
-#: people/models/RelationshipLabel.py:103
+#: people/models/RelationshipLabel.py:104
 #, python-brace-format
 msgid "Your {label}"
 msgstr "Je {label}"
@@ -4234,6 +4234,10 @@ msgstr "persoon toevoegen"
 msgid "search by name"
 msgstr "zoek op naam"
 
+#: people/templates/person/_line_step.html:6 templates/header.html:49
+msgid "you"
+msgstr "jij"
+
 #: people/templates/person/_relative_suggestions.html:15
 msgid "other parent of their child"
 msgstr "andere ouder van hun kind"
@@ -4288,14 +4292,21 @@ msgstr "andere ouder niet bekend"
 msgid "add a child"
 msgstr "kind toevoegen"
 
-#: people/templates/person/functions/get_line_to_user.html:15
+#: people/templates/person/functions/get_line_to_user.html:21
 msgid "your line"
 msgstr "je lijn"
 
-#: people/templates/person/functions/get_line_to_user.html:21
-#: templates/header.html:49
-msgid "you"
-msgstr "jij"
+#: people/templates/person/functions/get_line_to_user.html:28
+msgid "how you're related"
+msgstr "hoe jullie verwant zijn"
+
+#: people/templates/person/functions/get_line_to_user.html:36
+msgid "their side"
+msgstr "hun kant"
+
+#: people/templates/person/functions/get_line_to_user.html:44
+msgid "your side"
+msgstr "jouw kant"
 
 #: people/templates/person/functions/get_parents.html:9
 msgid "parents"
