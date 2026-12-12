@@ -204,5 +204,11 @@ def life_timeline(person, request):
     else:
       spouses.append(p)
   Person._attach_lifespan(spouses)
+  # A relative's death: their age then (event/_event.html) - their births
+  # in one query, for those whose births aren't attached yet.
+  Person._attach_lifespan({
+    entry.relative.pk: entry.relative for entry in entries
+    if entry.relative is not None and entry.event.kind == Event.Kind.DEATH and not hasattr(entry.relative, '_prefetched_birth')
+  }.values())
   from events.same_day import mark_same_day
   return mark_same_day(sorted(entries, key=_entry_key), event=lambda entry: entry.event, group=lambda entry: entry.history)

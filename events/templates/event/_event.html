@@ -11,7 +11,8 @@
   - others: the people to name - required: a person's timeline leaves the
     person out (life_timeline), an item's or place's page passes
     event.people.all;
-  - relative + relation: a family event on a person's timeline ("son" Eric);
+  - relative + relation: a family event on a person's timeline ("son" Eric) -
+    at a death with their age then (only someone the viewer may see);
   - age: 'aged 28' / 'about 28';
   - history: a historical event in a person's lifetime - marked as such, quiet;
   - background + explains: background for the person's own events (issue
@@ -29,7 +30,7 @@
   <span class="event__symbol" aria-hidden="true">{% include 'event/_symbol.html' %}</span>
   <div class="event__body">
     <header class="event__header">
-      <span class="event__what"><a class="event__link" href="{{ event.get_absolute_url }}">{% if event.status == 'r' %}<s title="{{ event.get_status_display }}">{{ event.label }}</s><span class="visually-hidden"> ({{ event.get_status_display|lower }})</span>{% else %}{{ event.label }}{% endif %}</a>{% if relative %} <span class="event__relation">· {{ relation }} {% include 'person/functions/get_full_name.html' with person=relative %}</span>{% endif %}{% if history %} <span class="event__relation">· {% translate "history" %}</span>{% endif %}</span>
+      <span class="event__what"><a class="event__link" href="{{ event.get_absolute_url }}">{% if event.status == 'r' %}<s title="{{ event.get_status_display }}">{{ event.label }}</s><span class="visually-hidden"> ({{ event.get_status_display|lower }})</span>{% else %}{{ event.label }}{% endif %}</a>{% if relative %} <span class="event__relation">· {{ relation }} {% include 'person/functions/get_full_name.html' with person=relative %}{% if event.kind == 'death' and relative|visible_to:request.user %}{% with relative_age=relative|age_at_event:event %}{% if relative_age %} <span class="event__age">{{ relative_age }}</span>{% endif %}{% endwith %}{% endif %}</span>{% endif %}{% if history %} <span class="event__relation">· {% translate "history" %}</span>{% endif %}</span>
       <span class="event__when">{% if same_day %}<span class="event__same-day" title="{{ event|partial_date }}">{% translate "same day" %}</span>{% elif event.year %}{{ event|partial_date }}{% else %}<span class="event__undated">{% translate "date unknown" %}</span>{% endif %}{% if age %} <span class="event__age">· {{ age }}</span>{% endif %}</span>
     </header>
     {# Background: a note about the entry, not part of its name - a small line of its own. #}

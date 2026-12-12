@@ -105,6 +105,15 @@ class TimelineTests(TestCase):
     html = client.get(f'/api/person/{self.willem.token}/get_visible_events/').json()['fields']['get_visible_events']
     self.assertIn('aged 24</span>', html.replace('"', ''))         # Jacoba at the 1909 wedding
 
+  def test_a_relatives_age_at_death(self):
+    from django.test import Client
+    client = Client()
+    client.force_login(self.user)
+    html = client.get(f'/api/person/{self.willem.token}/get_visible_events/').json()['fields']['get_visible_events'].replace('"', '')
+    self.assertIn('Herman', html)
+    self.assertIn('about 39</span>', html)                          # Herman, 1859 - 24-8-1898: his age, beside his name
+    self.assertIn('aged 14', html)                                 # Willem's own age then stays on the row
+
   def test_on_the_page(self):
     from django.test import Client
     client = Client()
