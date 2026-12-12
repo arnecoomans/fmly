@@ -112,13 +112,8 @@ def life_timeline(person, request):
   from .models import Person
 
   content = Prefetch('content', queryset=Content.objects.visible_to(request), to_attr='visible_content')
-  # Its tags (issue #505) as far as this viewer may see them - a theme
-  # (verwantenhuwelijk) belongs with the event. *Loose end* shows too: a
-  # reminder seen by family, an accepted trade-off.
-  from core.models import Tag
-  tags = Prefetch('tags', queryset=filter_accessible(Tag.objects.select_related('parent'), request).order_by('name'), to_attr='timeline_tags')
   visible_people = filter_accessible(Person.objects.all(), request)
-  events = filter_accessible(Event.objects.all(), request).prefetch_related(content, tags, 'places__parent__parent', 'people')
+  events = filter_accessible(Event.objects.all(), request).prefetch_related(content, 'places__parent__parent', 'people')
 
   # Close family, as far as this viewer may see them.
   family = {}
@@ -215,5 +210,8 @@ def life_timeline(person, request):
     entry.relative.pk: entry.relative for entry in entries
     if entry.relative is not None and entry.event.kind == Event.Kind.DEATH and not hasattr(entry.relative, '_prefetched_birth')
   }.values())
+  # Tags under each event (issue #505), *Loose end* too - in one batch.
+  from core.tags import attach_event_tags
+  attach_event_tags([entry.event for entry in entries], request)
   from events.same_day import mark_same_day
   return mark_same_day(sorted(entries, key=_entry_key), event=lambda entry: entry.event, group=lambda entry: entry.history)

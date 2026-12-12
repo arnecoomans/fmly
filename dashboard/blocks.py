@@ -331,6 +331,8 @@ def events_by_person(events, request):
   # spouses' ages at a marriage - preloaded, not a query each.
   events = list(events.prefetch_related('people', 'places__parent__parent'))
   Person._attach_lifespan([p for event in events if event.kind == 'marriage' for p in event.people.all()])
+  from core.tags import attach_event_tags
+  attach_event_tags(events, request)
   visible = set(filter_accessible(Person.objects.all(), request).filter(
     pk__in=[p.pk for event in events for p in event.people.all()],
   ).values_list('pk', flat=True))

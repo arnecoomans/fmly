@@ -78,7 +78,8 @@ class ContentDetailView(VisibilityViewMixin, DetailView):
     )
     # Visible when at least one of its people is (Event.filter_visibility);
     # shown with event_display, hidden people obfuscated.
-    context['events'] = list(filter_accessible(content.events.all(), self.request).prefetch_related('people', 'places'))
+    from core.tags import attach_event_tags
+    context['events'] = attach_event_tags(filter_accessible(content.events.all(), self.request).prefetch_related('people', 'places'), self.request)
     # Parts in order; position 0 = variants of this item itself (shown with
     # it, e.g. the colorized version), 1, 2, ... = the next parts - the
     # same number twice = variants of each other, side by side.

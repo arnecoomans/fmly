@@ -53,6 +53,25 @@ def attach_content_counts(tags, request):
   return tags
 
 
+def attach_event_tags(events, request):
+  """Each event's tags as far as this viewer may see them, by name, as
+  event.listed_tags - for an event row (event/_event.html, the listed_tags
+  filter): two queries for a whole list, not one per row. Returns the list."""
+  from events.models import Event
+  events = list(events)
+  if not events:
+    return events
+  pairs = list(Event.tags.through.objects.filter(event_id__in=[e.pk for e in events]).values_list('event_id', 'tag_id'))
+  visible = {tag.pk: tag for tag in filter_accessible(Tag.objects.filter(pk__in={t for _, t in pairs}).select_related('parent'), request)}
+  by_event = defaultdict(list)
+  for event_id, tag_id in pairs:
+    if tag_id in visible:
+      by_event[event_id].append(visible[tag_id])
+  for event in events:
+    event.listed_tags = sorted(by_event[event.pk], key=_by_name)
+  return events
+
+
 def by_count(tags):
   """Holding most first (items, people, events and notes), then by name - for a short row of chips (an
   item's, a person's, a tag's children): the important tags lead. Not in

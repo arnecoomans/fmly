@@ -12,6 +12,17 @@ def event_display(event, request):
 
 
 @register.filter
+def listed_tags(event, request):
+  """{% with tags=event|listed_tags:request %} - the event's tags as far
+  as this viewer may see them (event/_event.html): from the batch a list
+  attached (core.tags.attach_event_tags), else looked up for this one."""
+  if not hasattr(event, 'listed_tags'):
+    from core.tags import attach_event_tags
+    attach_event_tags([event], request)
+  return event.listed_tags
+
+
+@register.filter
 def age_at_event(person, event):
   """{{ person|age_at_event:event }} -> 'aged 24' / 'about 24' / '' - the
   person's age at the event, from their birth (people/timeline.py age_at).

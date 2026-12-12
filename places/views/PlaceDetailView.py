@@ -38,6 +38,7 @@ class PlaceDetailView(DetailView):
     return self.render_to_response(self.get_context_data(object=self.object))
 
   def get_context_data(self, **kwargs):
+    from core.tags import attach_event_tags
     from content.models import Content
     from events.models import Event
     from events.same_day import mark_same_day
@@ -61,7 +62,7 @@ class PlaceDetailView(DetailView):
       'items': items,
       'sort': sort,
       'cover': dated_images[0] if dated_images else next((item for item in items if item.file and item.media_type == 'image'), None),
-      'events': mark_same_day(list(filter_accessible(Event.objects.filter(places=place), request).prefetch_related('people').order_by('year', 'month', 'day'))),
+      'events': mark_same_day(attach_event_tags(filter_accessible(Event.objects.filter(places=place), request).prefetch_related('people').order_by('year', 'month', 'day'), request)),
       'sub_places': sub_places(place, request, show_all=editing),
       'alternatives': attach_counts(place.alternatives.select_related('parent'), request),
     })

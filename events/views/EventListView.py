@@ -68,6 +68,8 @@ class EventListView(TemplateView):
     # births in one query, not one per spouse.
     from people.models import Person
     Person._attach_lifespan([person for event in events if event.kind == Event.Kind.MARRIAGE for person in event.people.all()])
+    from core.tags import attach_event_tags
+    attach_event_tags(events, self.request)   # each row's tags, in one batch
 
     decades = {}
     undated = []

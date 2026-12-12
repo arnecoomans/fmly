@@ -78,6 +78,26 @@ class EventTagsTests(TestCase):
     html = self.client.get(self.event.get_absolute_url()).content.decode()
     self.assertIn('1 event', html)                                                       # the chip's tooltip
 
+  def test_in_event_lists(self):
+    hidden = Tag.objects.create(name='Geheim', user=get_user_model().objects.create(username='vierde'), status='p', visibility='q')
+    self.event.tags.add(self.tag, hidden)
+    html = self.client.get('/events/?kind=all').content.decode()
+    self.assertIn('event__tags', html)
+    self.assertIn(self.tag.get_absolute_url(), html)
+    self.assertNotIn('Geheim', html)                                                    # as far as the viewer may see
+
+  def test_one_batch_for_a_list(self):
+    from core.tags import attach_event_tags
+    from django.test import RequestFactory
+    events = [self.event] + [Event.objects.create(kind='historical', title=f'Gebeurtenis {n}', year=1950, user=self.editor, status='p') for n in range(5)]
+    for event in events:
+      event.tags.add(self.tag)
+    request = RequestFactory().get('/')
+    request.user = self.editor
+    with self.assertNumQueries(2):
+      attach_event_tags(events, request)
+    self.assertTrue(all(event.listed_tags == [self.tag] for event in events))
+
   def test_housekeeping(self):
     from dashboard import housekeeping
     self.assertIn(self.tag, housekeeping.unused_tags())

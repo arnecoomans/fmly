@@ -41,6 +41,8 @@ def anniversaries(request, days=None, month=None, kinds=None):
   # Whether each person has died (shown): their deaths in one query.
   Person._attach_lifespan([p for e in events if e.kind == Event.Kind.BIRTH for p in e.people.all()])
   events = [event for event in events if shown(event, request)]
+  from core.tags import attach_event_tags
+  attach_event_tags(events, request)   # each row's tags (event/_event.html), in one batch
   if days:
     # In the order of the days asked for - the coming week can run into January.
     order = {(day.month, day.day): index for index, day in enumerate(days)}
