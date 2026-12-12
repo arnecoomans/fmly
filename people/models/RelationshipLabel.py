@@ -4,19 +4,13 @@ from django.utils.translation import gettext_lazy as _
 
 from cmnsd.api.registry import api_field
 
-from .PersonRelations import PersonRelation
-
-# How many parent-edges to walk up from either side before giving up.
-# Confirmed against the real dataset (not just estimated) that this stays
-# cheap even at depth 5+: the deepest actual ancestor chain in this data
-# is 10 generations, and walking to depth 5 on it costs 13 queries, not
-# the theoretical worst case (2+4+8+16+32 per side) - real genealogical
-# records are sparse, branches run out of recorded parents quickly. Still
-# deliberately bounded rather than unbounded: collateral relations beyond
-# first cousin (second cousin, "N times removed") are NOT in _LABELS even
-# though depth 5 would technically reach some of them - those still aren't
-# intuitively understood by most people, so they silently return no label
-# (see relationship_to()) rather than guessing wording for them.
+# How many generations up from either side the label looks for a common
+# ancestor. The family is one graph in memory (people/lineage.py), so
+# depth costs nothing; the limit is the words: collateral relations beyond
+# first cousin (second cousin, "N times removed") are NOT in _LABELS -
+# those aren't intuitively understood by most people, so they silently
+# return no label rather than guessing wording for them. *Your line*
+# (get_line_to_user) has no limit: it names steps without a word too.
 MAX_GENERATIONS = 5
 
 # (distance from `person` to the common ancestor, distance from `viewer`
@@ -47,22 +41,15 @@ _LABELS = {
 }
 
 
-def _ancestors_with_distance(person, max_depth):
-  """{ancestor_pk: distance} via parent edges, including `person` itself
-  at distance 0, up to max_depth generations up."""
-  distances = {person.pk: 0}
-  frontier = [person]
-  depth = 0
-  while frontier and depth < max_depth:
-    depth += 1
-    next_frontier = []
-    for p in frontier:
-      for parent in p._get_parents_flat():
-        if parent.pk not in distances:
-          distances[parent.pk] = depth
-          next_frontier.append(parent)
-    frontier = next_frontier
-  return distances
+def label_for(distances, gender):
+  """The word for someone (distance from them, distance from the viewer)
+  to their closest common ancestor - "grandmother" - by their gender, or
+  None where there's none (_LABELS)."""
+  entry = _LABELS.get(distances) if distances else None
+  if not entry:
+    return None
+  male, female, neutral = entry
+  return male if gender == 'm' else female if gender == 'f' else neutral
 
 
 class RelationshipLabel(models.Model):
@@ -73,60 +60,41 @@ class RelationshipLabel(models.Model):
   -child, siblings, aunt/uncle, niece/nephew, first cousins, and a direct
   partner check - not second cousins, "removed" degrees, half-vs-full
   sibling distinction, step-relations, or in-laws. Shown once per page
-  (the profile card), not per relationship-row - the ancestor walk costs
-  a handful of queries, which is fine once per page load and wasteful
-  repeated for every row in every relationship list.
+  (the profile card), not per relationship-row. The family is one graph
+  in memory (people/lineage.py): one query, whatever the depth.
+
+  *Your line* (line_to, get_line_to_user, issue #506): every generation
+  between this person and the viewer - unbounded, in-laws too.
   """
 
   class Meta:
     abstract = True
 
-  def _is_partner_of(self, other):
-    if not other:
-      return False
-    lo, hi = sorted((self.pk, other.pk))
-    return PersonRelation.objects.filter(
-      person_from_id=lo, person_to_id=hi,
-      relation_type=PersonRelation.RelationType.PARTNER,
-    ).exists()
-
-  def relationship_to(self, viewer):
+  def relationship_to(self, viewer, family=None):
     """Full display phrase describing what `self` is to `viewer` - e.g.
     "Your father", or "You" when self IS the viewer (a real, mapped case,
     not just excluded as a non-relation - it's the one relationship that
     needs its own phrasing instead of the "Your X" pattern, so that's
     handled here rather than left for the template to bolt a prefix onto).
     None if there's no viewer, they're unrelated within MAX_GENERATIONS,
-    or no gender-appropriate label exists (see _LABELS)."""
+    or no gender-appropriate label exists (see _LABELS). `family`: the
+    graph (people/lineage.py) if the caller has it - else one query."""
     if not viewer:
       return None
     if viewer.pk == self.pk:
       return _("You")
-    if self._is_partner_of(viewer):
+    from ..lineage import common_ancestor, graph
+    family = family or graph()
+    if viewer.pk in family.partners.get(self.pk, ()):
       return _("Your partner")
-
-    my_ancestors = _ancestors_with_distance(self, MAX_GENERATIONS)
-    viewer_ancestors = _ancestors_with_distance(viewer, MAX_GENERATIONS)
-    common = set(my_ancestors) & set(viewer_ancestors)
-    if not common:
-      return None
     # Closest shared ancestor wins if multiple exist - always the shortest
     # path, never trying to merge/display multiple simultaneous relations
     # (e.g. a double-cousin scenario).
-    closest = min(common, key=lambda pk: my_ancestors[pk] + viewer_ancestors[pk])
-    d_person = my_ancestors[closest]
-    d_viewer = viewer_ancestors[closest]
-
-    entry = _LABELS.get((d_person, d_viewer))
-    if not entry:
+    found = common_ancestor(family, self.pk, viewer.pk, max_depth=MAX_GENERATIONS)
+    if not found:
       return None
-    male, female, neutral = entry
-    if self.gender == 'm':
-      label = male
-    elif self.gender == 'f':
-      label = female
-    else:
-      label = neutral
+    top, mine, theirs = found
+    label = label_for((mine[top][0], theirs[top][0]), self.gender)
     if not label:
       return None
     # format_lazy, not an f-string or % - both would force eager
@@ -146,8 +114,60 @@ class RelationshipLabel(models.Model):
     no viewer, so relationship_to() returns None rather than raising.
     @api_field, not @api_action: this has no side effect, it's a pure
     computed read - @api_action is reserved for things that mutate state."""
+    return self.relationship_to(self.viewer_of(request))
+
+  def line_to(self, viewer, family=None):
+    """*Your line* (issue #506): the people from this person to `viewer`,
+    each {'person', 'with' (a common ancestor's partner, at the top),
+    'word' (what they are to the viewer, or None), 'edge' (to the next:
+    'up', 'down' or 'partner'), 'is_viewer', 'is_self'} - or [] when
+    unrelated. An ancestor's line runs down to the viewer; a descendant's
+    starts at the viewer, down to them - the eldest first."""
+    from ..lineage import DOWN, UP, graph, line
+    if not viewer or viewer.pk == self.pk:
+      return []
+    steps = line(family or graph(), viewer.pk, self.pk)
+    if not steps:
+      return []
+    pks = {step.pk for step in steps} | {step.with_pk for step in steps if step.with_pk}
+    people = self.__class__.objects.in_bulk(pks)
+    rows = [{
+      'person': people[step.pk], 'with': people.get(step.with_pk),
+      'word': label_for(step.distances, people[step.pk].gender), 'edge': step.edge,
+      'is_viewer': step.pk == viewer.pk, 'is_self': step.pk == self.pk,
+    } for step in steps]
+    if all(row['edge'] in (UP, None) for row in rows):
+      # Only up: the viewer is the eldest - shown from them down.
+      rows.reverse()
+      for row, below in zip(rows, rows[1:] + [None]):
+        row['edge'] = DOWN if below else None
+    return rows
+
+  def line_next(self, viewer, family=None):
+    """The pks of who comes next from this person towards `viewer` -
+    marked *your line* in the family block: on an ancestor's page the child
+    in the line, on a sibling's the shared parent(s). Empty when unrelated."""
+    from ..lineage import graph, line
+    if not viewer or viewer.pk == self.pk:
+      return set()
+    steps = line(family or graph(), viewer.pk, self.pk)
+    if not steps or len(steps) < 2:
+      return set()
+    return {pk for pk in (steps[1].pk, steps[1].with_pk) if pk}
+
+  @staticmethod
+  def viewer_of(request):
+    """The person linked to the signed-in user, or None."""
     user = getattr(request, 'user', None)
     if not user or not getattr(user, 'is_authenticated', False):
       return None
-    viewer = getattr(user, 'person', None)
-    return self.relationship_to(viewer)
+    return getattr(user, 'person', None)
+
+  @api_field(readonly=True)
+  def get_line_to_user(self, request=None):
+    """*Your line*, rendered by person/functions/get_line_to_user.html
+    (loaded after the page, like get_relation_to_user). The value itself
+    is only how many steps it has - never names: the API returns the raw
+    value too, and the template is what decides who's shown how."""
+    rows = self.line_to(self.viewer_of(request))
+    return len(rows) - 1 if rows else None

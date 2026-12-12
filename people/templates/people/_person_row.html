@@ -52,6 +52,11 @@
   `role_form` (template name, optional - an item's page in edit mode):
   the menu to change that role, in the same place.
 
+  `line_next` (a set of pks, optional - the family block,
+  get_relationships.html): the row of who's next from this person towards
+  the viewer - a chain icon in the role pill, and an accent edge
+  (Person.line_next, issue #506).
+
   `portrait_here` (bool, optional - a photo's page): this photo is the
   person's portrait - a small portrait icon after the name.
 
@@ -69,7 +74,7 @@
   isn't a normal step, so it's something to resolve.
 {% endcomment %}
 {% if related|status_visible_to:request.user %}
-<div class="person-row{% if derived %} person-row--derived{% endif %}{% if related.needs_attention %} person-row--needs-attention{% endif %}"{% if related.has_frame %} data-cmnsd-region-for="{{ related.token }}"{% endif %} data-cmnsd-via="person:{{ related.token }}" data-cmnsd-via-title="{% translate "you came here through this person" %}">
+<div class="person-row{% if derived %} person-row--derived{% endif %}{% if line_next and related.pk in line_next %} person-row--line{% endif %}{% if related.needs_attention %} person-row--needs-attention{% endif %}"{% if related.has_frame %} data-cmnsd-region-for="{{ related.token }}"{% endif %} data-cmnsd-via="person:{{ related.token }}" data-cmnsd-via-title="{% translate "you came here through this person" %}">
   {% include 'person/avatar.html' with person=related size='md' %}
   <span class="person-row__body">
     <span class="person-row__name">{% highlight_search search_query %}{% include 'person/functions/get_full_name.html' with person=related lifespan=True lifespan_places=True %}{% endhighlight_search %}</span>
@@ -104,7 +109,7 @@
   </span>
   {# Not with show_visibility: a caller showing visibility has no relationship role - and a `role` from around it (an item's page: the person's role on the item) isn't one. #}
   {% if role and not show_visibility %}
-    <span class="person-row__role">{{ role }}</span>
+    <span class="person-row__role">{% if line_next and related.pk in line_next %}<i class="bi bi-link-45deg person-row__line" title="{% translate 'in your lineage'|capfirst %}" aria-label="{% translate 'in your lineage'|capfirst %}"></i> {% endif %}{{ role }}</span>
   {% endif %}
   {% if unlink_owner and edit_mode and unlink_owner|can_edit:request %}
     {% include 'cmnsd/edit/unlink.html' with model='person' owner=unlink_owner relation=unlink_relation object=related action='remove_relative' insert='reload' %}

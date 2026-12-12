@@ -5,8 +5,11 @@
   (cmnsd/section.html). In edit mode, parents, partners and children are
   edited in place: an "×" per row, a picker per group
   (person/_relative_picker.html). Siblings follow from shared parents.
-  Context: `person`, `request`.
+  Context: `person`, `request`. `line_next`: who's next towards the
+  viewer, marked in their row (*your line*, Person.line_next).
 {% endcomment %}
+{% load relationship %}
+{% with line_next=person|line_next:request %}
 <div class="person-relationships">
   <div class="object function" data-model="person" data-function="list">
     {% include 'person/functions/get_parents.html' with person=person %}
@@ -21,3 +24,4 @@
     {% include 'person/functions/get_children.html' with person=person %}
   </div>
 </div>
+{% endwith %}

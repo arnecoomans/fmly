@@ -14,6 +14,7 @@
 - **Each chart on its own** - *download as image* offers the whole view or each of its panels: in the archive, added per month (week, day); by date items, events or family members alive
 
 - **A person's address follows their name and years** - `person/<token>/anna-maria-jansen-de-vries-1921-2013/`: given names, married name, last name at birth, born and died - no "née", nickname or called name. Changes with a name, or a birth or death; an open page keeps its address, the old one redirects. `person/<slug>/` without the token no longer finds anyone. **After deploying:** `manage.py update_slugs` (`--dry-run` first) - the old site's slugs and the first ones of this site follow ([#503](https://github.com/arnecoomans/fmly/issues/503))
+- **Your line** - on a person's page, every generation between them and you, each with what they are to you: from a great-great-great-grandmother down to you - which of her children you descend from, marked in her family with a chain - a sister through your parents, a cousin through the grandparents you share, someone married in through their partner. No depth limit; people you may not see by name as initials. For an account linked to its person. *What they are to you* now goes by the same family graph: one query instead of one per generation ([#506](https://github.com/arnecoomans/fmly/issues/506))
 
 ### Fixes
 - Registering without approval failed with more than one sign-in backend (cmnsd's throttle): the new account is now signed in with the backend named

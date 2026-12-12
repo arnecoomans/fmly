@@ -14,6 +14,20 @@ def relation_to_user(person, request):
 
 
 @register.filter
+def line_to_user(person, request):
+  """{% with steps=person|line_to_user:request %} - *your line*: the
+  people between this person and the viewer (Person.line_to)."""
+  return person.line_to(person.viewer_of(request))
+
+
+@register.filter
+def line_next(person, request):
+  """{% with line_next=person|line_next:request %} - who's next towards
+  the viewer, marked *your line* in the family block (_person_row.html)."""
+  return person.line_next(person.viewer_of(request))
+
+
+@register.filter
 def suggested_parents(person, request):
   """{% with suggestions=person|suggested_parents:request %} - with one
   parent known, the likely other parent: [(person, 'partner' | 'co-parent')]

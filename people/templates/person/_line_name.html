@@ -1,0 +1,6 @@
+{% load visibility %}{% comment %}
+  One name in *your line* (get_line_to_user.html): as names everywhere
+  (get_short_name.html) - and as initials for someone whose status this
+  viewer may not see either (a concept). `linked`: off for the person
+  whose page this is.
+{% endcomment %}{% if person|status_visible_to:request.user and person|visible_to:request.user %}{% if linked %}{% include 'person/functions/get_short_name.html' with person=person %}{% else %}{{ person.called_name|default:person.given_name|default:person.nickname }} {{ person.last_name }}{% if person.married_name %} ({{ person.married_name }}){% endif %}{% endif %}{% else %}{{ person.get_short_name|obfuscate_name }}{% endif %}

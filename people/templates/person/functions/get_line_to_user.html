@@ -1,0 +1,36 @@
+{% load relationship %}{% load visibility %}
+{% comment %}
+  Function template for Person.get_line_to_user() - *your line* (issue
+  #506): every generation between this person and the viewer, each with
+  what they are to them. Loaded after the page (person_detail.html), or
+  through the API. Who's shown how follows the rules everywhere else
+  (person/functions/get_short_name.html): by name where the viewer may see
+  them, linked where they may open the page; as initials where they may
+  not, never linked - the line stays whole, it says how, not who.
+  Context: `person`, `request`.
+{% endcomment %}
+{% with steps=person|line_to_user:request %}
+  {% if steps %}
+    <div class="person-line">
+      <span class="person-line__title">{% translate "your line"|capfirst %}</span>
+      <ol class="person-line__steps">
+        {% for step in steps %}
+          <li class="person-line__step{% if step.is_self %} is-self{% endif %}{% if step.is_viewer %} is-you{% endif %}">
+            <span class="person-line__name">
+              {% if step.is_viewer %}
+                {% translate "you"|capfirst %}
+              {% else %}
+                {% include 'person/_line_name.html' with person=step.person linked=step.is_self|yesno:",1" %}
+                {% if step.with %}&amp; {% include 'person/_line_name.html' with person=step.with linked=1 %}{% endif %}
+              {% endif %}
+            </span>
+            {% if step.word and not step.is_viewer %}<span class="person-line__word">{{ step.word }}</span>{% endif %}
+          </li>
+          {% if step.edge == 'partner' %}
+            <li class="person-line__edge" title="{% translate 'partner' %}">⚭</li>
+          {% endif %}
+        {% endfor %}
+      </ol>
+    </div>
+  {% endif %}
+{% endwith %}

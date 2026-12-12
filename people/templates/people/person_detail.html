@@ -59,6 +59,12 @@
         {% include 'person/functions/get_relation_to_user.html' with person=person suppress_link=True %}
       {% endif %}
     </span>
+    {# Your line (issue #506): the generations between this person and you - loaded after the page, like the relation. #}
+    <div class="cmnsd_js" {% if load_on_ready %}data-model="person" data-object-token="{{ person.token }}" data-field="get_line_to_user" id="person-{{ person.token }}-get_line_to_user" data-load-on-ready="true"{% endif %}>
+      {% if not load_on_ready %}
+        {% include 'person/functions/get_line_to_user.html' with person=person %}
+      {% endif %}
+    </div>
 
     <dl class="person-profile-card__fields">
       {# Born / died: the person's birth and death events - editable blocks (date + place). #}
