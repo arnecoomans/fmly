@@ -62,6 +62,14 @@ class FamilyNameTests(TestCase):
     self.assertIn('/people/?family_name=Coomans', html)
     self.assertIn('/people/?family_name=Bake', html)
     self.assertIn('person-name__family', html)
+    # In edit mode too - only the pencil opens the form.
+    from django.contrib.auth.models import Permission
+    self.user.user_permissions.add(Permission.objects.get(codename='change_person'))
+    self.user.save()
+    self.client.post('/ui/edit/', {'on': '1', 'next': '/'})
+    html = self.client.get(self.corry.get_absolute_url(), follow=True).content.decode()
+    self.assertIn('data-cmnsd-edit-open', html)
+    self.assertIn('/people/?family_name=Coomans', html)
 
 
 class RelatedFamilyNameTests(TestCase):
