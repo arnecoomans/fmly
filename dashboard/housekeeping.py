@@ -291,6 +291,7 @@ def _record_consequences(item):
     counts = (
       (item.content.count(), ngettext_lazy("on %(n)s item", "on %(n)s items", 'n')),
       (item.people.count(), ngettext_lazy("on %(n)s person", "on %(n)s people", 'n')),
+      (item.events.count(), ngettext_lazy("on %(n)s event", "on %(n)s events", 'n')),
       (item.notes.count(), ngettext_lazy("in %(n)s note", "in %(n)s notes", 'n')),
       mentions,
     )
@@ -300,6 +301,7 @@ def _record_consequences(item):
       _related(gettext("under it"), children),
       _related(gettext("content"), item.content.exclude(status=StatusMixin.Status.DELETED)),
       _related(gettext("people"), item.people.exclude(status=Person.Status.DELETED), _lifespan),
+      _related(gettext("events"), item.events.exclude(status=StatusMixin.Status.DELETED)),
     ]
   else:
     counts = ()
@@ -406,7 +408,7 @@ def unused_tags():
   from core.models import Tag
   from core.tags import LOOSE_END_SLUG
   return list(
-    Tag.objects.filter(content__isnull=True, people__isnull=True, notes__isnull=True, children__isnull=True)
+    Tag.objects.filter(content__isnull=True, people__isnull=True, events__isnull=True, notes__isnull=True, children__isnull=True)
     .exclude(slug=LOOSE_END_SLUG, parent=None).exclude(status=Tag.Status.DELETED).select_related('parent', 'user').distinct().order_by('name')
   )
 

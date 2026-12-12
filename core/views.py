@@ -66,7 +66,7 @@ class TagDetailView(VisibilityViewMixin, DetailView):
   The tag's name, parent (e.g. "Collection") and description; a cover
   (the earliest image among its items); its content as the shared content
   grid (filters by kind, remembered sort - key 'tag.content', the same on
-  every tag page); the people carrying the tag; and its child tags - so
+  every tag page); the people and events carrying the tag; and its child tags - so
   the "Collection" tag's page lists all collections. Only what this viewer
   may see; an item whose part is tagged shows as its whole."""
   model = Tag
@@ -109,6 +109,12 @@ class TagDetailView(VisibilityViewMixin, DetailView):
     people = filter_accessible(tag.people.all(), request)
     context['people'] = Person._attach_portraits(Person._attach_lifespan(people))
     context['children'] = by_count(attach_content_counts(filter_accessible(Tag.objects.filter(parent=tag), request), request))
+    # Events with this tag (issue #505), by date - undated last.
+    from events.models import Event
+    context['events'] = sorted(
+      filter_accessible(tag.events.prefetch_related('people'), request),
+      key=lambda event: (event.year is None, event.year or 0, event.month or 0, event.day or 0),
+    )
     return context
 
 

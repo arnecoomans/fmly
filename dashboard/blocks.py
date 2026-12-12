@@ -136,17 +136,19 @@ LOW_RESOLUTION_PIXELS = 500_000
 
 def marked_loose_ends(request):
   """What's tagged "Loose end" (core.tags.LOOSE_END_SLUG), as this viewer
-  may see it: {'people', 'content', 'notes'}."""
+  may see it: {'people', 'content', 'events', 'notes'}."""
   from content.models import Content
   from core.tags import loose_end_tag
+  from events.models import Event
   from notes.models import Note
   from people.models import Person
   tag = loose_end_tag()
   if tag is None:
-    return {'people': [], 'content': [], 'notes': []}
+    return {'people': [], 'content': [], 'events': [], 'notes': []}
   return {
     'people': list(filter_accessible(Person.objects.filter(tags=tag), request)),
     'content': list(Content.objects.visible_to(request).filter(tags=tag)),
+    'events': list(filter_accessible(Event.objects.filter(tags=tag).prefetch_related('people'), request)),
     'notes': list(Note.objects.visible_to(request).filter(tags=tag)),
   }
 

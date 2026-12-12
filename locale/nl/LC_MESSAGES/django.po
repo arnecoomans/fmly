@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FMLY\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 09:39+0100\n"
+"POT-Creation-Date: 2026-12-12 11:04+0100\n"
 "PO-Revision-Date: 2026-10-31 12:00+0100\n"
 "Last-Translator: Arne Coomans\n"
 "Language-Team: Dutch\n"
@@ -284,8 +284,8 @@ msgstr "Waar dit vandaan komt: een persoon, archief of webadres"
 #: content/templates/content/favorites.html:18
 #: content/templates/content/inbox.html:18
 #: content/templates/content/upload.html:15 core/search.py:50
-#: core/templates/tag/tag_detail.html:64 dashboard/housekeeping.py:284
-#: dashboard/housekeeping.py:301
+#: core/templates/tag/tag_detail.html:71 dashboard/housekeeping.py:284
+#: dashboard/housekeeping.py:302
 #: dashboard/templates/dashboard/loose_end.html:32
 #: notes/templates/note/_links.html:11
 #: people/templates/people/person_detail.html:118
@@ -759,7 +759,7 @@ msgstr "transcriptie"
 #: content/templates/content/content_detail.html:130
 #: content/templates/content/transcribe.html:28
 #: content/templates/content/transcribe.html:61
-#: dashboard/templates/dashboard/loose_end.html:42
+#: dashboard/templates/dashboard/loose_end.html:43
 msgid "incomplete"
 msgstr "onvolledig"
 
@@ -1003,7 +1003,7 @@ msgid "transcribe"
 msgstr "transcriberen"
 
 #: content/templates/content/content_detail.html:134
-#: events/templates/event/_event.html:45
+#: events/templates/event/_event.html:46
 #: people/templates/person/fields/biography.html:9
 msgid "read more"
 msgstr "lees meer"
@@ -1103,6 +1103,7 @@ msgid "added"
 msgstr "toegevoegd"
 
 #: content/templates/content/content_detail.html:268
+#: events/templates/event/event_detail.html:63
 #: notes/templates/note/_links.html:16
 #: people/templates/person/functions/get_tags.html:15
 msgid "add a tag"
@@ -1116,7 +1117,7 @@ msgstr "delen"
 #: content/templates/content/inbox.html:55 core/search.py:49
 #: core/templates/tag/tag_detail.html:53 dashboard/growth.py:36
 #: dashboard/housekeeping.py:270 dashboard/housekeeping.py:282
-#: dashboard/housekeeping.py:302
+#: dashboard/housekeeping.py:303
 #: dashboard/templates/dashboard/_growth_by_date.html:14
 #: dashboard/templates/dashboard/dashboard.html:192
 #: dashboard/templates/dashboard/loose_end.html:31
@@ -1136,9 +1137,11 @@ msgstr "persoon toevoegen"
 
 #: content/templates/content/content_detail.html:313
 #: content/templates/content/inbox.html:62 core/search.py:51
-#: dashboard/growth.py:37 dashboard/housekeeping.py:283
+#: core/templates/tag/tag_detail.html:64 dashboard/growth.py:37
+#: dashboard/housekeeping.py:283 dashboard/housekeeping.py:304
 #: dashboard/templates/dashboard/_growth_by_date.html:14
-#: dashboard/templates/dashboard/dashboard.html:194 dashboard/views.py:105
+#: dashboard/templates/dashboard/dashboard.html:194
+#: dashboard/templates/dashboard/loose_end.html:33 dashboard/views.py:105
 #: events/templates/event/event_calendar.html:16
 #: events/templates/event/event_detail.html:17
 #: events/templates/event/event_overview.html:10
@@ -1168,7 +1171,7 @@ msgstr "maak een gebeurtenis van dit stuk"
 
 #: content/templates/content/content_list.html:14
 #: core/templates/tag/_count.html:6 core/templates/tag/tag_detail.html:39
-#: events/templates/event/_event.html:49 places/templates/place/_count.html:5
+#: events/templates/event/_event.html:50 places/templates/place/_count.html:5
 #: places/templates/place/place_detail.html:31
 #, python-format
 msgid "%(counter)s item"
@@ -1209,7 +1212,7 @@ msgstr "foto's & documenten"
 #: content/templates/content/inbox.html:22
 #: content/templates/content/upload.html:9
 #: content/templates/content/upload.html:16
-#: events/templates/event/event_detail.html:105
+#: events/templates/event/event_detail.html:119
 #: notes/templates/note/_links.html:10 templates/navigation.html:44
 msgid "add content"
 msgstr "stukken toevoegen"
@@ -1855,7 +1858,7 @@ msgstr "Sterrenbeelden tonen op de pagina's van personen"
 
 #: core/search.py:52 dashboard/templates/dashboard/dashboard.html:121
 #: dashboard/templates/dashboard/dashboard.html:197
-#: dashboard/templates/dashboard/loose_end.html:33 notes/apps.py:7
+#: dashboard/templates/dashboard/loose_end.html:34 notes/apps.py:7
 #: notes/models.py:118 notes/templates/note/_notes_section.html:11
 #: notes/templates/note/note_detail.html:17
 #: notes/templates/note/note_overview.html:9
@@ -1867,6 +1870,7 @@ msgstr "notities"
 #: core/templates/tag/tag_overview.html:10
 #: core/templates/tag/tag_overview.html:16
 #: dashboard/templates/dashboard/dashboard.html:198
+#: events/templates/event/event_detail.html:58
 #: notes/templates/note/_links.html:17
 #: people/templates/person/functions/get_tags.html:11
 #: people/templates/person/functions/get_tags.html:20
@@ -2037,7 +2041,7 @@ msgstr "transcriptie van"
 msgid "comment by"
 msgstr "opmerking van"
 
-#: core/templates/mention/_list.html:18 dashboard/housekeeping.py:307
+#: core/templates/mention/_list.html:18 dashboard/housekeeping.py:309
 msgid "on"
 msgstr "bij"
 
@@ -2158,7 +2162,15 @@ msgid_plural "%(counter)s tags under it are visible to more people than this (%(
 msgstr[0] "%(counter)s tag eronder is voor meer mensen zichtbaar dan deze (%(level)s) - voor hen is het een tag op zichzelf."
 msgstr[1] "%(counter)s tags eronder zijn voor meer mensen zichtbaar dan deze (%(level)s) - voor hen zijn het tags op zichzelf."
 
-#: core/templates/tag/tag_detail.html:72
+#: core/templates/tag/tag_detail.html:39 places/templates/place/_count.html:5
+#: places/templates/place/place_detail.html:31
+#, python-format
+msgid "%(counter)s event"
+msgid_plural "%(counter)s events"
+msgstr[0] "%(counter)s gebeurtenis"
+msgstr[1] "%(counter)s gebeurtenissen"
+
+#: core/templates/tag/tag_detail.html:79
 msgid "nothing with this tag yet"
 msgstr "nog niets met deze tag"
 
@@ -2178,15 +2190,15 @@ msgstr "bij stukken"
 msgid "on people"
 msgstr "bij personen"
 
-#: core/views.py:171
+#: core/views.py:177
 msgid "Please correct the errors in the form."
 msgstr "Verbeter de fouten in het formulier."
 
-#: core/views.py:178 core/views.py:183
+#: core/views.py:184 core/views.py:189
 msgid "Preferences saved."
 msgstr "Voorkeuren opgeslagen."
 
-#: core/views.py:216
+#: core/views.py:222
 msgid "Link removed - the words stay."
 msgstr "Link weggehaald - de woorden blijven."
 
@@ -2305,14 +2317,14 @@ msgstr "andere gebeurtenissen"
 msgid "family members alive"
 msgstr "familieleden in leven"
 
-#: dashboard/housekeeping.py:237 dashboard/housekeeping.py:325
+#: dashboard/housekeeping.py:237 dashboard/housekeeping.py:327
 #, python-format
 msgid "mentioned in %(n)s text"
 msgid_plural "mentioned in %(n)s texts"
 msgstr[0] "genoemd in %(n)s tekst"
 msgstr[1] "genoemd in %(n)s teksten"
 
-#: dashboard/housekeeping.py:238 dashboard/housekeeping.py:321
+#: dashboard/housekeeping.py:238 dashboard/housekeeping.py:323
 #, python-format
 msgid "%(n)s comment"
 msgid_plural "%(n)s comments"
@@ -2347,7 +2359,7 @@ msgid_plural "on %(n)s items"
 msgstr[0] "op %(n)s stuk"
 msgstr[1] "op %(n)s stukken"
 
-#: dashboard/housekeeping.py:248 dashboard/housekeeping.py:322
+#: dashboard/housekeeping.py:248 dashboard/housekeeping.py:324
 #, python-format
 msgid "%(n)s portrait"
 msgid_plural "%(n)s portraits"
@@ -2355,7 +2367,7 @@ msgstr[0] "%(n)s portret"
 msgstr[1] "%(n)s portretten"
 
 #: dashboard/housekeeping.py:249 dashboard/housekeeping.py:266
-#: dashboard/housekeeping.py:294
+#: dashboard/housekeeping.py:295
 #, python-format
 msgid "in %(n)s note"
 msgid_plural "in %(n)s notes"
@@ -2374,7 +2386,7 @@ msgstr "zelfde naam"
 msgid "events with others"
 msgstr "gebeurtenissen met anderen"
 
-#: dashboard/housekeeping.py:264 dashboard/housekeeping.py:323
+#: dashboard/housekeeping.py:264 dashboard/housekeeping.py:325
 #, python-format
 msgid "%(n)s person"
 msgid_plural "%(n)s people"
@@ -2413,96 +2425,103 @@ msgid_plural "on %(n)s people"
 msgstr[0] "bij %(n)s persoon"
 msgstr[1] "bij %(n)s personen"
 
-#: dashboard/housekeeping.py:298
+#: dashboard/housekeeping.py:294
+#, python-format
+msgid "on %(n)s event"
+msgid_plural "on %(n)s events"
+msgstr[0] "bij %(n)s gebeurtenis"
+msgstr[1] "bij %(n)s gebeurtenissen"
+
+#: dashboard/housekeeping.py:299
 msgid "has tags under it - move or purge those first"
 msgstr "heeft tags eronder - verplaats of verwijder die eerst definitief"
 
-#: dashboard/housekeeping.py:300
+#: dashboard/housekeeping.py:301
 msgid "under it"
 msgstr "eronder"
 
-#: dashboard/housekeeping.py:319
+#: dashboard/housekeeping.py:321
 #, python-format
 msgid "%(n)s part"
 msgid_plural "%(n)s parts"
 msgstr[0] "%(n)s deel"
 msgstr[1] "%(n)s delen"
 
-#: dashboard/housekeeping.py:320
+#: dashboard/housekeeping.py:322
 #, python-format
 msgid "%(n)s transcript"
 msgid_plural "%(n)s transcripts"
 msgstr[0] "%(n)s transcriptie"
 msgstr[1] "%(n)s transcripties"
 
-#: dashboard/housekeeping.py:324
+#: dashboard/housekeeping.py:326
 #, python-format
 msgid "%(n)s note"
 msgid_plural "%(n)s notes"
 msgstr[0] "%(n)s notitie"
 msgstr[1] "%(n)s notities"
 
-#: dashboard/housekeeping.py:330
+#: dashboard/housekeeping.py:332
 msgid "has parts that aren't deleted - not purged"
 msgstr "heeft delen die niet verwijderd zijn - niet definitief verwijderd"
 
-#: dashboard/housekeeping.py:560
+#: dashboard/housekeeping.py:562
 msgid "to review"
 msgstr "te beoordelen"
 
-#: dashboard/housekeeping.py:561
+#: dashboard/housekeeping.py:563
 msgid "revoked, to review"
 msgstr "ingetrokken, te beoordelen"
 
-#: dashboard/housekeeping.py:562
+#: dashboard/housekeeping.py:564
 msgid "deleted, to purge"
 msgstr "verwijderd, definitief op te ruimen"
 
-#: dashboard/housekeeping.py:564
+#: dashboard/housekeeping.py:566
 msgid "files"
 msgstr "bestanden"
 
-#: dashboard/housekeeping.py:565
+#: dashboard/housekeeping.py:567
 msgid "same file twice"
 msgstr "hetzelfde bestand twee keer"
 
-#: dashboard/housekeeping.py:566
+#: dashboard/housekeeping.py:568
 msgid "files without a record"
 msgstr "bestanden zonder stuk"
 
-#: dashboard/housekeeping.py:567
+#: dashboard/housekeeping.py:569
 msgid "records without a file"
 msgstr "stukken zonder bestand"
 
-#: dashboard/housekeeping.py:569
+#: dashboard/housekeeping.py:571
 msgid "tags and places"
 msgstr "tags en plaatsen"
 
-#: dashboard/housekeeping.py:570
+#: dashboard/housekeeping.py:572
 msgid "unused tags"
 msgstr "ongebruikte tags"
 
-#: dashboard/housekeeping.py:571
+#: dashboard/housekeeping.py:573
 msgid "unused places"
 msgstr "ongebruikte plaatsen"
 
-#: dashboard/housekeeping.py:573
+#: dashboard/housekeeping.py:575
 msgid "records"
 msgstr "gegevens"
 
-#: dashboard/housekeeping.py:574
+#: dashboard/housekeeping.py:576
 msgid "births and deaths that break the rules"
 msgstr "geboortes en overlijdens die de regels breken"
 
-#: dashboard/housekeeping.py:575
+#: dashboard/housekeeping.py:577
 msgid "people linked twice"
 msgstr "personen dubbel gekoppeld"
 
-#: dashboard/housekeeping.py:577
+#: dashboard/housekeeping.py:579
 msgid "texts"
 msgstr "teksten"
 
-#: dashboard/housekeeping.py:578
+#: dashboard/housekeeping.py:580
 msgid "mentions that lead nowhere"
 msgstr "vermeldingen die nergens heen leiden"
 
@@ -2547,7 +2566,7 @@ msgstr "geen transcriptie"
 msgid "documented"
 msgstr "gedocumenteerd"
 
-#: dashboard/progress.py:123 dashboard/templates/dashboard/loose_end.html:87
+#: dashboard/progress.py:123 dashboard/templates/dashboard/loose_end.html:88
 msgid "source cited"
 msgstr "bron vermeld"
 
@@ -2973,7 +2992,7 @@ msgstr[0] "%(counter)s × %(kind)s"
 msgstr[1] "%(counter)s × %(kind)s"
 
 #: dashboard/templates/dashboard/housekeeping/life-events.html:16
-#: events/templates/event/_event.html:33
+#: events/templates/event/_event.html:34
 #: events/templates/event/event_overview.html:46
 #: people/templates/person/blocks/birth.html:14
 #: people/templates/person/blocks/death.html:16
@@ -3118,42 +3137,42 @@ msgstr[1] "%(n)s prima zo"
 msgid "Tagged “Loose end” - remove the tag when it's done."
 msgstr "Getagd met 'Los eindje' - haal de tag weg als het klaar is."
 
-#: dashboard/templates/dashboard/loose_end.html:42
+#: dashboard/templates/dashboard/loose_end.html:43
 #, python-format
 msgid "%(counter)s without a role"
 msgid_plural "%(counter)s without a role"
 msgstr[0] "%(counter)s zonder rol"
 msgstr[1] "%(counter)s zonder rol"
 
-#: dashboard/templates/dashboard/loose_end.html:42
+#: dashboard/templates/dashboard/loose_end.html:43
 msgid "not checked"
 msgstr "niet gecontroleerd"
 
-#: dashboard/templates/dashboard/loose_end.html:52
+#: dashboard/templates/dashboard/loose_end.html:53
 #, python-format
 msgid "comment: %(comment_level)s - item: %(item_level)s. The item was made narrower after it: on purpose? If not, restore the item."
 msgstr "opmerking: %(comment_level)s - stuk: %(item_level)s. Het stuk is daarna beperkt: met opzet? Zo niet, zet het stuk terug."
 
-#: dashboard/templates/dashboard/loose_end.html:54
+#: dashboard/templates/dashboard/loose_end.html:55
 msgid "Open the item"
 msgstr "Open het stuk"
 
-#: dashboard/templates/dashboard/loose_end.html:57
+#: dashboard/templates/dashboard/loose_end.html:58
 #, python-format
 msgid "Narrow to %(level)s"
 msgstr "Beperk tot %(level)s"
 
-#: dashboard/templates/dashboard/loose_end.html:74
+#: dashboard/templates/dashboard/loose_end.html:75
 #, python-format
 msgid "All: %(role)s"
 msgstr "Allemaal: %(role)s"
 
-#: dashboard/templates/dashboard/loose_end.html:74
+#: dashboard/templates/dashboard/loose_end.html:75
 #, python-format
 msgid "Set: %(role)s"
 msgstr "Zet op: %(role)s"
 
-#: dashboard/templates/dashboard/loose_end.html:88
+#: dashboard/templates/dashboard/loose_end.html:89
 msgid "Documented outside the archive: a link or “Bron:” in the description. Done - an item is only needed if you want the source here."
 msgstr "Gedocumenteerd buiten het archief: een link of “Bron:” in de beschrijving. Klaar - een stuk is alleen nodig als je de bron hier wilt hebben."
 
@@ -3349,7 +3368,7 @@ msgstr "zoek een persoon"
 msgid "no one"
 msgstr "niemand"
 
-#: events/forms.py:174 events/templates/event/event_detail.html:84
+#: events/forms.py:174 events/templates/event/event_detail.html:98
 msgid "documented by"
 msgstr "bewezen door"
 
@@ -3375,12 +3394,12 @@ msgstr "Je mag hun familie niet wijzigen."
 msgid "%(name)s wasn't linked as a partner: %(reason)s"
 msgstr "%(name)s is niet als partner gekoppeld: %(reason)s"
 
-#: events/models.py:35 events/models.py:320
+#: events/models.py:35 events/models.py:326
 #: people/templates/person/blocks/birth.html:18
 msgid "birth"
 msgstr "geboorte"
 
-#: events/models.py:36 events/models.py:320
+#: events/models.py:36 events/models.py:326
 #: people/templates/person/blocks/death.html:20
 msgid "death"
 msgstr "overlijden"
@@ -3413,54 +3432,54 @@ msgstr "aanstelling"
 msgid "discharge"
 msgstr "ontslag"
 
-#: events/models.py:98
+#: events/models.py:103
 msgid "Events this one is background for: what made them possible, or explains them"
 msgstr "Gebeurtenissen waar deze de achtergrond van is: wat ze mogelijk maakte, of verklaart"
 
-#: events/models.py:141
+#: events/models.py:147
 msgid "An event can't be background for itself."
 msgstr "Een gebeurtenis kan geen achtergrond van zichzelf zijn."
 
-#: events/models.py:143
+#: events/models.py:149
 msgid "Background is for the people in an event - add them first."
 msgstr "Achtergrond is voor de personen bij een gebeurtenis - voeg die eerst toe."
 
-#: events/models.py:271
+#: events/models.py:277
 msgid "That page isn't part of this item."
 msgstr "Die pagina hoort niet bij dit stuk."
 
-#: events/models.py:276
+#: events/models.py:282
 #, python-format
 msgid "Documented by “%(item)s” now."
 msgstr "Nu bewezen door “%(item)s”."
 
-#: events/models.py:287
+#: events/models.py:293
 msgid "Say what it was - required for kind 'other'."
 msgstr "Zeg wat het was - verplicht bij de soort 'anders'."
 
-#: events/models.py:322
+#: events/models.py:328
 #, python-format
 msgid "A %(kind)s is one person's - make one for each (twins too)."
 msgstr "Een %(kind)s hoort bij één persoon - maak er een per persoon (ook bij een tweeling)."
 
-#: events/models.py:328
+#: events/models.py:334
 #, python-format
 msgid "%(name)s already has a %(kind)s - change that one, or delete it first."
 msgstr "%(name)s heeft al een %(kind)s - wijzig die, of verwijder die eerst."
 
-#: events/templates/event/_event.html:28
+#: events/templates/event/_event.html:29
 msgid "you came here through this event"
 msgstr "je kwam hier via deze gebeurtenis"
 
-#: events/templates/event/_event.html:32
+#: events/templates/event/_event.html:33
 msgid "history"
 msgstr "geschiedenis"
 
-#: events/templates/event/_event.html:33
+#: events/templates/event/_event.html:34
 msgid "same day"
 msgstr "zelfde dag"
 
-#: events/templates/event/_event.html:36
+#: events/templates/event/_event.html:37
 msgid "background to"
 msgstr "achtergrond van"
 
@@ -3505,35 +3524,35 @@ msgstr "vandaag"
 msgid "nothing in this month yet"
 msgstr "nog niets in deze maand"
 
-#: events/templates/event/event_detail.html:65
+#: events/templates/event/event_detail.html:79
 msgid "background"
 msgstr "achtergrond"
 
-#: events/templates/event/event_detail.html:68
+#: events/templates/event/event_detail.html:82
 msgid "What made this event possible, or explains it - its people see it on their timeline as background."
 msgstr "Wat deze gebeurtenis mogelijk maakte, of verklaart - de personen erbij zien het als achtergrond op hun tijdlijn."
 
-#: events/templates/event/event_detail.html:69
+#: events/templates/event/event_detail.html:83
 msgid "add background"
 msgstr "achtergrond toevoegen"
 
-#: events/templates/event/event_detail.html:69
+#: events/templates/event/event_detail.html:83
 msgid "new historical event"
 msgstr "nieuwe historische gebeurtenis"
 
-#: events/templates/event/event_detail.html:77
+#: events/templates/event/event_detail.html:91
 msgid "background for"
 msgstr "achtergrond van"
 
-#: events/templates/event/event_detail.html:89
+#: events/templates/event/event_detail.html:103
 msgid "With the people of this event - choose one to link it:"
 msgstr "Met de personen van deze gebeurtenis - kies er een om te koppelen:"
 
-#: events/templates/event/event_detail.html:94
+#: events/templates/event/event_detail.html:108
 msgid "link"
 msgstr "koppelen"
 
-#: events/templates/event/event_detail.html:103
+#: events/templates/event/event_detail.html:117
 msgid "Or search all content:"
 msgstr "Of zoek in alle stukken:"
 
@@ -3899,7 +3918,7 @@ msgid "parent"
 msgstr "ouder"
 
 #: people/models/PersonRelations.py:8 people/relatives.py:97
-#: people/templates/person/_line_step.html:6
+#: people/templates/person/_line_step.html:7
 msgid "partner"
 msgstr "partner"
 
@@ -4234,7 +4253,7 @@ msgstr "persoon toevoegen"
 msgid "search by name"
 msgstr "zoek op naam"
 
-#: people/templates/person/_line_step.html:6 templates/header.html:49
+#: people/templates/person/_line_step.html:7 templates/header.html:49
 msgid "you"
 msgstr "jij"
 
@@ -4296,15 +4315,15 @@ msgstr "kind toevoegen"
 msgid "your line"
 msgstr "je lijn"
 
-#: people/templates/person/functions/get_line_to_user.html:28
+#: people/templates/person/functions/get_line_to_user.html:29
 msgid "how you're related"
 msgstr "hoe jullie verwant zijn"
 
-#: people/templates/person/functions/get_line_to_user.html:36
+#: people/templates/person/functions/get_line_to_user.html:37
 msgid "their side"
 msgstr "hun kant"
 
-#: people/templates/person/functions/get_line_to_user.html:44
+#: people/templates/person/functions/get_line_to_user.html:45
 msgid "your side"
 msgstr "jouw kant"
 
@@ -4478,14 +4497,6 @@ msgstr "Je mag geen plaats toevoegen."
 #: places/templates/field/places/name.html:1
 msgid "additional name(s)"
 msgstr "andere naam of namen"
-
-#: places/templates/place/_count.html:5
-#: places/templates/place/place_detail.html:31
-#, python-format
-msgid "%(counter)s event"
-msgid_plural "%(counter)s events"
-msgstr[0] "%(counter)s gebeurtenis"
-msgstr[1] "%(counter)s gebeurtenissen"
 
 #: places/templates/place/blocks/alias.html:9
 msgid "No other spelling."

@@ -36,7 +36,7 @@
         </div>
       {% endif %}
       <p class="tag-page__counts">
-        {% blocktranslate count counter=items|length %}{{ counter }} item{% plural %}{{ counter }} items{% endblocktranslate %}{% if people %} · {% blocktranslate count counter=people|length %}{{ counter }} person{% plural %}{{ counter }} people{% endblocktranslate %}{% endif %}
+        {% blocktranslate count counter=items|length %}{{ counter }} item{% plural %}{{ counter }} items{% endblocktranslate %}{% if people %} · {% blocktranslate count counter=people|length %}{{ counter }} person{% plural %}{{ counter }} people{% endblocktranslate %}{% endif %}{% if events %} · {% blocktranslate count counter=events|length %}{{ counter }} event{% plural %}{{ counter }} events{% endblocktranslate %}{% endif %}
       </p>
     </div>
   </header>
@@ -59,6 +59,13 @@
     </section>
   {% endif %}
 
+  {% if events %}
+    <section class="tag-page__section" data-cmnsd-via-links="tag:{{ tag.token }}">
+      <h2 class="section-title">{% translate "events"|capfirst %}</h2>
+      <div class="tag-list">{% for other in events %}{% include 'event/_event_chip.html' with named=True %}{% endfor %}</div>
+    </section>
+  {% endif %}
+
   {% if items %}
     <section class="tag-page__section" data-cmnsd-via-links="tag:{{ tag.token }}">
       <h2 class="section-title">{% translate "content"|capfirst %}</h2>
@@ -66,7 +73,7 @@
     </section>
   {% endif %}
 
-  {% if not items and not people and not children %}
+  {% if not items and not people and not events and not children %}
     <div class="list-empty-state">
       <i class="bi bi-tag list-empty-state__icon"></i>
       <p class="list-empty-state__title">{% translate "nothing with this tag yet"|capfirst %}</p>

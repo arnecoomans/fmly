@@ -271,13 +271,16 @@ class MarkedLooseEndTests(DashboardTestCase):
     person.tags.add(self.tag)
     item = Content.objects.create(name='Onduidelijke foto', kind='photo', user=self.editor, status='p', visibility='c')
     item.tags.add(self.tag)
+    event = Event.objects.create(kind='historical', title='Welk schip?', year=1950, user=self.editor, status='p')
+    event.tags.add(self.tag)                                       # an event too (issue #505)
     rows = {name: count for name, _label, count, _bar in blocks.loose_ends(self.request(self.editor))}
-    self.assertEqual(rows['marked'], 2)
+    self.assertEqual(rows['marked'], 3)
     client = Client()
     client.force_login(self.editor)
     html = client.get('/dashboard/loose-ends/marked/').content.decode()
     self.assertIn('Uitzoeken', html)
     self.assertIn('Onduidelijke foto', html)
+    self.assertIn('Welk schip?', html)
 
 
 class InboxDraftsTests(DashboardTestCase):

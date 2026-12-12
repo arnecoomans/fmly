@@ -5,7 +5,7 @@
   where, what happened, its background and what it's background for, the
   items documenting it, the notes about it and the comments.
   In edit mode (`editing`): blocks for what, when and the description
-  (Event.api_edit_forms) and pickers for people, places and items
+  (Event.api_edit_forms) and pickers for people, places, tags and items
   (EditableRelationsMixin) - a new person in a dialog.
 {% endcomment %}
 
@@ -48,6 +48,20 @@
       {% if editing %}
         {% translate "add a place" as add_label %}
         {% include 'cmnsd/edit/link_picker.html' with model='event' owner=event relation='places' picker_model='place' target='#event-places' label=add_label|capfirst placeholder=add_label|capfirst exclude=tokens.places can_create=perms.places.add_place new_dialog='' %}
+      {% endif %}
+    </section>
+  {% endif %}
+
+  {# Tags (issue #505): a theme, or *Loose end* as a reminder - as on an item or a person. #}
+  {% if tags or editing %}
+    <section class="tag-page__section" data-cmnsd-via-links="event:{{ event.token }}">
+      <h2 class="section-title">{% translate "tags"|capfirst %}</h2>
+      <div class="tag-list" id="event-tags">
+        {% for tag in tags %}{% if editing %}<span class="chip-edit">{% include 'tag/tag.html' with tag=tag %}{% include 'cmnsd/edit/unlink.html' with model='event' owner=event relation='tags' object=tag %}</span>{% else %}{% include 'tag/tag.html' with tag=tag %}{% endif %}{% endfor %}
+      </div>
+      {% if editing %}
+        {% translate "add a tag" as add_label %}
+        {% include 'cmnsd/edit/link_picker.html' with model='event' owner=event relation='tags' picker_model='tag' target='#event-tags' label=add_label|capfirst placeholder=add_label|capfirst can_create=perms.core.add_tag exclude=tokens.tags new_dialog='' %}
       {% endif %}
     </section>
   {% endif %}

@@ -44,4 +44,4 @@ When staff revoke a photo or document, they're asked why: the reason is kept as 
 
 ## Marking a loose end
 
-Found something that needs work later? Give it the tag **Loose end**: it appears under *marked as a loose end* on the dashboard until you remove the tag.
+Found something that needs work later - a person, an item, an event or a note? Give it the tag **Loose end**: it appears under *marked as a loose end* on the dashboard until you remove the tag.

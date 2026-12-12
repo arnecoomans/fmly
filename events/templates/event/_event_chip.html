@@ -4,10 +4,14 @@
   it's background for (issue #464). With `unlink` (the relation's name,
   e.g. 'background'), in edit mode for who may change this event: its "×".
   Also what the link action returns.
-  Context: other (the event shown), event (the page's), request; optional unlink.
+  With `named` (a list away from its people - a tag's page, *marked as a
+  loose end*): its people after the name, short and as this viewer may see
+  them, unlinked inside the chip's link (person/_line_name.html: initials
+  for a hidden one) - "Geboorte" alone says nothing there.
+  Context: other (the event shown), event (the page's), request; optional unlink, named.
 {% endcomment %}
 {% if unlink and edit_mode and event|can_edit:request %}
   <span class="chip-edit"><a class="tag" href="{{ other.get_absolute_url }}"><i class="bi bi-calendar-event"></i>{{ other.label }}{% if other.year %} <span class="tag__meta">{{ other.year }}</span>{% endif %}</a>{% include 'cmnsd/edit/unlink.html' with model='event' owner=event relation=unlink object=other %}</span>
 {% else %}
-  <a class="tag" href="{{ other.get_absolute_url }}"><i class="bi bi-calendar-event"></i>{{ other.label }}{% if other.year %} <span class="tag__meta">{{ other.year }}</span>{% endif %}</a>
+  <a class="tag" href="{{ other.get_absolute_url }}"><i class="bi bi-calendar-event"></i>{{ other.label }}{% if named %}{% with people=other.people.all %}{% if people %} <span class="tag__people">· {% for person in people %}{% if not forloop.first %}, {% endif %}{% include 'person/_line_name.html' with person=person linked='' %}{% endfor %}</span>{% endif %}{% endwith %}{% endif %}{% if other.year %} <span class="tag__meta">{{ other.year }}</span>{% endif %}</a>
 {% endif %}

@@ -82,6 +82,11 @@ class Event(MentionableSourceMixin, TimestampMixin, TokenMixin, StatusMixin, Own
   # a treaty signed across two countries) - plain M2M, no from/to ordering.
   places = models.ManyToManyField('places.Place', blank=True, related_name='events')
 
+  # Tags (issue #505), as on items, people and notes: *Loose end* for a
+  # reminder ("which ship?"), a theme across kinds and dates (repatriation,
+  # the Japanese occupation) - on the tag's page with its items and people.
+  tags = models.ManyToManyField('core.Tag', blank=True, related_name='events')
+
   # Background (issue #464): this event made those possible, or explains
   # them - "Sibajak released for repatriation" is background for "Arrival
   # per Sibajak". One way: the people of those events see this one on
@@ -112,12 +117,13 @@ class Event(MentionableSourceMixin, TimestampMixin, TokenMixin, StatusMixin, Own
     'description': 'events.forms.EventDescriptionForm',
     'status': 'events.forms.EventStatusForm',
   }
-  # Edit mode: who, where, and the items documenting it (EditableRelationsMixin).
+  # Edit mode: who, where, its tags and the items documenting it (EditableRelationsMixin).
   # `content` is Content.events seen from the event. Places may be created
   # by name; people have more fields - their picker offers "+ new person".
   api_editable_relations = {
     'people': {},
     'places': {'create': {}},
+    'tags': {'create': {'status': 'p', 'visibility': 'c'}},
     'content': {},
     # What explains this event (Event.background_for seen from here) - only
     # for an event with people, never itself: _related refuses both.
