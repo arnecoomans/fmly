@@ -114,6 +114,19 @@ class TimelineTests(TestCase):
     self.assertIn('about 39</span>', html)                          # Herman, 1859 - 24-8-1898: his age, beside his name
     self.assertIn('aged 14', html)                                 # Willem's own age then stays on the row
 
+  def test_tags(self):
+    from core.models import Tag
+    from django.test import Client
+    theme = Tag.objects.create(name='Verwantenhuwelijk', user=self.user, status='p', visibility='c')
+    hidden = Tag.objects.create(name='Geheim', user=get_user_model().objects.create(username='tagger'), status='p', visibility='q')
+    marriage = Event.objects.get(kind='marriage')
+    marriage.tags.add(theme, hidden)
+    client = Client()
+    client.force_login(self.user)
+    html = client.get(f'/api/person/{self.willem.token}/get_visible_events/').json()['fields']['get_visible_events']
+    self.assertIn('Verwantenhuwelijk', html)
+    self.assertNotIn('Geheim', html)                               # as far as the viewer may see
+
   def test_on_the_page(self):
     from django.test import Client
     client = Client()

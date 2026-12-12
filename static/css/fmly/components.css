@@ -1690,6 +1690,9 @@ dl .edit-block.is-editing { grid-column: 1 / -1; }
 .event__age, .event__undated { color: var(--color-ink-3); }
 .event__people, .event__places, .event__content { margin: 2px 0 0; font-size: var(--text-sm); color: var(--color-ink-2); }
 .event__places i { color: var(--color-ink-3); }
+/* A timeline row's tags (event/_event.html): a theme with the event, small. */
+.event__tags { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 0; }
+.event__tags .tag { font-size: var(--text-xs); padding: 2px 8px; }
 .event__description { margin-top: 4px; font-size: var(--text-sm); }
 .event__description p { margin: 0 0 4px; }
 /* An event's proof (event/_event.html): folded, its kinds' icons and a

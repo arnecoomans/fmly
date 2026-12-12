@@ -112,8 +112,13 @@ def life_timeline(person, request):
   from .models import Person
 
   content = Prefetch('content', queryset=Content.objects.visible_to(request), to_attr='visible_content')
+  # Its tags (issue #505) as far as this viewer may see them - a theme
+  # (verwantenhuwelijk) belongs with the event. *Loose end* shows too: a
+  # reminder seen by family, an accepted trade-off.
+  from core.models import Tag
+  tags = Prefetch('tags', queryset=filter_accessible(Tag.objects.select_related('parent'), request).order_by('name'), to_attr='timeline_tags')
   visible_people = filter_accessible(Person.objects.all(), request)
-  events = filter_accessible(Event.objects.all(), request).prefetch_related(content, 'places__parent__parent', 'people')
+  events = filter_accessible(Event.objects.all(), request).prefetch_related(content, tags, 'places__parent__parent', 'people')
 
   # Close family, as far as this viewer may see them.
   family = {}

@@ -18,6 +18,8 @@
   - background + explains: background for the person's own events (issue
     #464) - quiet as history, with what it's background to;
   - hide_places: on a place's own page;
+  - event.timeline_tags (a person's timeline, life_timeline): its tags as
+    far as the viewer may see them;
   - same_day: on the exact date of the row before it (a timeline) - "same
     day" instead of the date, which is in its tooltip.
   People are named as this viewer may see them (get_full_name.html obfuscates);
@@ -38,6 +40,8 @@
     {% with people=others %}{% if people %}
       <p class="event__people">{% for person in people %}{% if not forloop.first %} · {% endif %}{% include 'person/functions/get_full_name.html' with person=person %}{% if event.kind == 'marriage' and person|visible_to:request.user %}{% with spouse_age=person|age_at_event:event %}{% if spouse_age %}<span class="event__age">{{ spouse_age }}</span>{% endif %}{% endwith %}{% endif %}{% endfor %}</p>
     {% endif %}{% endwith %}
+    {# A person's timeline: its tags (life_timeline - event.timeline_tags). #}
+    {% if event.timeline_tags %}<p class="event__tags">{% for tag in event.timeline_tags %}{% include 'tag/tag.html' with tag=tag %}{% endfor %}</p>{% endif %}
     {% if not hide_places %}{% with places=event.places.all %}{% if places %}
       <p class="event__places"><i class="bi bi-geo-alt"></i> {% for place in places %}{% if not forloop.first %}, {% endif %}{% include 'field/places/name.html' with place=place %}{% endfor %}</p>
     {% endif %}{% endwith %}{% endif %}

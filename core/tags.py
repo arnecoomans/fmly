@@ -19,9 +19,11 @@ from .models import Tag
 def attach_content_counts(tags, request):
   """What each of `tags` (a list) holds for this viewer: tag.content_count
   (items - a whole once, also for a tag on one of its parts), .people_count,
-  .note_count, and .count - all of them: a tag on people only ("Loose end",
-  "Underage wedding") isn't empty. Three queries. Returns the list."""
+  .event_count, .note_count, and .count - all of them: a tag on people or
+  events only ("Loose end", "Underage wedding") isn't empty. Four queries.
+  Returns the list."""
   from content.models import Content
+  from events.models import Event
   from notes.models import Note
   from people.models import Person
   tags = list(tags)
@@ -32,21 +34,27 @@ def attach_content_counts(tags, request):
     items[tag_id].add(content_id)
   for tag_id, content_id in wholes.filter(parts__tags__in=ids).values_list('parts__tags', 'pk'):
     items[tag_id].add(content_id)
-  people, notes = defaultdict(set), defaultdict(set)
+  people, events, notes = defaultdict(set), defaultdict(set), defaultdict(set)
   for tag_id, person_id in filter_accessible(Person.objects.filter(tags__in=ids), request).values_list('tags', 'pk'):
     people[tag_id].add(person_id)
+  # pk__in: an event's visibility goes by its people - a join that would
+  # repeat rows (and tags) per person.
+  visible_events = filter_accessible(Event.objects.all(), request).values('pk')
+  for tag_id, event_id in Event.objects.filter(tags__in=ids, pk__in=visible_events).values_list('tags', 'pk'):
+    events[tag_id].add(event_id)
   for tag_id, note_id in Note.objects.visible_to(request).filter(tags__in=ids).values_list('tags', 'pk'):
     notes[tag_id].add(note_id)
   for tag in tags:
     tag.content_count = len(items[tag.pk])
     tag.people_count = len(people[tag.pk])
+    tag.event_count = len(events[tag.pk])
     tag.note_count = len(notes[tag.pk])
-    tag.count = tag.content_count + tag.people_count + tag.note_count
+    tag.count = tag.content_count + tag.people_count + tag.event_count + tag.note_count
   return tags
 
 
 def by_count(tags):
-  """Holding most first (items, people and notes), then by name - for a short row of chips (an
+  """Holding most first (items, people, events and notes), then by name - for a short row of chips (an
   item's, a person's, a tag's children): the important tags lead. Not in
   Tag.Meta.ordering: the count depends on the viewer. The tags overview
   stays alphabetical - it's long, you scan it for a name."""
@@ -59,7 +67,7 @@ def _by_name(tag):
 
 def tag_overview(request):
   """The tags this viewer may see that hold something (items, people,
-  notes), for /tags/:
+  events, notes), for /tags/:
   (groups, loose). groups: root tags with children - e.g. "Collection" -
   each with .listed_children (the non-empty ones); loose: the other root
   tags. A tag with nothing in it for this viewer is left out, and a

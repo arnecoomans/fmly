@@ -65,6 +65,19 @@ class EventTagsTests(TestCase):
     html = self.client.get(self.tag.get_absolute_url(), follow=True).content.decode()
     self.assertNotIn('Verborgen', html)                                                  # a hidden one as initials
 
+  def test_counted(self):
+    from core.tags import attach_content_counts, tag_overview
+    from django.test import RequestFactory
+    self.event.tags.add(self.tag)
+    request = RequestFactory().get('/')
+    request.user = self.editor
+    tag = attach_content_counts([self.tag], request)[0]
+    self.assertEqual((tag.event_count, tag.count), (1, 1))
+    groups, loose = tag_overview(request)
+    self.assertIn(self.tag, loose)                                                      # on /tags/: not empty
+    html = self.client.get(self.event.get_absolute_url()).content.decode()
+    self.assertIn('1 event', html)                                                       # the chip's tooltip
+
   def test_housekeeping(self):
     from dashboard import housekeeping
     self.assertIn(self.tag, housekeeping.unused_tags())
