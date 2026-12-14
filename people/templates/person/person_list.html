@@ -1,4 +1,4 @@
-{% load list_filters %}
+{% load person_list %}
 {% comment %}
   List template for Person (<model>/<model>_list.html, see
   cmnsd/docs/api.md #Listing) - rendered server-side by
@@ -14,10 +14,11 @@
   Private people (private=True) are listed too - the row renders them
   without a link, same as in the relationships grid.
 {% endcomment %}
-{% with index=person_list|group_by_initial:'last_name' %}
+{# ?order= (people/ordering.py, #507): A-Z, by month added or by century born - the same bar and groups. #}
+{% with index=person_list|person_groups:request order=request.GET.order|default:'' %}
   {% if index.groups %}
     <div class="person-list-bar">
-      <nav class="person-list-index" aria-label="{% translate 'jump to letter'|capfirst %}">
+      <nav class="person-list-index{% if order == 'added' or order == 'born' %} person-list-index--wide{% endif %}" aria-label="{% translate 'jump to letter'|capfirst %}">
         {% for entry in index.letters %}
           {% if entry.count %}
             <a class="person-list-index__letter" href="#people-{{ entry.anchor }}">{{ entry.letter }}</a>
@@ -26,13 +27,21 @@
           {% endif %}
         {% endfor %}
       </nav>
-      <p class="person-list-count">
-        {% blocktranslate count counter=person_list|length %}{{ counter }} person{% plural %}{{ counter }} people{% endblocktranslate %}
-      </p>
+      {# The order (#507), as on photos & documents: on the right - links, every filter kept. #}
+      <div class="person-list-bar__end">
+        <nav class="content-grid-sort person-list-sort" aria-label="{% translate 'order'|capfirst %}">
+          {% for label, href, active in request|person_orders %}
+            <a class="content-grid-pill{% if active %} is-active{% endif %}" href="{{ href }}"{% if active %} aria-current="true"{% endif %}>{{ label|capfirst }}</a>
+          {% endfor %}
+        </nav>
+        <p class="person-list-count">
+          {% blocktranslate count counter=person_list|length %}{{ counter }} person{% plural %}{{ counter }} people{% endblocktranslate %}
+        </p>
+      </div>
     </div>
 
     {% for group in index.groups %}
-      <section class="person-list-group" id="people-{{ group.anchor }}" aria-labelledby="people-{{ group.anchor }}-label">
+      <section class="person-list-group{% if order == 'added' or order == 'born' %} person-list-group--heading{% endif %}" id="people-{{ group.anchor }}" aria-labelledby="people-{{ group.anchor }}-label">
         <h2 class="person-list-group__label" id="people-{{ group.anchor }}-label">{{ group.letter }}</h2>
         <div class="person-list-group__rows">
           {% for person in group.items %}

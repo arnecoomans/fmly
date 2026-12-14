@@ -428,6 +428,11 @@
   background: var(--color-paper);
   border-bottom: 1px solid var(--color-border);
 }
+.person-list-bar { flex-wrap: wrap; }   /* many months: the order drops below the index */
+/* The order (#507): on the right of the bar, as on photos & documents
+   (.content-grid-sort), then the count. */
+.person-list-sort { flex-shrink: 0; }
+.person-list-sort .content-grid-pill { text-decoration: none; }
 .person-list-count {
   margin: 0 0 0 auto;
   font-size: var(--text-xs);
@@ -457,6 +462,9 @@
 }
 .person-list-index__letter:hover { background: var(--color-surface-alt); color: var(--color-ink); }
 .person-list-index__letter.is-empty { color: var(--color-ink-3); opacity: 0.4; pointer-events: none; }
+/* By month added or century born (?order=, #507): a label per group
+   ('dec 2026', '1800') instead of a letter. */
+.person-list-index--wide .person-list-index__letter { width: auto; padding: 0 8px; white-space: nowrap; }
 
 .person-list-group {
   display: grid;
@@ -476,6 +484,11 @@
   color: var(--color-ink-3);
   padding-top: 8px;
 }
+/* A month or century is too long for the letter column: its heading
+   goes above the rows. */
+.person-list-group--heading { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+.person-list-group--heading .person-list-group__label { font-size: var(--text-xl); padding-top: 0; }
+
 /* As many ~280px columns as fit - the list is unpaginated, so using the
    width is what keeps ~200 people scannable without endless scrolling. */
 .person-list-group__rows {
@@ -528,3 +541,8 @@
 
 /* The person row's lifespan, places and narrow layout: components.css - the
    row is shared, also on pages that don't load this file (an item's). */
+
+
+/* The order and the count stay together: wrapped below the index as one, on the right. */
+.person-list-bar__end { display: flex; align-items: center; gap: var(--space-4); margin-left: auto; }
+.person-list-bar__end .person-list-count { margin-left: 0; }

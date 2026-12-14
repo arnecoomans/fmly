@@ -13,6 +13,13 @@ The people section holds the family members - and the others who matter to the a
 
 **By family name:** above the list, a pill for each of the archive's families (set by the administrator, `FAMILIES`) - Coomans, Bake, ...; the one shown marked, clicked again the whole list. And on a person's page, their last name and married name are links - to everyone born or married with that name: a woman born Bake and married Coomans is under both. The exact name, prefix and all - *de Rochemont*, not *Rochemont*; capitals don't matter. Family, possibly family and outsiders alike - a name doesn't say which - the choice above narrows it. The name shows as a chip; its × gives the whole list back, a search stays within it. Under it, names that hold it - for Bake: *de Menthon Bake*, *van den Wall Bake* - each a link to its own list, most people first, at most five (… when there are more); they're not in the Bake list itself. And *search all names for “Bake”*: everyone with Bake anywhere in a name.
 
+**In another order:** the people list is by name by default, grouped A–Z. The pills on the right, above the list (where photos & documents have theirs), give two other orders:
+
+- **Recently added:** newest first, grouped by the month each person was added. This shows which branch you've been working on.
+- **Born:** oldest first, grouped by century. People without a known birth year come last, under *unknown*.
+
+Searching and the other filters keep the order. The order isn't remembered: opening the people list always gives A–Z.
+
 ## Adding a person
 
 *More* → **Add person**, or **+ Add person** on the people list. Fill in the names and the basics, and - when you know them - **born** and **died**: the date (partial is fine, *ca.* when unsure) and the place, or *died, details unknown*. Each becomes the person's birth or death event; leave a row empty and none is made. *Died* is folded away, except when adding a parent - mostly someone historical. The rest - family, biography - follows on their page, which opens in edit mode.

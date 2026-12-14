@@ -27,6 +27,7 @@
       {# Live search sends this too, so it searches within the active filter. #}
       <input type="hidden" name="family_connection" value="{{ active_connection }}">
       {% if family_name %}<input type="hidden" name="family_name" value="{{ family_name }}">{% endif %}
+      {% if active_order %}<input type="hidden" name="order" value="{{ active_order }}">{% endif %}
       {% added_fields %}
     </form>
   </header>
@@ -34,7 +35,7 @@
   {% if families %}
     <nav class="person-list-connections person-list-families" aria-label="{% translate 'families'|capfirst %}">
       {% for name, active in families %}
-        <a class="person-list-connection{% if active %} is-active{% endif %}" href="{% if active %}{{ family_name_clear }}{% else %}?family_name={{ name|urlencode }}{% endif %}"{% if active %} aria-current="page"{% endif %}><i class="bi bi-people" aria-hidden="true"></i> {{ name }}</a>
+        <a class="person-list-connection{% if active %} is-active{% endif %}" href="{% if active %}{{ family_name_clear }}{% else %}?family_name={{ name|urlencode }}{% if active_order %}&amp;order={{ active_order }}{% endif %}{% endif %}"{% if active %} aria-current="page"{% endif %}><i class="bi bi-people" aria-hidden="true"></i> {{ name }}</a>
       {% endfor %}
     </nav>
   {% endif %}
@@ -49,10 +50,10 @@
     {# Names that hold it - de Menthon Bake - each its own list; then the name searched everywhere. #}
     <p class="family-name-related">
       {% if related_names %}<span class="family-name-related__label">{% translate "also"|capfirst %}:</span>
-        {% for related, count in related_names %}{% if not forloop.first %} · {% endif %}<a href="?family_name={{ related|urlencode }}">{{ related }}</a> <span class="family-name-related__count">({{ count }})</span>{% endfor %}{% if related_more %} …{% endif %}
+        {% for related, count in related_names %}{% if not forloop.first %} · {% endif %}<a href="?family_name={{ related|urlencode }}{% if active_order %}&amp;order={{ active_order }}{% endif %}">{{ related }}</a> <span class="family-name-related__count">({{ count }})</span>{% endfor %}{% if related_more %} …{% endif %}
         ·
       {% endif %}
-      <a href="?{{ search_character }}={{ family_name|urlencode }}&amp;family_connection="><i class="bi bi-search" aria-hidden="true"></i> {% blocktranslate with name=family_name %}search all names for “{{ name }}”{% endblocktranslate %}</a>
+      <a href="?{{ search_character }}={{ family_name|urlencode }}&amp;family_connection={% if active_order %}&amp;order={{ active_order }}{% endif %}"><i class="bi bi-search" aria-hidden="true"></i> {% blocktranslate with name=family_name %}search all names for “{{ name }}”{% endblocktranslate %}</a>
     </p>
   {% endif %}
 
@@ -60,7 +61,7 @@
   <nav class="person-list-connections" aria-label="{% translate 'show'|capfirst %}">
     {% for value, label in connection_filters %}
       <a class="person-list-connection{% if value == active_connection %} is-active{% endif %}"
-         href="?family_connection={{ value }}{% if search_query %}&amp;{{ search_character }}={{ search_query|urlencode }}{% endif %}{% if family_name %}&amp;family_name={{ family_name|urlencode }}{% endif %}"
+         href="?family_connection={{ value }}{% if search_query %}&amp;{{ search_character }}={{ search_query|urlencode }}{% endif %}{% if family_name %}&amp;family_name={{ family_name|urlencode }}{% endif %}{% if active_order %}&amp;order={{ active_order }}{% endif %}"
          {% if value == active_connection %}aria-current="page"{% endif %}>{{ label|capfirst }}</a>
     {% endfor %}
   </nav>

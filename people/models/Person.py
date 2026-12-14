@@ -171,7 +171,13 @@ class Person(MentionableSourceMixin, TimestampMixin, TokenMixin, SlugMixin, Stat
   def api_filter_q(cls, name, value, request=None):
     """?family_name=Bake (cmnsd.api.filtering - the people list, the API):
     everyone born or married with that name, ignoring case - exact, so a
-    prefix is part of it (de Rochemont, not Rochemont). Issue #504."""
+    prefix is part of it (de Rochemont, not Rochemont). Issue #504.
+
+    ?order= (issue #507) is the list's order, not a filter: made in the
+    list template (people/ordering.py). Q() - all - so the API doesn't
+    report it as unknown."""
+    if name == 'order':
+      return models.Q()
     if name != 'family_name':
       return None
     if not value:

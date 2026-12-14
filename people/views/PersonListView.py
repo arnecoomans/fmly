@@ -22,7 +22,14 @@ class PersonListView(ListView):
   api_filter_q, issue #504) - a chip with ×; then everyone by default,
   family or not: a name doesn't say which. Under it, up to five names
   that hold it (people/names.py related_family_names), and a search.
-  The archive's own families (settings.FAMILIES) as pills above the list."""
+  The archive's own families (settings.FAMILIES) as pills above the list.
+
+  ?order= added / born, or empty for by name (the default): pills on the
+  right of the list's bar, every other filter kept (people/ordering.py,
+  issue #507). Order, groups and pills are made in the list template
+  (person/person_list.html), so live search - the API, the same template
+  - keeps them; the search form carries it along. Not remembered:
+  /people/ opens A-Z."""
   model = Person
   template_name = 'people/person_list.html'
 
@@ -48,6 +55,8 @@ class PersonListView(ListView):
     context['connection_filters'] = self.CONNECTION_FILTERS
     context['active_connection'] = self.connection
     context['family_name'] = self.family_name
+    from ..ordering import order_of
+    context['active_order'] = order_of(self.request.GET.get('order', ''))
     # The archive's families (settings.FAMILIES): a pill each - the one
     # shown marked, its pill then the way back.
     from django.conf import settings

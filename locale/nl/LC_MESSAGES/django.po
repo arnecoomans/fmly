@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FMLY\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 15:04+0100\n"
+"POT-Creation-Date: 2026-12-14 11:35+0100\n"
 "PO-Revision-Date: 2026-10-31 12:00+0100\n"
 "Last-Translator: Arne Coomans\n"
 "Language-Team: Dutch\n"
@@ -51,7 +51,8 @@ msgstr "Plaatsen ingevuld: %(places)s."
 msgid "Choose the date or the places."
 msgstr "Kies de datum of de plaatsen."
 
-#: content/forms.py:21 core/forms.py:20 places/forms.py:20
+#: content/forms.py:21 core/forms.py:20 people/ordering.py:27
+#: places/forms.py:20
 msgid "name"
 msgstr "naam"
 
@@ -239,7 +240,7 @@ msgstr "anders"
 #: content/templates/content/blocks/source.html:7 events/forms.py:156
 #: events/templates/event/blocks/date.html:7
 #: notes/templates/note/blocks/date.html:8 people/forms.py:62
-#: people/models/Person.py:36
+#: people/models/Person.py:36 people/ordering.py:84
 msgid "unknown"
 msgstr "onbekend"
 
@@ -591,7 +592,7 @@ msgstr "bestand nog niet beschikbaar"
 #: dashboard/templates/dashboard/_growth_share.html:10
 #: dashboard/templates/dashboard/dashboard.html:172 dashboard/views.py:244
 #: events/views/EventListView.py:16 notes/templates/note/note_overview.html:24
-#: people/views/PersonListView.py:31
+#: people/views/PersonListView.py:37
 msgid "all"
 msgstr "alle"
 
@@ -600,7 +601,7 @@ msgid "any role"
 msgstr "elke rol"
 
 #: content/templates/content/_content_grid.html:46
-#: dashboard/templates/dashboard/dashboard.html:75
+#: dashboard/templates/dashboard/dashboard.html:75 people/ordering.py:28
 msgid "recently added"
 msgstr "onlangs toegevoegd"
 
@@ -1194,7 +1195,7 @@ msgstr "Het meeste in dit archief is zichtbaar voor ingelogde familie en leden. 
 
 #: content/templates/content/content_list.html:26
 #: dashboard/templates/dashboard/dashboard.html:26
-#: people/templates/person/person_list.html:56 templates/header.html:100
+#: people/templates/person/person_list.html:57 templates/header.html:100
 msgid "sign in"
 msgstr "inloggen"
 
@@ -1613,8 +1614,8 @@ msgid "before %(day)s"
 msgstr "voor %(day)s"
 
 #: core/admin.py:68 core/templates/comment/_target.html:27
-#: people/models/Person.py:196 people/models/Person.py:228
-#: people/templates/person/functions/get_full_name.html:61
+#: people/models/Person.py:202 people/models/Person.py:234
+#: people/templates/person/functions/get_full_name.html:60
 msgid "person"
 msgstr "persoon"
 
@@ -1624,16 +1625,16 @@ msgstr "Wie dit account is in de stamboom. Alleen levende personen die nog geen 
 
 #: core/admin.py:99 core/forms.py:283 dashboard/housekeeping.py:259
 #: people/forms.py:260 people/forms.py:294 people/models/Person.py:45
-#: people/views/PersonListView.py:30
+#: people/views/PersonListView.py:36
 msgid "family"
 msgstr "familie"
 
 #: core/admin.py:100 people/models/Person.py:46
-#: people/views/PersonListView.py:30
+#: people/views/PersonListView.py:36
 msgid "possibly family"
 msgstr "mogelijk familie"
 
-#: core/admin.py:101 people/views/PersonListView.py:31
+#: core/admin.py:101 people/views/PersonListView.py:37
 #: templates/navigation.html:40
 msgid "outsiders"
 msgstr "buitenstaanders"
@@ -2003,7 +2004,7 @@ msgid "added %(period)s"
 msgstr "toegevoegd %(period)s"
 
 #: core/templates/core/_added_filter.html:6
-#: people/templates/people/person_list.html:47
+#: people/templates/people/person_list.html:48
 msgid "show all"
 msgstr "alles tonen"
 
@@ -2134,7 +2135,7 @@ msgid "search everything"
 msgstr "alles doorzoeken"
 
 #: core/templates/tag/_count.html:6 core/templates/tag/tag_detail.html:39
-#: people/templates/person/person_list.html:30
+#: people/templates/person/person_list.html:31
 #, python-format
 msgid "%(counter)s person"
 msgid_plural "%(counter)s people"
@@ -2907,7 +2908,7 @@ msgid "per decade"
 msgstr "per decennium"
 
 #: dashboard/templates/dashboard/growth.html:25
-#: people/templates/people/person_list.html:61
+#: people/templates/people/person_list.html:62
 msgid "show"
 msgstr "tonen"
 
@@ -3627,7 +3628,7 @@ msgstr "aanstellingen"
 msgid "discharges"
 msgstr "ontslagen"
 
-#: fmly/settings.py:251
+#: fmly/settings.py:252
 msgid "Who are you - how are you related to the family, or who told you about this site?"
 msgstr "Wie ben je - hoe hoor je bij de familie, of wie heeft je over deze site verteld?"
 
@@ -3905,12 +3906,12 @@ msgstr "Personen"
 msgid "private"
 msgstr "privé"
 
-#: people/models/Person.py:205
-#: people/templates/person/functions/get_full_name.html:53
+#: people/models/Person.py:211
+#: people/templates/person/functions/get_full_name.html:52
 msgid "née"
 msgstr "geb."
 
-#: people/models/Person.py:347
+#: people/models/Person.py:353
 msgid "A person needs at least one of given names, last name, married name, called name or nickname."
 msgstr "Een persoon heeft minstens een voornaam, achternaam, getrouwde naam, roepnaam of bijnaam nodig."
 
@@ -4081,6 +4082,11 @@ msgstr "Je partner"
 msgid "Your {label}"
 msgstr "Je {label}"
 
+#: people/ordering.py:29 people/templates/people/_person_create_fields.html:51
+#: people/templates/person/blocks/birth.html:12
+msgid "born"
+msgstr "geboren"
+
 #: people/relatives.py:38
 msgid "Someone can't be related to themselves."
 msgstr "Iemand kan geen familie van zichzelf zijn."
@@ -4178,11 +4184,6 @@ msgstr "%(connection)s, net als %(name)s"
 msgid "Leave unpressed when the other parent is unknown."
 msgstr "Laat leeg als de andere ouder onbekend is."
 
-#: people/templates/people/_person_create_fields.html:51
-#: people/templates/person/blocks/birth.html:12
-msgid "born"
-msgstr "geboren"
-
 #: people/templates/people/_person_create_fields.html:55
 #: people/templates/person/blocks/death.html:14
 msgid "died"
@@ -4255,23 +4256,28 @@ msgstr "persoon toevoegen"
 msgid "search by name"
 msgstr "zoek op naam"
 
-#: people/templates/people/person_list.html:36
+#: people/templates/people/person_list.html:37
 msgid "families"
 msgstr "families"
 
-#: people/templates/people/person_list.html:46
+#: people/templates/people/person_list.html:47
 #, python-format
 msgid "named %(name)s"
 msgstr "met de naam %(name)s"
 
-#: people/templates/people/person_list.html:52
+#: people/templates/people/person_list.html:53
 msgid "also"
 msgstr "ook"
 
-#: people/templates/people/person_list.html:56
+#: people/templates/people/person_list.html:57
 #, python-format
 msgid "search all names for “%(name)s”"
 msgstr "zoek “%(name)s” in alle namen"
+
+#: people/templates/people/person_list.html:71
+#: people/templates/people/person_list.html:72
+msgid "order"
+msgstr "volgorde"
 
 #: people/templates/person/_line_step.html:7 templates/header.html:49
 msgid "you"
@@ -4331,9 +4337,9 @@ msgstr "andere ouder niet bekend"
 msgid "add a child"
 msgstr "kind toevoegen"
 
+#: people/templates/person/functions/get_full_name.html:51
 #: people/templates/person/functions/get_full_name.html:52
-#: people/templates/person/functions/get_full_name.html:53
-#: people/templates/person/functions/get_full_name.html:55
+#: people/templates/person/functions/get_full_name.html:54
 #, python-format
 msgid "Everyone named %(name)s"
 msgstr "Iedereen met de naam %(name)s"
@@ -4394,23 +4400,23 @@ msgstr "eigen gebeurtenissen"
 msgid "No events yet."
 msgstr "Nog geen gebeurtenissen."
 
-#: people/templates/person/person_list.html:20
+#: people/templates/person/person_list.html:21
 msgid "jump to letter"
 msgstr "naar letter"
 
-#: people/templates/person/person_list.html:48
+#: people/templates/person/person_list.html:49
 msgid "no one matches"
 msgstr "niemand gevonden"
 
-#: people/templates/person/person_list.html:54
+#: people/templates/person/person_list.html:55
 msgid "no one to show yet"
 msgstr "nog niemand te zien"
 
-#: people/templates/person/person_list.html:55
+#: people/templates/person/person_list.html:56
 msgid "Most of this archive is visible to signed-in family and community members. Sign in to see the full list."
 msgstr "Het meeste in dit archief is zichtbaar voor ingelogde familie en leden. Log in om de hele lijst te zien."
 
-#: people/templates/person/person_list.html:62
+#: people/templates/person/person_list.html:63
 msgid "no people in the archive yet"
 msgstr "nog geen personen in het archief"
 
