@@ -193,6 +193,7 @@ SENDFILE_BACKEND = env('SENDFILE_BACKEND', default='django_sendfile.backends.sim
 CMNSD_MENTION_MODELS = ['person', 'content', 'event', 'place', 'note']
 
 THUMBNAIL_ENGINE = 'content.thumbnail_engine.Engine'
+THUMBNAIL_KVSTORE = 'content.thumbnail_kvstore.KVStore'  # safe when sizes of a new picture are asked for at once
 THUMBNAIL_DEBUG = env('DEBUG', default=False)  # True while developing, if you want verbose errors instead of silent fallback
 
 # Email

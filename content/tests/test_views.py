@@ -106,6 +106,41 @@ class DraftEngineTests(ContentTestCase):
     return buffer.getvalue()
 
 
+@override_settings(MEDIA_ROOT=MEDIA, SENDFILE_ROOT=MEDIA, SENDFILE_BACKEND='django_sendfile.backends.simple')
+class ParallelThumbnailTests(ContentTestCase):
+  """Sizes of a new picture asked for at once: a request that looked the
+  picture up just before another stored it leaves "not known" in the
+  cache - the thumbnail is made all the same (content/thumbnail_kvstore.py)."""
+
+  def test_not_known_left_by_a_parallel_request(self):
+    from unittest import mock
+    from sorl.thumbnail import default
+    from sorl.thumbnail.conf import settings as sorl_settings
+    from sorl.thumbnail.kvstores.base import add_prefix
+    from sorl.thumbnail.kvstores.cached_db_kvstore import EMPTY_VALUE
+    from content.thumbnail_kvstore import KVStore
+    item = Content(user=self.user, name='New scan', kind=Content.Kind.PHOTO, status='p', visibility='p')
+    item.file = ContentFile(png_bytes(), name='new-scan.png')
+    item.save()
+    self.assertIsInstance(default.kvstore._wrapped if hasattr(default.kvstore, '_wrapped') else default.kvstore, KVStore)
+    store = default.kvstore
+    original = KVStore.set
+    raced = []
+
+    def racing_set(self, image_file, source=None):
+      if source is not None and not raced:   # the parallel request's "not known" lands now
+        raced.append(source.key)
+        self.cache.set(add_prefix(source.key, 'image'), EMPTY_VALUE, sorl_settings.THUMBNAIL_CACHE_TIMEOUT)
+      return original(self, image_file, source)
+
+    with mock.patch.object(KVStore, 'set', racing_set):
+      response = self.client.get(reverse('content:thumbnail', args=[item.token, 'card']))
+    self.assertTrue(raced)
+    self.assertEqual(response.status_code, 200)
+    self.assertEqual(Image.open(io.BytesIO(body(response))).size, (480, 360))
+    self.assertIsNotNone(store._get(raced[0]))   # the picture's record is back
+
+
 class UploaderTests(TestCase):
   """An item's page names who added it and when (Content.user,
   date_created) - for signed-in members only."""

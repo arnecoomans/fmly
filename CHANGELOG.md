@@ -23,6 +23,7 @@
 
 ### Fixes
 - **Registration mails that didn't arrive left no trace** - the mail about a new registration failed silently, and a failing approval mail only told staff on the page: both are now logged with the reason (cmnsd), a sent approval mail too. Accounts needing approval without `REGISTRATION_NOTIFY_EMAIL` set: a warning in `manage.py check` (`cmnsd.auth.W003`) - shown after each update
+- **A new picture's thumbnail could go missing** - asked for in several sizes at once (a page showing it as a card and larger), one request could leave the picture unknown to the other: no thumbnail that time, an error page while developing (sorl-thumbnail: *not in kvstore*). Its record is now stored again and the thumbnail made (`content/thumbnail_kvstore.py`)
 - Registering without approval failed with more than one sign-in backend (cmnsd's throttle): the new account is now signed in with the backend named
 - Housekeeping: **deleted and revoked tags** were missing from *deleted, to purge* and *revoked, to review*. A tag is purged with its links - what carries it stays - but not while tags sit under it; a deleted tag no longer shows under *unused tags*
 
