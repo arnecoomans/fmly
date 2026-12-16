@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FMLY\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 11:35+0100\n"
+"POT-Creation-Date: 2026-12-16 15:28+0100\n"
 "PO-Revision-Date: 2026-10-31 12:00+0100\n"
 "Last-Translator: Arne Coomans\n"
 "Language-Team: Dutch\n"
@@ -592,7 +592,7 @@ msgstr "bestand nog niet beschikbaar"
 #: dashboard/templates/dashboard/_growth_share.html:10
 #: dashboard/templates/dashboard/dashboard.html:172 dashboard/views.py:244
 #: events/views/EventListView.py:16 notes/templates/note/note_overview.html:24
-#: people/views/PersonListView.py:37
+#: people/views/PersonListView.py:38
 msgid "all"
 msgstr "alle"
 
@@ -1195,7 +1195,7 @@ msgstr "Het meeste in dit archief is zichtbaar voor ingelogde familie en leden. 
 
 #: content/templates/content/content_list.html:26
 #: dashboard/templates/dashboard/dashboard.html:26
-#: people/templates/person/person_list.html:57 templates/header.html:100
+#: people/templates/person/person_list.html:65 templates/header.html:100
 msgid "sign in"
 msgstr "inloggen"
 
@@ -1625,16 +1625,16 @@ msgstr "Wie dit account is in de stamboom. Alleen levende personen die nog geen 
 
 #: core/admin.py:99 core/forms.py:283 dashboard/housekeeping.py:259
 #: people/forms.py:260 people/forms.py:294 people/models/Person.py:45
-#: people/views/PersonListView.py:36
+#: people/views/PersonListView.py:37
 msgid "family"
 msgstr "familie"
 
 #: core/admin.py:100 people/models/Person.py:46
-#: people/views/PersonListView.py:36
+#: people/views/PersonListView.py:37
 msgid "possibly family"
 msgstr "mogelijk familie"
 
-#: core/admin.py:101 people/views/PersonListView.py:37
+#: core/admin.py:101 people/views/PersonListView.py:38
 #: templates/navigation.html:40
 msgid "outsiders"
 msgstr "buitenstaanders"
@@ -1945,7 +1945,7 @@ msgid "hidden"
 msgstr "verborgen"
 
 #: core/templates/comment/comment.html:52
-#: dashboard/templates/dashboard/accounts.html:38 templates/header.html:35
+#: dashboard/templates/dashboard/accounts.html:40 templates/header.html:35
 msgid "edit"
 msgstr "bewerken"
 
@@ -2135,7 +2135,7 @@ msgid "search everything"
 msgstr "alles doorzoeken"
 
 #: core/templates/tag/_count.html:6 core/templates/tag/tag_detail.html:39
-#: people/templates/person/person_list.html:31
+#: people/templates/person/person_list.html:38
 #, python-format
 msgid "%(counter)s person"
 msgid_plural "%(counter)s people"
@@ -2617,7 +2617,7 @@ msgid "copy login link"
 msgstr "inloglink kopiëren"
 
 #: dashboard/templates/dashboard/_account_row.html:36
-#: dashboard/templates/dashboard/accounts.html:38
+#: dashboard/templates/dashboard/accounts.html:40
 msgid "edit the account in the admin"
 msgstr "het account bewerken in de admin"
 
@@ -2743,41 +2743,45 @@ msgstr "accounts"
 msgid "dashboard"
 msgstr "dashboard"
 
-#: dashboard/templates/dashboard/accounts.html:23
+#: dashboard/templates/dashboard/accounts.html:21
+msgid "mails the site sends"
+msgstr "mails die de site verstuurt"
+
+#: dashboard/templates/dashboard/accounts.html:25
 msgid "waiting for approval"
 msgstr "wacht op goedkeuring"
 
-#: dashboard/templates/dashboard/accounts.html:29
+#: dashboard/templates/dashboard/accounts.html:31
 #, python-format
 msgid "registered %(when)s ago"
 msgstr "%(when)s geleden aangemeld"
 
-#: dashboard/templates/dashboard/accounts.html:32
+#: dashboard/templates/dashboard/accounts.html:34
 #: dashboard/templates/dashboard/housekeeping/revoked.html:32
 msgid "no reason given"
 msgstr "geen reden opgegeven"
 
-#: dashboard/templates/dashboard/accounts.html:36
+#: dashboard/templates/dashboard/accounts.html:38
 msgid "approve"
 msgstr "goedkeuren"
 
-#: dashboard/templates/dashboard/accounts.html:37
+#: dashboard/templates/dashboard/accounts.html:39
 msgid "approve and send login link"
 msgstr "goedkeuren en inloglink sturen"
 
-#: dashboard/templates/dashboard/accounts.html:39
+#: dashboard/templates/dashboard/accounts.html:41
 msgid "Decline and remove this account?"
 msgstr "Afwijzen en dit account verwijderen?"
 
-#: dashboard/templates/dashboard/accounts.html:39
+#: dashboard/templates/dashboard/accounts.html:41
 msgid "decline"
 msgstr "afwijzen"
 
-#: dashboard/templates/dashboard/accounts.html:45
+#: dashboard/templates/dashboard/accounts.html:47
 msgid "No one is waiting."
 msgstr "Er wacht niemand."
 
-#: dashboard/templates/dashboard/accounts.html:50
+#: dashboard/templates/dashboard/accounts.html:52
 msgid "activity"
 msgstr "activiteit"
 
@@ -4274,11 +4278,6 @@ msgstr "ook"
 msgid "search all names for “%(name)s”"
 msgstr "zoek “%(name)s” in alle namen"
 
-#: people/templates/people/person_list.html:71
-#: people/templates/people/person_list.html:72
-msgid "order"
-msgstr "volgorde"
-
 #: people/templates/person/_line_step.html:7 templates/header.html:49
 msgid "you"
 msgstr "jij"
@@ -4404,19 +4403,23 @@ msgstr "Nog geen gebeurtenissen."
 msgid "jump to letter"
 msgstr "naar letter"
 
-#: people/templates/person/person_list.html:49
+#: people/templates/person/person_list.html:32
+msgid "order"
+msgstr "volgorde"
+
+#: people/templates/person/person_list.html:57
 msgid "no one matches"
 msgstr "niemand gevonden"
 
-#: people/templates/person/person_list.html:55
+#: people/templates/person/person_list.html:63
 msgid "no one to show yet"
 msgstr "nog niemand te zien"
 
-#: people/templates/person/person_list.html:56
+#: people/templates/person/person_list.html:64
 msgid "Most of this archive is visible to signed-in family and community members. Sign in to see the full list."
 msgstr "Het meeste in dit archief is zichtbaar voor ingelogde familie en leden. Log in om de hele lijst te zien."
 
-#: people/templates/person/person_list.html:63
+#: people/templates/person/person_list.html:71
 msgid "no people in the archive yet"
 msgstr "nog geen personen in het archief"
 

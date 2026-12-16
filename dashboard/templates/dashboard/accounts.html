@@ -17,6 +17,8 @@
       <a class="tag-page__parent" href="{% url 'dashboard:home' %}">{% translate "dashboard"|capfirst %} <i class="bi bi-chevron-right"></i></a>
       <h1 class="tag-page__name">{% translate "accounts"|capfirst %}</h1>
     </div>
+    {# The mails the site sends, with example data (cmnsd/mails.py). #}
+    {% if perms.auth.change_user %}<a class="btn btn--secondary btn--sm" href="{% url 'mail_previews' %}"><i class="bi bi-envelope"></i> {% translate "mails the site sends"|capfirst %}</a>{% endif %}
   </header>
 
   <section class="tag-page__section">
