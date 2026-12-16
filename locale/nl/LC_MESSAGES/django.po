@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FMLY\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 15:28+0100\n"
+"POT-Creation-Date: 2026-12-16 15:50+0100\n"
 "PO-Revision-Date: 2026-10-31 12:00+0100\n"
 "Last-Translator: Arne Coomans\n"
 "Language-Team: Dutch\n"
@@ -2254,10 +2254,14 @@ msgid "documents without a transcript"
 msgstr "documenten zonder transcriptie"
 
 #: dashboard/blocks.py:121
+msgid "published documents without a source"
+msgstr "gepubliceerde documenten zonder bron"
+
+#: dashboard/blocks.py:122
 msgid "images in low resolution"
 msgstr "afbeeldingen in lage resolutie"
 
-#: dashboard/blocks.py:122
+#: dashboard/blocks.py:123
 msgid "places on their own (no parent, nothing under them)"
 msgstr "losse plaatsen (nergens onder, niets eronder)"
 
@@ -2532,52 +2536,52 @@ msgstr "vermeldingen die nergens heen leiden"
 msgid "The loose end (dashboard/blocks.py LOOSE_ENDS)"
 msgstr "Het losse eindje (dashboard/blocks.py LOOSE_ENDS)"
 
-#: dashboard/progress.py:68
+#: dashboard/progress.py:69
 #, python-format
 msgid "%(done)s of %(total)s done (%(percent)s%%)"
 msgstr "%(done)s van %(total)s klaar (%(percent)s%%)"
 
-#: dashboard/progress.py:84
+#: dashboard/progress.py:85
 msgid "birth and death"
 msgstr "geboorte en overlijden"
 
-#: dashboard/progress.py:85
+#: dashboard/progress.py:86
 msgid "birth only"
 msgstr "alleen geboorte"
 
-#: dashboard/progress.py:86
+#: dashboard/progress.py:87
 msgid "death only"
 msgstr "alleen overlijden"
 
-#: dashboard/progress.py:87
+#: dashboard/progress.py:88
 msgid "neither"
 msgstr "geen van beide"
 
-#: dashboard/progress.py:104
+#: dashboard/progress.py:105
 msgid "transcribed"
 msgstr "getranscribeerd"
 
-#: dashboard/progress.py:105
+#: dashboard/progress.py:106
 msgid "to finish or check"
 msgstr "af te maken of te controleren"
 
-#: dashboard/progress.py:106
+#: dashboard/progress.py:107
 msgid "no transcript"
 msgstr "geen transcriptie"
 
-#: dashboard/progress.py:123
+#: dashboard/progress.py:124
 msgid "documented"
 msgstr "gedocumenteerd"
 
-#: dashboard/progress.py:123 dashboard/templates/dashboard/loose_end.html:88
+#: dashboard/progress.py:124 dashboard/templates/dashboard/loose_end.html:88
 msgid "source cited"
 msgstr "bron vermeld"
 
-#: dashboard/progress.py:123 dashboard/progress.py:131 notes/models.py:52
+#: dashboard/progress.py:124 dashboard/progress.py:136 notes/models.py:52
 msgid "to do"
 msgstr "te doen"
 
-#: dashboard/progress.py:131
+#: dashboard/progress.py:136
 msgid "done"
 msgstr "klaar"
 

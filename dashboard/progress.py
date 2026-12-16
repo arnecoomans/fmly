@@ -6,8 +6,9 @@ A bar is about a whole (the family's people, the scanned documents, the
 photos, the events), split into parts. Two loose ends about the same
 whole share one bar (GROUPS): people without a birth and without a death
 in four parts, documents without a transcript and transcripts to check in
-three. People without parents, events without documentation and items
-with people without a role have a bar of two parts: done - "fine as it
+three. People without parents, events without documentation, items
+with people without a role and published documents without a source
+have a bar of two parts: done - "fine as it
 is" included - and still to do; events also a third, done as well: a
 source cited in the description. The others have none: little work left,
 or no whole to measure against.
@@ -28,7 +29,7 @@ GROUPS = {
 # Loose ends with a bar of their own: done / to do. Only where there's a fair
 # amount of work: photos without people matter less, and undated or
 # untitled events are to be resolved down to none - a bar adds nothing.
-SINGLE = ('no-parents', 'undocumented-events', 'people-without-role')
+SINGLE = ('no-parents', 'undocumented-events', 'people-without-role', 'no-source')
 
 # The parts of a single bar that count as done ("source cited": events
 # documented outside the archive).
@@ -121,6 +122,10 @@ def _single(name, request):
     todo = loose_end_items(name, request).distinct().count()
     cited = cited_events(request).count()
     return [('done', _("documented"), total - cited - todo), ('cited', _("source cited"), cited), ('none', _("to do"), todo)]
+  elif name == 'no-source':
+    # The published documents: done when their source is in (or fine as it is).
+    from .blocks import published_documents
+    whole = published_documents(request)
   elif name == 'people-without-role':
     # By item: done when everyone on it has a role (or it's fine as it is).
     whole = role_items(request)

@@ -421,6 +421,46 @@ class DismissalTests(DashboardTestCase):
 
 
 
+class NoSourceTests(DashboardTestCase):
+  """Published documents - newspaper, advertisement, publication excerpt -
+  without a source: almost always forgotten."""
+
+  def make(self, name, kind, source='', **fields):
+    from content.models import Content
+    item = Content.objects.create(name=name, kind='document', user=self.editor, status='p', visibility='c', source=source, **fields)
+    detail = item.get_detail()
+    detail.document_kind = kind
+    detail.save()
+    return item
+
+  def test_which(self):
+    clipping = self.make('Krantenbericht', 'newspaper')
+    advert = self.make('Advertentie', 'advertisement', source='   ')              # spaces don't count
+    excerpt = self.make('Hoofdstuk', 'publication_excerpt')
+    self.make('Met bron', 'newspaper', source='Delpher, Het Vaderland 3-4-1921')
+    self.make('Akte', 'civil_record')                                            # an archive's record: not here
+    self.make('Brief', 'correspondence')
+    self.make('Pagina 2', 'newspaper', parent=clipping)                          # a part: its whole's source
+    items = list(blocks.loose_end_items('no-source', self.request(self.editor)))
+    self.assertEqual(set(items), {clipping, advert, excerpt})
+    self.assertEqual(items[0], excerpt)                                          # newest first
+
+  def test_on_the_dashboard_with_a_bar(self):
+    from dashboard.progress import bar
+    self.make('Krantenbericht', 'newspaper')
+    self.make('Met bron', 'advertisement', source='Delpher')
+    rows = {name: count for name, _label, count, _bar in blocks.loose_ends(self.request(self.editor))}
+    self.assertEqual(rows.get('no-source'), 1)
+    self.assertEqual(bar('no-source', self.request(self.editor))['summary'], '1 of 2 done (50%)')
+
+  def test_the_page(self):
+    self.make('Krantenbericht', 'newspaper')
+    self.client.force_login(self.editor)
+    page = self.client.get('/dashboard/loose-ends/no-source/').content.decode()
+    self.assertIn('Krantenbericht', page)
+    self.assertRegex(page, r'dashboard__thumb-meta[^>]*>newspaper<')             # its type beside it
+
+
 class NoTranscriptTests(DashboardTestCase):
   """Scanned documents without a transcript - images, not PDFs (yet)."""
 

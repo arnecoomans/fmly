@@ -118,6 +118,7 @@ LOOSE_ENDS = {
   'undocumented-events': _("events without documentation"),
   'open-transcripts': _("transcripts to finish or check"),
   'no-transcript': _("documents without a transcript"),
+  'no-source': _("published documents without a source"),
   'low-resolution': _("images in low resolution"),
   'lone-places': _("places on their own (no parent, nothing under them)"),
 }
@@ -127,6 +128,12 @@ LOOSE_ENDS = {
 # tagged and its facts go to them (birth, profession). Not "without a
 # transcript", and not counted in the documents bar (dashboard/progress.py).
 NO_TRANSCRIPT_KINDS = ('identity',)
+
+# Document kinds that were published: where they came from - which paper,
+# which date, a Delpher link, which book - belongs in *source*; without it
+# it was forgotten, almost always. Records from an archive (civil, service,
+# war) aren't here: often the family's own copy.
+SOURCE_KINDS = ('newspaper', 'advertisement', 'publication_excerpt')
 
 # Below this many pixels an image is a loose end: a better scan or original
 # is worth looking for. Total pixels, not the short side - a newspaper
@@ -205,6 +212,16 @@ def role_items(request):
   return Content.objects.visible_to(request).filter(person_links__person__in=people).distinct()
 
 
+def published_documents(request):
+  """Newspaper clippings, advertisements and publication excerpts
+  (SOURCE_KINDS) this viewer may see - whole items: a part's source is its
+  whole's."""
+  from content.models import Content
+  return Content.objects.visible_to(request).listable().filter(
+    kind=Content.Kind.DOCUMENT, document_detail__document_kind__in=SOURCE_KINDS,
+  )
+
+
 def _loose_end_queryset(name, request):
   """Each loose end's own rule, before dismissals."""
   from content.models import Content
@@ -270,6 +287,13 @@ def _loose_end_queryset(name, request):
       .filter(kind=Content.Kind.DOCUMENT, file__iregex=r'\.(jpe?g|png|gif|webp|tiff?)$', transcripts__isnull=True)
       .exclude(document_detail__document_kind__in=NO_TRANSCRIPT_KINDS)
       .order_by('-date_created', '-pk')
+    )
+  if name == 'no-source':
+    # Published, and nothing in *source* (spaces don't count). Newest first:
+    # most likely what was just added.
+    return (
+      published_documents(request).filter(source__regex=r'^\s*$')
+      .select_related('document_detail').order_by('-date_created', '-pk')
     )
   if name == 'open-transcripts':
     # A transcript marked incomplete, or an automatic one nobody checked -
