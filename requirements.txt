@@ -1,20 +1,20 @@
 # Python
-pip >= 26.1
+pip >= 26.3.1
 
 # CMNSD (shared app) dependencies
 -r cmnsd/requirements.txt
 
 # Django
-Pillow >= 12.1.1
-gunicorn >= 25.1.0
-django-environ >= 0.13.0
-psycopg[binary] >= 3.2
+Pillow >= 13.0.0
+gunicorn >= 27.0.1
+django-environ >= 0.14.0
+psycopg[binary] >= 3.3.10
 
 # Dateutil
-python-dateutil >= 2.9.0
+python-dateutil >= 4.0.0
 
 # Heic to JPG
-pillow-heif >= 1.3.0
+pillow-heif >= 1.9.0
 
 # Sendfile for secure content downloads
 django-sendfile2 >= 0.7.2
@@ -25,14 +25,14 @@ django-sendfile2 >= 0.7.2
 # A PDF's first page as its preview/thumbnail (content/previews.py) -
 # PDFium, Chrome's PDF engine, as a wheel: no system package needed.
 # Apache/BSD licensed (PyMuPDF would be AGPL).
-pypdfium2 >= 5.0
+pypdfium2 >= 5.15.2
 
 # Django Toolbar
-django-debug-toolbar >= 6.2.0
+django-debug-toolbar >= 9.0.0
 
 # Thumbnails
-sorl-thumbnail >= 13.0.0
+sorl-thumbnail >= 13.5.0
 
 # OCR for transcripts (content/transcription/tesseract.py) - needs the
 # tesseract program and its language data on the system: documentation/developer/installation.md
-pytesseract >= 0.3.10
+pytesseract >= 0.3.13

@@ -3,6 +3,7 @@
 ## [26.10.2] (unreleased)
 
 ### Under the hood
+- **Upgrading packages** in one step: `upgrade.sh` lists what's outdated, upgrades it (majors only when asked), raises the minimum versions in the requirements files to what's installed, and runs the checks and tests. The next deploy installs the same versions on the server. Minimum versions raised to the current releases, among them Django 6.1.4. cmnsd: `cmnsd/resources/upgrade.sh`
 - **The change log in the admin** - every change, made on the site's pages or in the admin, as one read-only list: who, what and when, filtered by user, kind of object and action, by date, and searchable. Until now only per object (*History*). cmnsd: `cmnsd/admin/log.py`
 - cmnsd: **range filters** on a list - `?<field>__gte=` (`__gt`, `__lt`, `__lte`) on a date, timestamp, time or number field, and `@api_model(filter_fields=[...])` for a field that may be filtered on without being readable through the API. Items, people and events allow `date_created`
 

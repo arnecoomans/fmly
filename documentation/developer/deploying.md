@@ -54,6 +54,19 @@ If a step fails, `update.sh` stops before the restart, so the running site keeps
 
 In development (`DEBUG=True`) static files keep their plain names and `runserver` serves them; no `collectstatic` needed. A browser may still cache an old copy of a changed script: hard reload, or "Disable cache" in the developer tools.
 
+## Upgrading packages
+
+`upgrade.sh` from cmnsd upgrades the Python packages, in development. Link it into the project root once (`ln -s cmnsd/resources/upgrade.sh upgrade.sh`), then:
+
+```bash
+./upgrade.sh --list   # what's outdated, nothing changes
+./upgrade.sh          # upgrade, after a confirmation
+```
+
+It upgrades the packages named in `requirements.txt` and `cmnsd/requirements.txt` - minor and patch versions; a major version only with `--major` or when named (`./upgrade.sh pillow`). Then it raises each minimum version (`>=`) to what is now installed, and runs `manage.py check` and the tests (`--no-tests` skips them). The versions from before are saved in `.venv/freeze-<time>.txt`, with the command to go back printed at the end.
+
+Commit cmnsd's requirements first, then fmly's. `update.sh` sees the changed requirements files and installs the same versions on the server - `pip install -r` alone never upgrades a package that already meets its minimum.
+
 ## Checks
 
 ```sh
