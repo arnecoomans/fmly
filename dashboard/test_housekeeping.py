@@ -442,3 +442,48 @@ class TagsToReviewAndPurgeTests(TestCase):
     from core.models import Tag
     Tag.objects.create(name='Twijfelachtig', user=self.staff, status='r')
     self.assertIn('Twijfelachtig', self.client.get('/dashboard/housekeeping/revoked/').content.decode())
+
+
+class SourceNamesTests(TestCase):
+  """Housekeeping's source names (issue #513): read-only - the list of site
+  names in code, how many items use each, and the hosts without a name."""
+
+  def setUp(self):
+    User = get_user_model()
+    self.staff = User.objects.create(username='beheer', is_staff=True)
+    self.staff.user_permissions.add(Permission.objects.get(codename='delete_content'))
+    self.staff.save()
+    self.client = Client()
+    self.client.force_login(self.staff)
+    for name, source in (
+      ('Krant', 'https://www.delpher.nl/nl/kranten/view?x=1'),
+      ('Geheugen', 'https://geheugen.delpher.nl/x'),               # a subdomain: Delpher too
+      ('Blog', 'https://blog.example.org/post'),
+      ('Blog 2', 'https://blog.example.org/other'),
+      ('Ander', 'https://www.example.com/'),
+      ('Tekst', 'Brief van oom'),                                   # not a web address
+    ):
+      Content.objects.create(name=name, kind='document', user=self.staff, status='p', visibility='q', source=source)   # private: counted all the same
+
+  def test_the_overview(self):
+    from content.sources import source_names_overview
+    named, unnamed = source_names_overview()
+    self.assertEqual(unnamed, [('blog.example.org', 2), ('example.com', 1)])   # most used first
+    rows = {name: (hosts, count) for name, hosts, count in named}
+    self.assertEqual(rows['Delpher'], (['delpher.nl'], 2))
+    self.assertEqual(rows['Open Archieven'], (['openarchieven.nl', 'openarch.nl'], 0))   # one name, its hosts together
+
+  def test_the_page(self):
+    page = self.client.get('/dashboard/housekeeping/source-names/').content.decode()
+    self.assertIn('blog.example.org', page)
+    self.assertIn('Delpher', page)
+    self.assertNotIn('<form', page.split('housekeeping__intro')[1])              # read-only
+    overview = self.client.get('/dashboard/housekeeping/').content.decode()
+    self.assertIn('/dashboard/housekeeping/source-names/', overview)
+
+  def test_staff_only(self):
+    reader = get_user_model().objects.create(username='lezer')
+    reader.save()
+    client = Client()
+    client.force_login(reader)
+    self.assertEqual(client.get('/dashboard/housekeeping/source-names/').status_code, 404)

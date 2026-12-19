@@ -33,6 +33,10 @@ its own (/dashboard/housekeeping/<section>/).
 - linked twice (records): a person linked to an item that documents an
   event they took part in - the event shows it on their page already;
   remove the direct link where it adds nothing.
+- source names (issue #513): read-only - the sites a web-address source
+  reads as (content/sources.py SOURCE_NAMES), with how many items use each,
+  and the hosts without a name (counted on the overview): candidates to
+  add to the list, in code.
 
 The hard deletes are purging what's deleted already, removing files nothing
 points to, and unused tags and places; each goes through a confirmation
@@ -558,6 +562,13 @@ def broken_mentions():
 # The overview's groups and their sections: (group label, [(section, label,
 # context name, its list)]). A section page renders housekeeping/<section>.html
 # with its list under that context name.
+def unnamed_source_hosts():
+  """Hosts in sources without a name on the list - the section's count; the
+  page shows the list too (content/sources.py source_names_overview)."""
+  from content.sources import source_names_overview
+  return source_names_overview()[1]
+
+
 SECTIONS = (
   (gettext_lazy("to review"), (
     ('revoked', gettext_lazy("revoked, to review"), 'revoked', revoked_items),
@@ -578,6 +589,7 @@ SECTIONS = (
   )),
   (gettext_lazy("texts"), (
     ('mentions', gettext_lazy("mentions that lead nowhere"), 'mentions', broken_mentions),
+    ('source-names', gettext_lazy("source names"), 'unnamed_hosts', unnamed_source_hosts),
   )),
 )
 SECTION_BY_NAME = {name: (label, context, find) for _group, sections in SECTIONS for name, label, context, find in sections}

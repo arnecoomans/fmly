@@ -1,0 +1,23 @@
+{% comment %}
+  Housekeeping: source names (dashboard/housekeeping.py SECTIONS, issue #513) -
+  read-only. The sites a web-address source reads as, from the list in code
+  (content/sources.py SOURCE_NAMES), and the hosts that have no name: they
+  show as their bare host. Like the overview of mails the site sends.
+{% endcomment %}
+<p class="housekeeping__intro">{% blocktranslate %}A web address as a source reads as the name of its site. The names are a list in the code, <code>SOURCE_NAMES</code> in <code>content/sources.py</code>: adding one is a line there and a deploy. A host without a name shows as itself.{% endblocktranslate %}</p>
+
+<h2 class="section-title">{% translate "hosts without a name" %} · {{ unnamed_hosts|length }}</h2>
+{% if unnamed_hosts %}
+  <table class="table table-sm source-names">
+    <thead><tr><th>{% translate "host"|capfirst %}</th><th class="source-names__count">{% translate "items"|capfirst %}</th></tr></thead>
+    <tbody>{% for host, count in unnamed_hosts %}<tr><td><code>{{ host }}</code></td><td class="source-names__count">{{ count }}</td></tr>{% endfor %}</tbody>
+  </table>
+{% else %}
+  <p class="housekeeping__meta">{% translate "Every host has a name." %}</p>
+{% endif %}
+
+<h2 class="section-title">{% translate "named sites" %} · {{ named_sources|length }}</h2>
+<table class="table table-sm source-names">
+  <thead><tr><th>{% translate "shown as"|capfirst %}</th><th>{% translate "host"|capfirst %}</th><th class="source-names__count">{% translate "items"|capfirst %}</th></tr></thead>
+  <tbody>{% for name, hosts, count in named_sources %}<tr{% if not count %} class="source-names__unused"{% endif %}><td>{{ name }}</td><td>{% for host in hosts %}<code>{{ host }}</code>{% if not forloop.last %}, {% endif %}{% endfor %}</td><td class="source-names__count">{{ count }}</td></tr>{% endfor %}</tbody>
+</table>

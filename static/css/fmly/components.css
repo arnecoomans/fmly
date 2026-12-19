@@ -2031,6 +2031,10 @@ dl .edit-block.is-editing { grid-column: 1 / -1; }
 .housekeeping__text { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
 .housekeeping__name { font-size: var(--text-sm); }
 .housekeeping__meta { font-size: var(--text-xs); color: var(--color-ink-3); }
+/* Source names (issue #513): read-only tables - the count on the right, a name no item uses faded. */
+.source-names { font-size: var(--text-sm); max-width: 720px; }
+.source-names__count { text-align: right; width: 6em; }
+.source-names__unused { color: var(--color-ink-3); }
 .housekeeping__part { margin: 0 0 0 72px; }
 /* A deleted record (_housekeeping_record.html): its page is gone - the admin and what it's linked to instead. */
 .housekeeping__admin { margin-left: 6px; font-size: var(--text-xs); }

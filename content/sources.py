@@ -58,21 +58,59 @@ def is_url(source):
   return (source or '').strip().lower().startswith(('http://', 'https://'))
 
 
+def source_host(source):
+  """A web address's host without www. - '' for anything else."""
+  source = (source or '').strip()
+  return (urlsplit(source).hostname or '').removeprefix('www.') if is_url(source) else ''
+
+
+def named_as(host):
+  """The SOURCE_NAMES entry a host finds - itself, else its parent domains
+  (geheugen.delpher.nl -> delpher.nl) - or None."""
+  parts = host.split('.')
+  for i in range(len(parts) - 1):
+    key = '.'.join(parts[i:])
+    if key in SOURCE_NAMES:
+      return key
+  return None
+
+
 def source_name(source):
   """How a source reads outside edit mode: a web address as its site's name
   (SOURCE_NAMES), else its host without www.; any other text as it is."""
   source = (source or '').strip()
-  if not is_url(source):
-    return source
-  host = (urlsplit(source).hostname or '').removeprefix('www.')
+  host = source_host(source)
   if not host:
     return source
-  parts = host.split('.')
-  for i in range(len(parts) - 1):
-    name = SOURCE_NAMES.get('.'.join(parts[i:]))
-    if name:
-      return name
-  return host
+  key = named_as(host)
+  return SOURCE_NAMES[key] if key else host
+
+
+def source_names_overview():
+  """For housekeeping (issue #513): the list of names, and the hosts that
+  have none - from every item's source, whoever may see it.
+  (named, unnamed): named - [(name, [hosts on the list], count)] in the
+  list's order, a name its hosts together; unnamed - [(host, count)], most
+  used first: the candidates to add."""
+  from collections import Counter
+  from .models import Content
+  by_key, unnamed = Counter(), Counter()
+  for source in Content.objects.exclude(source='').values_list('source', flat=True):
+    host = source_host(source)
+    if host:
+      key = named_as(host)
+      if key:
+        by_key[key] += 1
+      else:
+        unnamed[host] += 1
+  named = {}
+  for key, name in SOURCE_NAMES.items():
+    hosts, count = named.get(name, ([], 0))
+    named[name] = (hosts + [key], count + by_key[key])
+  return (
+    [(name, hosts, count) for name, (hosts, count) in named.items()],
+    sorted(unnamed.items(), key=lambda row: (-row[1], row[0])),
+  )
 
 
 def same_source(content, request):

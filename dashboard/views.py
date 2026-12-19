@@ -321,6 +321,9 @@ class HousekeepingView(TemplateView):
     items = find()
     if section == 'deleted':
       housekeeping.attach_admin_urls(items, self.request.user)   # their own page is gone
+    if section == 'source-names':
+      from content.sources import source_names_overview
+      context['named_sources'] = source_names_overview()[0]   # read-only: the list itself
     context.update({
       'section': section, 'label': label, 'count': len(items), name: items,
       'section_template': f'dashboard/housekeeping/{section}.html',
