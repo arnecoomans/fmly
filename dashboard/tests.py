@@ -498,6 +498,66 @@ class OldSiteSourceTests(DashboardTestCase):
     self.assertEqual(list(blocks.loose_end_items('old-site-sources', self.request(self.editor))), [])
 
 
+class ColonialPlaceNameTests(DashboardTestCase):
+  """Events from 17 August 1945 with a place under Nederlands Indië (issue
+  #516): the colonial name used for a time it no longer applied. A date
+  that could be either side counts."""
+
+  def setUp(self):
+    super().setUp()
+    from places.models import Place
+    self.colony = Place.objects.create(name='Nederlands Indië', user=self.editor)
+    self.town = Place.objects.create(name='Soerabaja', parent=self.colony, user=self.editor)
+    self.later = Place.objects.create(name='Surabaya', user=self.editor)
+    self.anna = self.person('Anna')
+
+  def at(self, place, year, month=None, day=None, qualifier='exact', kind='birth'):
+    event = Event.objects.create(kind=kind, year=year, month=month, day=day, date_qualifier=qualifier, user=self.editor)
+    event.people.set([self.anna])
+    event.places.set([place])
+    return event
+
+  def found(self):
+    return list(blocks.loose_end_items('colonial-place-names', self.request(self.editor)))
+
+  def test_which(self):
+    after = self.at(self.town, 1945, 8, 17)                       # the day itself
+    bare = self.at(self.town, 1945)                               # either side: asked
+    august = self.at(self.town, 1945, 8)                          # August without a day: either side
+    later = self.at(self.town, 1953, 8, 4, kind='death')
+    maybe = self.at(self.town, 1946, qualifier='before')          # before 1946: could be late 1945
+    self.at(self.town, 1945, 8, 16)                               # the day before
+    self.at(self.town, 1930)
+    self.at(self.town, 1945, qualifier='before')                  # before 1945: earlier
+    self.at(self.town, 1944, qualifier='after')                   # after 1944: not asked
+    self.at(self.later, 1950)                                     # the later name: right
+    self.at(self.colony, None)                                    # no date
+    self.assertEqual(self.found(), [bare, august, after, maybe, later])   # oldest first
+
+  def test_the_country_itself_and_deeper(self):
+    from places.models import Place
+    street = Place.objects.create(name='Kaliasin', parent=self.town, user=self.editor)
+    deep, country = self.at(street, 1950), self.at(self.colony, 1951)
+    self.assertEqual(self.found(), [deep, country])
+
+  def test_fine_as_it_is_and_the_page(self):
+    event = self.at(self.town, 1948, 3, 1, kind='marriage')
+    rows = {name: count for name, _label, count, _bar in blocks.loose_ends(self.request(self.editor))}
+    self.assertEqual(rows.get('colonial-place-names'), 1)
+    self.client.force_login(self.editor)
+    page = self.client.get('/dashboard/loose-ends/colonial-place-names/').content.decode()
+    self.assertIn('Soerabaja', page)
+    from django.contrib.contenttypes.models import ContentType
+    from dashboard.models import LooseEndDismissal
+    LooseEndDismissal.objects.create(name='colonial-place-names', content_type=ContentType.objects.get_for_model(Event), object_id=event.pk, user=self.editor)
+    self.assertEqual(self.found(), [])
+
+  @override_settings(COLONIAL_PLACE_NAMES={})
+  def test_without_a_rule(self):
+    self.at(self.town, 1950)
+    self.assertEqual(self.found(), [])
+
+
 class NoTranscriptTests(DashboardTestCase):
   """Scanned documents without a transcript - images, not PDFs (yet)."""
 

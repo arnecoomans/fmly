@@ -121,6 +121,7 @@ LOOSE_ENDS = {
   'no-transcript': _("documents without a transcript"),
   'no-source': _("published documents without a source"),
   'old-site-sources': _("sources on the old site"),
+  'colonial-place-names': _("colonial place names after independence"),
   'low-resolution': _("images in low resolution"),
   'lone-places': _("places on their own (no parent, nothing under them)"),
 }
@@ -262,6 +263,60 @@ def old_site_item(content, request):
   return Content.objects.visible_to(request).filter(pk=int(match.group(1))).first()
 
 
+def latest_date(event):
+  """The latest day an event's date may mean - for "could it be after a
+  cut-off?". A year alone: its last day; a month: its last day; before a
+  year (or month): the day before it. Circa and after: as the date given -
+  "after 1945" is from 1945 on, "after 1930" isn't asked about. None
+  without a year."""
+  import calendar
+  if not event.year:
+    return None
+  if event.date_qualifier == 'before':
+    first = date(event.year, event.month or 1, 1)
+    return first - timedelta(days=1)
+  if event.month and event.day:
+    return date(event.year, event.month, min(event.day, calendar.monthrange(event.year, event.month)[1]))
+  if event.month:
+    return date(event.year, event.month, calendar.monthrange(event.year, event.month)[1])
+  return date(event.year, 12, 31)
+
+
+def colonial_place_events(events):
+  """Events that may be after a colonial country stopped being one, with a
+  place in it (issue #516): settings.COLONIAL_PLACE_NAMES maps a top-level
+  place's name to the day its name no longer applied - Nederlands Indië
+  from the proclamation, 17 August 1945. A place in the archive's voice,
+  not the person's: their stance stays in the sources. A date that could
+  be either side counts (a bare 1945): a loose end only asks to check."""
+  from django.conf import settings
+  from places.models import Place
+  rules = {name: date.fromisoformat(day) for name, day in getattr(settings, 'COLONIAL_PLACE_NAMES', {}).items()}
+  if not rules:
+    return events.none()
+  places = {place.pk: place for place in Place.objects.only('pk', 'name', 'parent_id')}
+
+  def top(place):
+    seen = set()
+    while place.parent_id and place.parent_id in places and place.pk not in seen:
+      seen.add(place.pk)
+      place = places[place.parent_id]
+    return place
+
+  cutoff = {pk: rules[top(place).name] for pk, place in places.items() if top(place).name in rules}
+  if not cutoff:
+    return events.none()
+  candidates = (
+    events.filter(places__in=cutoff, year__gte=min(day.year for day in cutoff.values()))
+    .distinct().prefetch_related('places')
+  )
+  found = [
+    event.pk for event in candidates
+    if any(place.pk in cutoff and latest_date(event) >= cutoff[place.pk] for place in event.places.all())
+  ]
+  return events.filter(pk__in=found).order_by('year', 'month', 'day', 'pk')
+
+
 def _loose_end_queryset(name, request):
   """Each loose end's own rule, before dismissals."""
   from content.models import Content
@@ -335,6 +390,11 @@ def _loose_end_queryset(name, request):
       published_documents(request).filter(source__regex=r'^\s*$')
       .select_related('document_detail').order_by('-date_created', '-pk')
     )
+  if name == 'colonial-place-names':
+    # A colonial name used for a time it no longer applied (issue #516):
+    # fix it on the event's page - the place under the later country - or
+    # "fine as it is" for a deliberate exception. Oldest first.
+    return colonial_place_events(events)
   if name == 'old-site-sources':
     # A source on the old site's domain that isn't a page here (old_site_path):
     # gone since this site took the domain over - where did it really come

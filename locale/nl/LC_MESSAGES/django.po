@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FMLY\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 11:59+0100\n"
+"POT-Creation-Date: 2026-12-19 15:24+0100\n"
 "PO-Revision-Date: 2026-10-31 12:00+0100\n"
 "Last-Translator: Arne Coomans\n"
 "Language-Team: Dutch\n"
@@ -2282,10 +2282,14 @@ msgid "sources on the old site"
 msgstr "bronnen op de oude site"
 
 #: dashboard/blocks.py:124
+msgid "colonial place names after independence"
+msgstr "koloniale plaatsnamen na de onafhankelijkheid"
+
+#: dashboard/blocks.py:125
 msgid "images in low resolution"
 msgstr "afbeeldingen in lage resolutie"
 
-#: dashboard/blocks.py:125
+#: dashboard/blocks.py:126
 msgid "places on their own (no parent, nothing under them)"
 msgstr "losse plaatsen (nergens onder, niets eronder)"
 
@@ -3665,7 +3669,7 @@ msgstr "aanstellingen"
 msgid "discharges"
 msgstr "ontslagen"
 
-#: fmly/settings.py:255
+#: fmly/settings.py:259
 msgid "Who are you - how are you related to the family, or who told you about this site?"
 msgstr "Wie ben je - hoe hoor je bij de familie, of wie heeft je over deze site verteld?"
 
