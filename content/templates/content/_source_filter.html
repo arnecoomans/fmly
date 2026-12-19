@@ -2,7 +2,7 @@
 {% if filter %}
   <p class="added-filter source-filter">
     <span class="added-filter__chip source-filter__chip"><i class="bi bi-box-arrow-in-down-right" aria-hidden="true"></i> {% translate "from" %}
-      {% if filter.is_url %}<a class="source-filter__source" href="{{ filter.source }}" rel="noopener noreferrer" target="_blank">{{ filter.source|truncatechars:70 }}</a>{% else %}<span class="source-filter__source">{{ filter.source|truncatechars:70 }}</span>{% endif %}
+      {% if filter.is_url %}<a class="source-filter__source" href="{{ filter.source }}" rel="noopener noreferrer" target="_blank" title="{{ filter.source }}">{{ filter.name }}</a>{% else %}<span class="source-filter__source">{{ filter.source|truncatechars:70 }}</span>{% endif %}
       <a class="added-filter__clear" href="{{ filter.clear_url }}" title="{% translate 'show all'|capfirst %}" aria-label="{% translate 'show all'|capfirst %}"><i class="bi bi-x-lg"></i></a>
     </span>
   </p>

@@ -313,3 +313,11 @@ def source_fields(context):
   request = context.get('request')
   found = read(request) if request else None
   return {'params': found['params'] if found else []}
+
+
+@register.filter
+def source_name(source):
+  """{{ content.source|source_name }} - a web address as its site's name
+  (Delpher), other text as it is (content/sources.py)."""
+  from content.sources import source_name as name
+  return name(source)

@@ -2,7 +2,8 @@ from django.contrib.auth import get_user_model
 from django.test import RequestFactory
 
 from content.models import Content
-from content.sources import same_source, source_url
+from cmnsd.edit.mode import SESSION_KEY
+from content.sources import same_source, source_name, source_url
 
 from .test_models import ContentTestCase
 
@@ -70,3 +71,45 @@ class SameSourceTests(ContentTestCase):
     self.item('Eerste'), self.item('Andere', source='Brief van oom')
     data = self.client.get('/api/content/', {'source': PAGE}).json()
     self.assertEqual(data['count'], 1)
+
+
+class SourceNameTests(ContentTestCase):
+  """A web address read as the name of its site outside edit mode (issue
+  #511) - a list by hand, the host itself when it isn't on it."""
+
+  DELPHER = 'https://www.delpher.nl/nl/kranten/view?query=x&identifier=ddd:1'
+
+  def test_names(self):
+    self.assertEqual(source_name(self.DELPHER), 'Delpher')
+    self.assertEqual(source_name('https://geheugen.delpher.nl/x'), 'Delpher')                 # a subdomain finds its parent
+    self.assertEqual(source_name('https://stadsarchief.rotterdam.nl/personen'), 'Stadsarchief Rotterdam')
+    self.assertEqual(source_name('http://WWW.Nationaalarchief.NL/x'), 'Nationaal Archief')
+    self.assertEqual(source_name('https://www.example.com/page'), 'example.com')             # not on the list: the host
+    self.assertEqual(source_name('Brief van oom'), 'Brief van oom')                         # text as it is
+    self.assertEqual(source_name(''), '')
+
+  def item(self, source):
+    self.user.is_superuser = True
+    self.user.save()
+    self.client.force_login(self.user)
+    return self.make(name='Krantenbericht', kind=Content.Kind.DOCUMENT, status='p', visibility='c', source=source)
+
+  def test_on_the_item_page(self):
+    item = self.item(self.DELPHER)
+    page = self.client.get(item.get_absolute_url()).content.decode().replace('&amp;', '&')
+    self.assertRegex(page, r'content-detail__source[^>]*><a[^>]*>Delpher</a>')
+    self.assertIn(f'title={self.DELPHER}', page.replace('"', ''))                           # the address on hover
+
+  def test_the_address_in_edit_mode(self):
+    item = self.item(self.DELPHER)
+    session = self.client.session
+    session[SESSION_KEY] = True
+    session.save()
+    page = self.client.get(item.get_absolute_url()).content.decode().replace('&amp;', '&')
+    self.assertNotRegex(page, r'>Delpher</a>')
+    self.assertIn('www.delpher.nl/nl/kranten/view', page)
+
+  def test_the_chip_on_the_list(self):
+    self.item(self.DELPHER)
+    page = self.client.get(source_url(self.DELPHER)).content.decode()
+    self.assertRegex(page, r'source-filter__source[^>]*>Delpher<')

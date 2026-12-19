@@ -1,8 +1,10 @@
 {% comment %}
-  Where the item came from (Content.source) - a link when it's a URL. A
+  Where the item came from (Content.source) - a link when it's a URL, read
+  as its site's name outside edit mode (Delpher; the address on hover);
+  in edit mode the address itself (content/sources.py, issue #511). A
   wide field row; an editable block (form: ContentSourceForm), shown even
   when empty in edit mode. With a link to the other items from exactly the
   same source (content/sources.py, issue #510).
 {% endcomment %}{% load content_tags %}
 <dt>{% translate "source"|capfirst %}</dt>
-<dd class="content-detail__source">{% if content.source %}{% if content.source|slice:":4" == "http" %}<a href="{{ content.source }}" rel="noopener noreferrer" target="_blank">{{ content.source|truncatechars:80 }}</a>{% else %}{{ content.source }}{% endif %}{% same_source content as more %}{% if more %} <a class="content-detail__same-source" href="{{ more.url }}">{% blocktranslate count counter=more.count %}{{ counter }} more from this source{% plural %}{{ counter }} more from this source{% endblocktranslate %}</a>{% endif %}{% else %}<span class="edit-block__empty">{% translate "unknown" %}</span>{% endif %}</dd>
+<dd class="content-detail__source">{% if content.source %}{% if content.source|slice:":4" == "http" %}<a href="{{ content.source }}" rel="noopener noreferrer" target="_blank"{% if not edit_mode %} title="{{ content.source }}"{% endif %}>{% if edit_mode %}{{ content.source|truncatechars:80 }}{% else %}{{ content.source|source_name }}{% endif %}</a>{% else %}{{ content.source }}{% endif %}{% same_source content as more %}{% if more %} <a class="content-detail__same-source" href="{{ more.url }}">{% blocktranslate count counter=more.count %}{{ counter }} more from this source{% plural %}{{ counter }} more from this source{% endblocktranslate %}</a>{% endif %}{% else %}<span class="edit-block__empty">{% translate "unknown" %}</span>{% endif %}</dd>

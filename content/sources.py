@@ -7,8 +7,72 @@ cmnsd's exact filter on a stored field (@api_model(filter_fields=[...,
 addresses are the same page: the same text, the same place it came from.
 """
 
+from urllib.parse import urlencode, urlsplit
+
 from django.urls import reverse
-from urllib.parse import urlencode
+
+# A web address as the name of its site (issue #511): www.delpher.nl/... reads
+# "Delpher". By hand, not by rule: archive names are compound words a rule
+# can't split ("Nationaalarchief"). A host not here shows as itself
+# (example.com) - never wrong, just less polished: add a line when one
+# bothers. A subdomain finds its parent (geheugen.delpher.nl -> Delpher).
+SOURCE_NAMES = {
+  'delpher.nl': 'Delpher',
+  'cbgverzamelingen.nl': 'CBG Verzamelingen',
+  'cbgfamiliewapens.nl': 'CBG Familiewapens',
+  'nationaalarchief.nl': 'Nationaal Archief',
+  'hetutrechtsarchief.nl': 'Het Utrechts Archief',
+  'haagsgemeentearchief.nl': 'Haags Gemeentearchief',
+  'stadsarchief.rotterdam.nl': 'Stadsarchief Rotterdam',
+  'archief.amsterdam': 'Stadsarchief Amsterdam',
+  'stadsarchiefdelft.nl': 'Stadsarchief Delft',
+  'geldersarchief.nl': 'Gelders Archief',
+  'noord-hollandsarchief.nl': 'Noord-Hollands Archief',
+  'erfgoedleiden.nl': 'Erfgoed Leiden',
+  'historischcentrumlimburg.nl': 'Historisch Centrum Limburg',
+  'bhic.nl': 'BHIC',
+  'studiezaal.nijmegen.nl': 'Regionaal Archief Nijmegen',
+  'openarchieven.nl': 'Open Archieven',
+  'openarch.nl': 'Open Archieven',
+  'allefriezen.nl': 'AlleFriezen',
+  'allegroningers.nl': 'AlleGroningers',
+  'krantenbankzeeland.nl': 'Krantenbank Zeeland',
+  'greetsgenealogie.nl': 'Greets Genealogie',
+  'geneanet.org': 'Geneanet',
+  'myheritage.nl': 'MyHeritage',
+  'myheritage.com': 'MyHeritage',
+  'familysearch.org': 'FamilySearch',
+  'books.google.nl': 'Google Books',
+  'books.google.com': 'Google Books',
+  'wikipedia.org': 'Wikipedia',
+  'wikimedia.org': 'Wikimedia Commons',
+  'staatsbibliothek-berlin.de': 'Staatsbibliothek zu Berlin',
+  'digitalcollections.universiteitleiden.nl': 'Universiteit Leiden',
+  'dbnl.org': 'DBNL',
+  'npostart.nl': 'NPO Start',
+  'facebook.com': 'Facebook',
+}
+
+
+def is_url(source):
+  return (source or '').strip().lower().startswith(('http://', 'https://'))
+
+
+def source_name(source):
+  """How a source reads outside edit mode: a web address as its site's name
+  (SOURCE_NAMES), else its host without www.; any other text as it is."""
+  source = (source or '').strip()
+  if not is_url(source):
+    return source
+  host = (urlsplit(source).hostname or '').removeprefix('www.')
+  if not host:
+    return source
+  parts = host.split('.')
+  for i in range(len(parts) - 1):
+    name = SOURCE_NAMES.get('.'.join(parts[i:]))
+    if name:
+      return name
+  return host
 
 
 def same_source(content, request):
@@ -39,7 +103,8 @@ def source_filter(request):
   rest.pop('source', None)
   return {
     'source': source,
-    'is_url': source.lower().startswith(('http://', 'https://')),
+    'is_url': is_url(source),
+    'name': source_name(source),
     'clear_url': f'?{rest.urlencode()}' if rest else request.path,
     'params': [('source', request.GET['source'])],
   }

@@ -26,6 +26,7 @@
 - **Published documents without a source** - a loose end: newspaper clippings, advertisements and publication excerpts with an empty *source* - which paper, which date, a Delpher link, which book - newest first, with their type and a bar of how many have one; *fine as it is* where there's none to give
 - **Sources on the old site** - a loose end: items whose source links to a page of the old site, gone since this site took over its domain. Each names the item the old page was about, when it's in the archive - mostly the original of a coloured copy (#509)
 - **More from this source** - on an item, *n more from this source* when other items have exactly the same source; it opens the photos & documents list narrowed to it, with the source as a chip above (#510)
+- **A source reads as its site** - a web address shows as the name of its site (*Delpher*, *CBG Verzamelingen*, *Stadsarchief Rotterdam*), the address on hover and in edit mode; a site not on the list shows its address without www. (#511)
 
 ### Fixes
 - **An email address registered twice** - registering with an address that already had an account made a second account. Now there's no second account: the address is told it has one - username, signing in, a new password, or that it's still waiting for approval - at most once an hour, and the visitor gets the usual answer, so the form doesn't reveal who has an account. *Profile* refuses an address another account uses (cmnsd)
