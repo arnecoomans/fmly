@@ -62,6 +62,11 @@ class StarSignTests(TestCase):
     Event.objects.filter(pk=self.birth.pk).update(date_qualifier='exact', day=None)   # a month alone
     self.assertNotIn('person-star-sign', self.page())
 
+  def test_not_before_the_calendar_switch(self):
+    self.superstitious()
+    Event.objects.filter(pk=self.birth.pk).update(year=1650)
+    self.assertNotIn('person-star-sign', self.page())
+
   def test_set_in_preferences(self):
     self.client.post('/preferences/', {'language': '', 'superstitious': 'on'})
     self.assertTrue(Preferences.objects.get(user=self.user).superstitious)

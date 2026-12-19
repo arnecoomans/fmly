@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FMLY\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 15:42+0100\n"
+"POT-Creation-Date: 2026-12-19 19:22+0100\n"
 "PO-Revision-Date: 2026-10-31 12:00+0100\n"
 "Last-Translator: Arne Coomans\n"
 "Language-Team: Dutch\n"
@@ -228,7 +228,7 @@ msgid "Chinese"
 msgstr "Chinees"
 
 #: content/languages.py:21 content/models/details.py:16
-#: content/models/details.py:38 events/models.py:55
+#: content/models/details.py:38 events/models.py:57
 #: events/views/EventListView.py:26 people/models/Person.py:35
 #: people/models/PersonRelations.py:9
 msgid "other"
@@ -401,7 +401,7 @@ msgstr "groep"
 msgid "candid"
 msgstr "spontaan"
 
-#: content/models/details.py:15 events/models.py:54
+#: content/models/details.py:15 events/models.py:56
 #: events/views/EventListView.py:15
 msgid "historical"
 msgstr "historisch"
@@ -3461,78 +3461,82 @@ msgstr "Je mag hun familie niet wijzigen."
 msgid "%(name)s wasn't linked as a partner: %(reason)s"
 msgstr "%(name)s is niet als partner gekoppeld: %(reason)s"
 
-#: events/models.py:35 events/models.py:333
+#: events/models.py:37 events/models.py:345
 #: people/templates/person/blocks/birth.html:18
 msgid "birth"
 msgstr "geboorte"
 
-#: events/models.py:36 events/models.py:333
+#: events/models.py:38 events/models.py:345
 #: people/templates/person/blocks/death.html:20
 msgid "death"
 msgstr "overlijden"
 
-#: events/models.py:39
+#: events/models.py:41
 msgid "engagement"
 msgstr "verloving"
 
-#: events/models.py:40
+#: events/models.py:42
 msgid "marriage"
 msgstr "huwelijk"
 
-#: events/models.py:41
+#: events/models.py:43
 msgid "divorce"
 msgstr "scheiding"
 
-#: events/models.py:42
+#: events/models.py:44
 msgid "migration"
 msgstr "migratie"
 
-#: events/models.py:47
+#: events/models.py:49
 msgid "residence"
 msgstr "woonplaats"
 
-#: events/models.py:52
+#: events/models.py:54
 msgid "appointment"
 msgstr "aanstelling"
 
-#: events/models.py:53
+#: events/models.py:55
 msgid "discharge"
 msgstr "ontslag"
 
-#: events/models.py:103
+#: events/models.py:105
 msgid "Events this one is background for: what made them possible, or explains them"
 msgstr "Gebeurtenissen waar deze de achtergrond van is: wat ze mogelijk maakte, of verklaart"
 
-#: events/models.py:147
+#: events/models.py:149
 msgid "An event can't be background for itself."
 msgstr "Een gebeurtenis kan geen achtergrond van zichzelf zijn."
 
-#: events/models.py:149
+#: events/models.py:151
 msgid "Background is for the people in an event - add them first."
 msgstr "Achtergrond is voor de personen bij een gebeurtenis - voeg die eerst toe."
 
-#: events/models.py:284
+#: events/models.py:286
 msgid "That page isn't part of this item."
 msgstr "Die pagina hoort niet bij dit stuk."
 
-#: events/models.py:289
+#: events/models.py:291
 #, python-format
 msgid "Documented by “%(item)s” now."
 msgstr "Nu bewezen door “%(item)s”."
 
-#: events/models.py:300
+#: events/models.py:302
 msgid "Say what it was - required for kind 'other'."
 msgstr "Zeg wat het was - verplicht bij de soort 'anders'."
 
-#: events/models.py:335
+#: events/models.py:347
 #, python-format
 msgid "A %(kind)s is one person's - make one for each (twins too)."
 msgstr "Een %(kind)s hoort bij één persoon - maak er een per persoon (ook bij een tweeling)."
 
-#: events/models.py:341
+#: events/models.py:353
 #, python-format
 msgid "%(name)s already has a %(kind)s - change that one, or delete it first."
 msgstr "%(name)s heeft al een %(kind)s - wijzig die, of verwijder die eerst."
+
+#: events/templates/event/_date.html:6
+msgid "Before 12 May 1701 the Dutch provinces switched from the Julian to the Gregorian calendar at different times: this day may be ten or eleven days off, and its weekday is unknown."
+msgstr "Tot 12 mei 1701 stapten de Nederlandse gewesten op verschillende momenten over van de juliaanse op de gregoriaanse kalender: deze dag kan tien of elf dagen verschoven zijn, en de weekdag is onbekend."
 
 #: events/templates/event/_event.html:31
 msgid "you came here through this event"
@@ -3692,7 +3696,7 @@ msgstr "aanstellingen"
 msgid "discharges"
 msgstr "ontslagen"
 
-#: fmly/settings.py:256
+#: fmly/settings.py:260
 msgid "Who are you - how are you related to the family, or who told you about this site?"
 msgstr "Wie ben je - hoe hoor je bij de familie, of wie heeft je over deze site verteld?"
 

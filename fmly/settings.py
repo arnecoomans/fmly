@@ -228,6 +228,10 @@ SITE_NAME = env('SITE_NAME', default='A Family Archive')
 # applied: an event from then on with a place in it is a loose end
 # (dashboard, "colonial place names after independence", issue #516).
 COLONIAL_PLACE_NAMES = {'Nederlands Indië': '1945-08-17'}
+# The day the last Dutch provinces moved to the Gregorian calendar: a day
+# before it may be Julian or Gregorian, so no weekday, and an info icon
+# (Event.calendar_unsure, event/_date.html).
+GREGORIAN_SINCE = '1701-05-12'
 META_DESCRIPTION = env('META_DESCRIPTION', default='An archive of a family\'s history, memories, and stories.')
 # The archive's families: a pill each above the people list, to everyone
 # born or married with that name (people list ?family_name=, issue #504).

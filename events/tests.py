@@ -31,6 +31,27 @@ class DateQualifierTests(TestCase):
     self.assertIsNone(self.event(year=1943, month=1, day=6, date_qualifier='circa').calendar_date())
     self.assertIsNone(self.event(year=1943, month=1).calendar_date())
 
+  def test_no_weekday_before_the_calendar_switch(self):
+    before = self.event(year=1701, month=5, day=11)
+    self.assertTrue(before.calendar_unsure())
+    self.assertIsNone(before.calendar_date())
+    since = self.event(year=1701, month=5, day=12)
+    self.assertFalse(since.calendar_unsure())
+    self.assertIsNotNone(since.calendar_date())
+    # Without a day there's no day to be off.
+    self.assertFalse(self.event(year=1650, month=3).calendar_unsure())
+    self.assertFalse(self.event(year=1650).calendar_unsure())
+
+  def test_date_shows_an_info_icon_instead_of_a_weekday(self):
+    from django.template.loader import render_to_string
+    old = render_to_string('event/_date.html', {'event': self.event(year=1650, month=3, day=4)})
+    self.assertIn('bi-info-circle', old)
+    self.assertIn('4 Mar 1650', old)
+    self.assertNotIn('Friday', old)
+    new = render_to_string('event/_date.html', {'event': self.event(year=1968, month=7, day=5)})
+    self.assertIn('Friday 5 Jul 1968', ' '.join(new.split()))
+    self.assertNotIn('bi-info-circle', new)
+
   def test_person_page_shows_year_only_and_qualified_birth(self):
     user = get_user_model().objects.create(username='viewer')
     person = Person.objects.create(given_name='Pieter', user=user, status='p', visibility='p')

@@ -9,6 +9,7 @@
 - cmnsd: **range filters** on a list - `?<field>__gte=` (`__gt`, `__lt`, `__lte`) on a date, timestamp, time or number field, and `@api_model(filter_fields=[...])` for a field that may be filtered on without being readable through the API. Items, people and events allow `date_created`
 
 ### New
+- **No weekday before 12 May 1701** - until then the Dutch provinces switched from the Julian to the Gregorian calendar one by one, so an older day can't be pinned to a calendar: event, birth and death dates show no weekday but an info icon saying why, and a person born then gets no star sign. The cut-off is a setting (`GREGORIAN_SINCE`)
 - **A new event stands out** - after *add an event* on a person's page, the page comes back with the new event highlighted and scrolled into view, instead of a plain reload. cmnsd: `data-cmnsd-create-via` on a create button (dialog.js, via.js) (#520)
 - **Source names in housekeeping** - read-only: the sites a web-address source reads as, how many items use each, and the hosts without a name, most used first - candidates to add (#513)
 - **Colonial place names after independence** - a loose end: events from 17 August 1945 with a place under *Nederlands Indië*, to move to the place under Indonesia - or *fine as it is*. A date that could be either side is listed too (#516)

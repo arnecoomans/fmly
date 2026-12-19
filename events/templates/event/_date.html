@@ -1,0 +1,6 @@
+{% load content_tags %}{% comment %}
+  An event's date with its weekday - "Tuesday 5 Jul 1968" - for the date
+  rows (event date block, person birth and death). Before the calendar
+  switch (Event.calendar_unsure, settings.GREGORIAN_SINCE) no weekday, but an
+  info icon saying why. Renders nothing extra for partial dates.
+{% endcomment %}{% if event.calendar_date %}{{ event.calendar_date|date:"l"|capfirst }} {% endif %}{{ event|partial_date }}{% if event.calendar_unsure %} <i class="bi bi-info-circle" data-bs-toggle="tooltip" data-bs-placement="top" title="{% translate "Before 12 May 1701 the Dutch provinces switched from the Julian to the Gregorian calendar at different times: this day may be ten or eleven days off, and its weekday is unknown." %}"></i>{% endif %}

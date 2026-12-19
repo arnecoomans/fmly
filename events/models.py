@@ -8,6 +8,8 @@ from django.utils.translation import gettext_lazy as _
 
 from datetime import date
 
+from django.conf import settings
+
 from cmnsd.models.access import filter_accessible
 from cmnsd.models.search import contains
 from cmnsd.models import MentionableSourceMixin
@@ -308,11 +310,21 @@ class Event(MentionableSourceMixin, TimestampMixin, TokenMixin, StatusMixin, Own
     """Return a datetime.date object for this event's year/month/day, or None
     if any of those are missing - or the date isn't exact: a weekday for
     "ca. 6-1-1943" would claim a precision nobody has. Useful for calendar
-    display."""
+    display. None too before the calendar switch (calendar_unsure)."""
     if self.year and self.month and self.day and self.is_exact_date():
       partial_date = date(self.year, self.month, self.day)
-      return partial_date
+      if not self.calendar_unsure():
+        return partial_date
     return None
+
+  def calendar_unsure(self):
+    """True for a date with a day before settings.GREGORIAN_SINCE: the Dutch
+    provinces moved from the Julian to the Gregorian calendar one by one
+    (1582-1701), so which calendar a day was written in can't be told - the
+    day may be ten or eleven days off, and the weekday is unknown."""
+    if not (self.year and self.month and self.day):
+      return False
+    return date(self.year, self.month, self.day) < date.fromisoformat(settings.GREGORIAN_SINCE)
 
 
 # A birth and a death are one person's, and a person has one of each - every

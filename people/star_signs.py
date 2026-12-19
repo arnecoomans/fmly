@@ -36,8 +36,10 @@ def star_sign(month, day):
 
 def person_star_sign(person):
   """Their sign - only from an exact birth date with day and month: a date
-  that's ca., before or after, or a year alone, can't tell."""
+  that's ca., before or after, or a year alone, can't tell. Nor can a day
+  before the calendar switch (Event.calendar_unsure): ten or eleven days off
+  moves the sign for about one date in three."""
   birth = person.birth
-  if not (birth and birth.month and birth.day and birth.is_exact_date()):
+  if not (birth and birth.month and birth.day and birth.is_exact_date()) or birth.calendar_unsure():
     return None
   return star_sign(birth.month, birth.day)
