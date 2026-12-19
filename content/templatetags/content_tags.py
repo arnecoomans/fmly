@@ -283,3 +283,33 @@ def frames_choice(request):
   people come to see - the switch itself is always there, to be found."""
   from cmnsd.ui.state import get_sort
   return get_sort(request, 'content.frames', 'none', ('all', 'none'))
+
+
+@register.simple_tag(takes_context=True)
+def same_source(context, content):
+  """{% same_source content as more %} - {'count', 'url'} for the other items
+  with exactly its source (content/sources.py), or None when there are none."""
+  from content.sources import same_source as others, source_url
+  request = context.get('request')
+  items = others(content, request) if request else None
+  count = items.count() if items is not None else 0
+  return {'count': count, 'url': source_url(content.source)} if count else None
+
+
+@register.inclusion_tag('content/_source_filter.html', takes_context=True)
+def source_filter(context):
+  """{% source_filter %} - on the content list narrowed to a source: the
+  source, and x for the whole list."""
+  from content.sources import source_filter as read
+  request = context.get('request')
+  return {'filter': read(request) if request else None}
+
+
+@register.inclusion_tag('core/_added_fields.html', takes_context=True)
+def source_fields(context):
+  """{% source_fields %} - inside the list's search form: the source as a
+  hidden field, so a search (live too) stays within it."""
+  from content.sources import source_filter as read
+  request = context.get('request')
+  found = read(request) if request else None
+  return {'params': found['params'] if found else []}

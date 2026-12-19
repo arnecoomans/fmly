@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FMLY\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 10:17+0100\n"
+"POT-Creation-Date: 2026-12-19 10:22+0100\n"
 "PO-Revision-Date: 2026-10-31 12:00+0100\n"
 "Last-Translator: Arne Coomans\n"
 "Language-Team: Dutch\n"
@@ -84,7 +84,7 @@ msgstr "maand"
 msgid "year"
 msgstr "jaar"
 
-#: content/forms.py:61 content/templates/content/blocks/source.html:6
+#: content/forms.py:61 content/templates/content/blocks/source.html:7
 msgid "source"
 msgstr "bron"
 
@@ -237,7 +237,7 @@ msgstr "anders"
 #: content/models/Content.py:87 content/templates/content/blocks/date.html:10
 #: content/templates/content/blocks/isbn.html:6
 #: content/templates/content/blocks/publication.html:7
-#: content/templates/content/blocks/source.html:7 events/forms.py:156
+#: content/templates/content/blocks/source.html:8 events/forms.py:156
 #: events/templates/event/blocks/date.html:7
 #: notes/templates/note/blocks/date.html:8 people/forms.py:62
 #: people/models/Person.py:36 people/ordering.py:84
@@ -741,6 +741,17 @@ msgstr "geen rol"
 msgid "suggested"
 msgstr "voorgesteld"
 
+#: content/templates/content/_source_filter.html:5
+#: people/templates/person/forms/portrait.html:43
+msgid "from"
+msgstr "van"
+
+#: content/templates/content/_source_filter.html:7
+#: core/templates/core/_added_filter.html:6
+#: people/templates/people/person_list.html:48
+msgid "show all"
+msgstr "alles tonen"
+
 #: content/templates/content/_transcript_badge.html:9
 #, python-format
 msgid "transcribed on %(counter)s page"
@@ -921,6 +932,13 @@ msgstr "datum"
 #: places/templates/place/blocks/description.html:9
 msgid "No description yet."
 msgstr "Nog geen beschrijving."
+
+#: content/templates/content/blocks/source.html:8
+#, python-format
+msgid "%(counter)s more from this source"
+msgid_plural "%(counter)s more from this source"
+msgstr[0] "nog %(counter)s uit deze bron"
+msgstr[1] "nog %(counter)s uit deze bron"
 
 #: content/templates/content/blocks/thumbnail.html:7
 #: content/templates/content/content_detail.html:250
@@ -2002,11 +2020,6 @@ msgstr "opmerking plaatsen"
 #, python-format
 msgid "added %(period)s"
 msgstr "toegevoegd %(period)s"
-
-#: core/templates/core/_added_filter.html:6
-#: people/templates/people/person_list.html:48
-msgid "show all"
-msgstr "alles tonen"
 
 #: core/templates/favorite/_badge.html:6
 #, python-format
@@ -4328,10 +4341,6 @@ msgstr "overlijden toevoegen"
 #: people/templates/person/forms/portrait.html:49
 msgid "whole photo"
 msgstr "hele foto"
-
-#: people/templates/person/forms/portrait.html:43
-msgid "from"
-msgstr "van"
 
 #: people/templates/person/forms/portrait.html:51
 msgid "Drag or scroll to move, pinch or Ctrl + scroll to zoom. The square is the portrait; the circle shows the avatar."

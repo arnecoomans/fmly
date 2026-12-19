@@ -2233,3 +2233,6 @@ a.mention:hover { text-decoration-color: currentColor; }
   width: 22px; height: 22px; border-radius: 50%; color: var(--color-ink-2); text-decoration: none;
 }
 .added-filter__clear:hover { background: var(--color-surface); color: var(--color-ink); }
+/* The content list narrowed to a source (issue #510) - the added chip's shape; a long source is cut off. */
+.source-filter__chip { max-width: 100%; }
+.source-filter__source { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; color: inherit; }

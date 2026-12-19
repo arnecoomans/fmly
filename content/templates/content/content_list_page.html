@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% load added %}
+{% load added %}{% load content_tags %}
 
 {% block title %}{% translate "photos & documents"|capfirst %}{% endblock %}
 
@@ -24,9 +24,11 @@
              placeholder="{% translate 'search by name or description'|capfirst %}"
              aria-label="{% translate 'search by name or description'|capfirst %}" autocomplete="off">
       {% added_fields %}
+      {% source_fields %}
     </form>
   </header>
   {% added_filter %}
+  {% source_filter %}
   <div id="content-list-results">
     {% include 'content/content_list.html' %}
   </div>

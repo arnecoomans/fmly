@@ -140,6 +140,8 @@ a.content-kind-pill:focus-visible { text-decoration: underline; }
 }
 .content-detail__fields dd { margin: 2px 0 0; font-size: var(--text-sm); }
 .content-detail__source { overflow-wrap: anywhere; }
+/* The other items from exactly this source (issue #510) - under it. */
+.content-detail__same-source { display: block; margin-top: var(--space-1); font-size: var(--text-sm); overflow-wrap: normal; }
 
 .content-detail__header-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
 .content-detail__original {
