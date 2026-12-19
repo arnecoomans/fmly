@@ -43,13 +43,14 @@ class EventListView(TemplateView):
     if kind not in dict(KINDS):
       kind = 'historical'
     visible = filter_accessible(Event.objects.all(), self.request)
-    # ?date_created__gte=&date_created__lt=: added in a period (core/added.py,
+    # ?date_created__gte=&date_created__lt=: added in a period (core/filters/added.py,
     # from the archive over the years) - cmnsd's own range filter.
     from cmnsd.api.filtering import filter_queryset
     from cmnsd.api.registry import API_REGISTRY
-    from core.added import FROM, UNTIL, added_filter
+    from core.filters.added import FROM, UNTIL, added_filter
+    from core.filters.added_by import PARAM as ADDED_BY, added_by_filter
     period = QueryDict(mutable=True)
-    for key in (FROM, UNTIL):
+    for key in (FROM, UNTIL, ADDED_BY):   # and who added them (issue #512)
       if self.request.GET.get(key):
         period[key] = self.request.GET[key]
     visible, _query, _errors = filter_queryset(Event, API_REGISTRY[Event], visible, period)
@@ -87,6 +88,6 @@ class EventListView(TemplateView):
       'decades': sorted(decades.items()),
       'undated': undated,
       'total': len(events),
-      'added_params': added['params'] if added else [],
+      'added_params': (added['params'] if added else []) + (added_by_filter(self.request) or {}).get('params', []),
     })
     return context

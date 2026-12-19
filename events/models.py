@@ -176,6 +176,13 @@ class Event(MentionableSourceMixin, TimestampMixin, TokenMixin, StatusMixin, Own
     Japan Nederlands Indië', 'Verhuizing naar Medan', 'Marriage'."""
     return (self.title[:1].upper() + self.title[1:]) or self.get_kind_display().capitalize()
 
+  @classmethod
+  def api_filter_q(cls, name, value, request=None):
+    """?added_by=<username> (cmnsd.api.filtering - the list, the API): what
+    that user added (core/filters/added_by.py, issue #512)."""
+    from core.filters.added_by import added_by_q
+    return added_by_q(name, value)
+
   def __str__(self):
     """Every person by name - for the admin and logs only. Anything a
     viewer sees uses display_for(user): an event names its people, and not

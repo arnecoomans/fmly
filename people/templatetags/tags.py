@@ -147,3 +147,12 @@ def star_sign(person, request):
   this viewer: a bare {{ person.get_star_sign }} would call it without a
   request (as relation_to_user)."""
   return person.get_star_sign(request)
+
+
+@register.simple_tag(takes_context=True)
+def person_contributions(context, person):
+  """{% person_contributions person as work %} - for someone who uses the
+  site: what they added (people/contributions.py, issue #512), or None."""
+  from people.contributions import contributions
+  request = context.get('request')
+  return contributions(person, request) if request else None

@@ -296,13 +296,18 @@ def same_source(context, content):
   return {'count': count, 'url': source_url(content.source)} if count else None
 
 
-@register.inclusion_tag('content/_source_filter.html', takes_context=True)
+@register.inclusion_tag('core/_filter_chip.html', takes_context=True)
 def source_filter(context):
-  """{% source_filter %} - on the content list narrowed to a source: the
-  source, and x for the whole list."""
+  """{% source_filter %} - on the content list narrowed to a source: "from
+  Delpher" - a link to the source when it's a URL - and x for the whole
+  list (core/filters)."""
+  from django.utils.translation import gettext as _
   from content.sources import source_filter as read
   request = context.get('request')
-  return {'filter': read(request) if request else None}
+  found = read(request) if request else None
+  if not found:
+    return {'chip': None}
+  return {'chip': found, 'icon': 'box-arrow-in-down-right', 'text': _("from %(source)s") % {'source': found['name']}, 'href': found['source'] if found['is_url'] else ''}
 
 
 @register.inclusion_tag('core/_added_fields.html', takes_context=True)

@@ -93,18 +93,11 @@ def source_url(source):
 
 
 def source_filter(request):
-  """For the list's chip: {'source', 'is_url', 'clear_url', 'params'} when
-  the address narrows it to a source, else None. As core/added.py's chip:
-  clear_url keeps the other parameters; params for the search form."""
+  """For the list's chip (core/filters chip()) when the address narrows it
+  to a source, else None - with the source itself and whether it's a URL,
+  for the chip's link."""
+  from core.filters import chip
   source = (request.GET.get('source') or '').strip()
   if not source:
     return None
-  rest = request.GET.copy()
-  rest.pop('source', None)
-  return {
-    'source': source,
-    'is_url': is_url(source),
-    'name': source_name(source),
-    'clear_url': f'?{rest.urlencode()}' if rest else request.path,
-    'params': [('source', request.GET['source'])],
-  }
+  return {**chip(request, ('source',), source_name(source)), 'source': source, 'is_url': is_url(source)}

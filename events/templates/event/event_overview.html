@@ -24,6 +24,7 @@
   </header>
 
   {% added_filter %}
+  {% added_by_filter %}
   <nav class="content-grid-pills events-page__kinds" aria-label="{% translate 'kind'|capfirst %}">
     {% for value, label, count in kinds %}
       {% if count or value == kind %}

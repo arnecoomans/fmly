@@ -175,7 +175,13 @@ class Person(MentionableSourceMixin, TimestampMixin, TokenMixin, SlugMixin, Stat
 
     ?order= (issue #507) is the list's order, not a filter: made in the
     list template (people/ordering.py). Q() - all - so the API doesn't
-    report it as unknown."""
+    report it as unknown.
+
+    ?added_by=<username>: who that user added (core/filters/added_by.py, #512)."""
+    from core.filters.added_by import added_by_q
+    added_by = added_by_q(name, value)
+    if added_by is not None:
+      return added_by
     if name == 'order':
       return models.Q()
     if name != 'family_name':

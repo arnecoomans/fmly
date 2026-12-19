@@ -40,13 +40,11 @@
     </nav>
   {% endif %}
   {% added_filter %}
+  {% added_by_filter %}
   {# A family name (issue #504): from a name on a person's page - × the list without it. #}
   {% if family_name %}
-    <p class="added-filter">
-      <span class="added-filter__chip"><i class="bi bi-people" aria-hidden="true"></i> {% blocktranslate with name=family_name %}named {{ name }}{% endblocktranslate %}
-        <a class="added-filter__clear" href="{{ family_name_clear }}" title="{% translate 'show all'|capfirst %}" aria-label="{% translate 'show all'|capfirst %}"><i class="bi bi-x-lg"></i></a>
-      </span>
-    </p>
+    {% blocktranslate asvar named with name=family_name %}named {{ name }}{% endblocktranslate %}
+    {% include 'core/_filter_chip.html' with chip=family_name_chip icon='people' text=named href='' %}
     {# Names that hold it - de Menthon Bake - each its own list; then the name searched everywhere. #}
     <p class="family-name-related">
       {% if related_names %}<span class="family-name-related__label">{% translate "also"|capfirst %}:</span>

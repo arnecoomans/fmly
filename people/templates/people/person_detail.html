@@ -13,6 +13,7 @@
 {% block content %}
 <div class="person-detail">
 
+  <div class="person-detail__side">
   <aside class="person-profile-card">
     {# The avatar: in edit mode a pencil opens the portrait dialog - choose the photo, crop it - when there's a portrait or a tagged image this viewer may see. #}
     {% if editing and person|portrait_choosable:request %}
@@ -79,6 +80,9 @@
       {% endif %}
     </dl>
   </aside>
+  {# Someone who uses the site (issue #512): what they added, for anyone signed in. #}
+  {% person_contributions person as work %}{% include 'person/_contributions.html' with work=work %}
+  </div>
 
   <!--- --- --- --- --- --- --- --- --- --- -->
   <div class="person-detail__main">

@@ -223,6 +223,13 @@ class Content(MentionableSourceMixin, TimestampMixin, TokenMixin, SlugMixin, Sta
     verbose_name = _("content")
     verbose_name_plural = _("content")
 
+  @classmethod
+  def api_filter_q(cls, name, value, request=None):
+    """?added_by=<username> (cmnsd.api.filtering - the list, the API): what
+    that user added (core/filters/added_by.py, issue #512)."""
+    from core.filters.added_by import added_by_q
+    return added_by_q(name, value)
+
   def __str__(self):
     return self.name or self.original_filename or self.token
 

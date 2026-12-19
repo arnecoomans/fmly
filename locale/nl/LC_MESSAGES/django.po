@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FMLY\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 10:22+0100\n"
+"POT-Creation-Date: 2026-12-19 10:38+0100\n"
 "PO-Revision-Date: 2026-10-31 12:00+0100\n"
 "Last-Translator: Arne Coomans\n"
 "Language-Team: Dutch\n"
@@ -84,7 +84,7 @@ msgstr "maand"
 msgid "year"
 msgstr "jaar"
 
-#: content/forms.py:61 content/templates/content/blocks/source.html:7
+#: content/forms.py:61 content/templates/content/blocks/source.html:9
 msgid "source"
 msgstr "bron"
 
@@ -116,7 +116,7 @@ msgid "Made by hand: a painting, drawing, miniature, silhouette, engraving."
 msgstr "Met de hand gemaakt: een schilderij, tekening, miniatuur, silhouet, gravure."
 
 #: content/forms.py:174 dashboard/templates/dashboard/loose_end.html:25
-#: events/forms.py:25 events/templates/event/event_overview.html:27
+#: events/forms.py:25 events/templates/event/event_overview.html:28
 #: notes/forms.py:73
 msgid "kind"
 msgstr "soort"
@@ -237,7 +237,7 @@ msgstr "anders"
 #: content/models/Content.py:87 content/templates/content/blocks/date.html:10
 #: content/templates/content/blocks/isbn.html:6
 #: content/templates/content/blocks/publication.html:7
-#: content/templates/content/blocks/source.html:8 events/forms.py:156
+#: content/templates/content/blocks/source.html:10 events/forms.py:156
 #: events/templates/event/blocks/date.html:7
 #: notes/templates/note/blocks/date.html:8 people/forms.py:62
 #: people/models/Person.py:36 people/ordering.py:84
@@ -289,37 +289,37 @@ msgstr "Waar dit vandaan komt: een persoon, archief of webadres"
 #: dashboard/housekeeping.py:302
 #: dashboard/templates/dashboard/loose_end.html:32
 #: notes/templates/note/_links.html:11
-#: people/templates/people/person_detail.html:118
+#: people/templates/people/person_detail.html:122
 #: places/templates/place/place_detail.html:68
 msgid "content"
 msgstr "stuk"
 
-#: content/models/Content.py:385 content/models/Portrait.py:59
+#: content/models/Content.py:392 content/models/Portrait.py:59
 msgid "Set all four crop values, or none."
 msgstr "Vul alle vier de uitsnedewaarden in, of geen."
 
-#: content/models/Content.py:388 content/models/Portrait.py:61
+#: content/models/Content.py:395 content/models/Portrait.py:61
 msgid "The crop must lie within the image."
 msgstr "De uitsnede moet binnen de afbeelding liggen."
 
-#: content/models/Content.py:391 content/parts.py:75
+#: content/models/Content.py:398 content/parts.py:75
 msgid "An item can't be a part of itself."
 msgstr "Een stuk kan geen deel van zichzelf zijn."
 
-#: content/models/Content.py:393
+#: content/models/Content.py:400
 msgid "That item is itself a part - choose its whole instead."
 msgstr "Dat stuk is zelf een deel - kies het geheel."
 
-#: content/models/Content.py:395
+#: content/models/Content.py:402
 msgid "This item has parts of its own, so it can't become a part."
 msgstr "Dit stuk heeft zelf delen, dus het kan geen deel worden."
 
-#: content/models/Content.py:405
+#: content/models/Content.py:412
 #, python-format
 msgid "%(item)s is itself a part - choose its whole instead."
 msgstr "%(item)s is zelf een deel - kies het geheel."
 
-#: content/models/Content.py:421 content/views/upload.py:81
+#: content/models/Content.py:428 content/views/upload.py:81
 msgid "That item wasn't found."
 msgstr "Dat stuk is niet gevonden."
 
@@ -385,7 +385,7 @@ msgstr "Dit stuk heeft al een origineel - voeg dit toe als vertaling."
 msgid "A transcript can't be empty."
 msgstr "Een transcriptie mag niet leeg zijn."
 
-#: content/models/details.py:12 people/templates/people/person_detail.html:19
+#: content/models/details.py:12 people/templates/people/person_detail.html:20
 msgid "portrait"
 msgstr "portret"
 
@@ -591,7 +591,7 @@ msgstr "bestand nog niet beschikbaar"
 #: content/templates/content/_content_grid.html:28 core/views.py:28
 #: dashboard/templates/dashboard/_growth_share.html:10
 #: dashboard/templates/dashboard/dashboard.html:172 dashboard/views.py:244
-#: events/views/EventListView.py:16 notes/templates/note/note_overview.html:24
+#: events/views/EventListView.py:16 notes/templates/note/note_overview.html:26
 #: people/views/PersonListView.py:38
 msgid "all"
 msgstr "alle"
@@ -740,17 +740,6 @@ msgstr "geen rol"
 #: people/templates/person/_relative_suggestions.html:10
 msgid "suggested"
 msgstr "voorgesteld"
-
-#: content/templates/content/_source_filter.html:5
-#: people/templates/person/forms/portrait.html:43
-msgid "from"
-msgstr "van"
-
-#: content/templates/content/_source_filter.html:7
-#: core/templates/core/_added_filter.html:6
-#: people/templates/people/person_list.html:48
-msgid "show all"
-msgstr "alles tonen"
 
 #: content/templates/content/_transcript_badge.html:9
 #, python-format
@@ -933,7 +922,7 @@ msgstr "datum"
 msgid "No description yet."
 msgstr "Nog geen beschrijving."
 
-#: content/templates/content/blocks/source.html:8
+#: content/templates/content/blocks/source.html:10
 #, python-format
 msgid "%(counter)s more from this source"
 msgid_plural "%(counter)s more from this source"
@@ -1041,7 +1030,7 @@ msgstr "Nog geen transcriptie."
 #: core/templates/tag/tag_overview.html:23
 #: notes/templates/note/note_detail.html:21
 #: people/templates/people/_person_row.html:107
-#: people/templates/people/person_detail.html:48
+#: people/templates/people/person_detail.html:49
 msgid "not published"
 msgstr "niet gepubliceerd"
 
@@ -1166,7 +1155,7 @@ msgstr "persoon toevoegen"
 #: events/templates/event/event_overview.html:10
 #: events/templates/event/event_overview.html:16
 #: notes/templates/note/_links.html:13
-#: people/templates/people/person_detail.html:124
+#: people/templates/people/person_detail.html:128
 #: places/templates/place/place_detail.html:58 templates/navigation.html:33
 msgid "events"
 msgstr "gebeurtenissen"
@@ -1384,7 +1373,7 @@ msgid "Delpher text"
 msgstr "Delpher-tekst"
 
 #: content/templates/content/transcribe.html:40
-#: core/templates/comment/comment_overview.html:39
+#: core/templates/comment/comment_overview.html:41
 msgid "pages"
 msgstr "pagina's"
 
@@ -1478,6 +1467,11 @@ msgstr "naar je inbox"
 #, python-format
 msgid "via %(events)s"
 msgstr "via %(events)s"
+
+#: content/templatetags/content_tags.py:310
+#, python-format
+msgid "from %(source)s"
+msgstr "uit %(source)s"
 
 #: content/transcription/__init__.py:49
 #, python-format
@@ -1621,18 +1615,8 @@ msgstr "Kies er minstens twee om er één stuk van te maken."
 msgid "“%(whole)s” now has %(count)s parts."
 msgstr "“%(whole)s” heeft nu %(count)s delen."
 
-#: core/added.py:49
-#, python-format
-msgid "since %(day)s"
-msgstr "sinds %(day)s"
-
-#: core/added.py:51
-#, python-format
-msgid "before %(day)s"
-msgstr "voor %(day)s"
-
 #: core/admin.py:68 core/templates/comment/_target.html:27
-#: people/models/Person.py:202 people/models/Person.py:234
+#: people/models/Person.py:208 people/models/Person.py:240
 #: people/templates/person/functions/get_full_name.html:60
 msgid "person"
 msgstr "persoon"
@@ -1656,6 +1640,16 @@ msgstr "mogelijk familie"
 #: templates/navigation.html:40
 msgid "outsiders"
 msgstr "buitenstaanders"
+
+#: core/filters/added.py:49
+#, python-format
+msgid "since %(day)s"
+msgstr "sinds %(day)s"
+
+#: core/filters/added.py:51
+#, python-format
+msgid "before %(day)s"
+msgstr "voor %(day)s"
 
 #: core/forms.py:30
 msgid "There's already a tag with this name here."
@@ -1880,8 +1874,8 @@ msgstr "Sterrenbeelden tonen op de pagina's van personen"
 #: dashboard/templates/dashboard/loose_end.html:34 notes/apps.py:7
 #: notes/models.py:118 notes/templates/note/_notes_section.html:11
 #: notes/templates/note/note_detail.html:17
-#: notes/templates/note/note_overview.html:9
-#: notes/templates/note/note_overview.html:15 templates/navigation.html:37
+#: notes/templates/note/note_overview.html:10
+#: notes/templates/note/note_overview.html:16 templates/navigation.html:37
 msgid "notes"
 msgstr "notities"
 
@@ -1979,27 +1973,27 @@ msgstr "tonen"
 msgid "hide"
 msgstr "verbergen"
 
-#: core/templates/comment/comment_overview.html:11
-#: core/templates/comment/comment_overview.html:16
+#: core/templates/comment/comment_overview.html:12
+#: core/templates/comment/comment_overview.html:17
 #: core/templates/comment/comments.html:11
 #: dashboard/templates/dashboard/dashboard.html:196
-#: people/templates/people/person_detail.html:121 templates/navigation.html:34
+#: people/templates/people/person_detail.html:125 templates/navigation.html:34
 msgid "comments"
 msgstr "opmerkingen"
 
-#: core/templates/comment/comment_overview.html:17
+#: core/templates/comment/comment_overview.html:18
 msgid "filter comments"
 msgstr "opmerkingen filteren"
 
-#: core/templates/comment/comment_overview.html:40
+#: core/templates/comment/comment_overview.html:42
 msgid "newer"
 msgstr "nieuwer"
 
-#: core/templates/comment/comment_overview.html:42
+#: core/templates/comment/comment_overview.html:44
 msgid "older"
 msgstr "ouder"
 
-#: core/templates/comment/comment_overview.html:48
+#: core/templates/comment/comment_overview.html:50
 #: core/templates/comment/thread.html:16
 msgid "no comments yet"
 msgstr "nog geen opmerkingen"
@@ -2016,10 +2010,9 @@ msgstr "opmerking"
 msgid "post comment"
 msgstr "opmerking plaatsen"
 
-#: core/templates/core/_added_filter.html:5
-#, python-format
-msgid "added %(period)s"
-msgstr "toegevoegd %(period)s"
+#: core/templates/core/_filter_chip.html:11
+msgid "show all"
+msgstr "alles tonen"
 
 #: core/templates/favorite/_badge.html:6
 #, python-format
@@ -2198,6 +2191,16 @@ msgstr "andere tags"
 msgid "no tags yet"
 msgstr "nog geen tags"
 
+#: core/templatetags/added.py:14
+#, python-format
+msgid "added %(period)s"
+msgstr "toegevoegd %(period)s"
+
+#: core/templatetags/added.py:24
+#, python-format
+msgid "added by %(name)s"
+msgstr "toegevoegd door %(name)s"
+
 #: core/views.py:28
 msgid "on content"
 msgstr "bij stukken"
@@ -2206,15 +2209,15 @@ msgstr "bij stukken"
 msgid "on people"
 msgstr "bij personen"
 
-#: core/views.py:177
+#: core/views.py:185
 msgid "Please correct the errors in the form."
 msgstr "Verbeter de fouten in het formulier."
 
-#: core/views.py:184 core/views.py:189
+#: core/views.py:192 core/views.py:197
 msgid "Preferences saved."
 msgstr "Voorkeuren opgeslagen."
 
-#: core/views.py:222
+#: core/views.py:230
 msgid "Link removed - the words stay."
 msgstr "Link weggehaald - de woorden blijven."
 
@@ -2933,7 +2936,7 @@ msgid "per decade"
 msgstr "per decennium"
 
 #: dashboard/templates/dashboard/growth.html:25
-#: people/templates/people/person_list.html:62
+#: people/templates/people/person_list.html:60
 msgid "show"
 msgstr "tonen"
 
@@ -3021,7 +3024,7 @@ msgstr[1] "%(counter)s × %(kind)s"
 
 #: dashboard/templates/dashboard/housekeeping/life-events.html:16
 #: events/templates/event/_event.html:36
-#: events/templates/event/event_overview.html:46
+#: events/templates/event/event_overview.html:47
 #: people/templates/person/blocks/birth.html:14
 #: people/templates/person/blocks/death.html:16
 msgid "date unknown"
@@ -3427,12 +3430,12 @@ msgstr "Je mag hun familie niet wijzigen."
 msgid "%(name)s wasn't linked as a partner: %(reason)s"
 msgstr "%(name)s is niet als partner gekoppeld: %(reason)s"
 
-#: events/models.py:35 events/models.py:326
+#: events/models.py:35 events/models.py:333
 #: people/templates/person/blocks/birth.html:18
 msgid "birth"
 msgstr "geboorte"
 
-#: events/models.py:36 events/models.py:326
+#: events/models.py:36 events/models.py:333
 #: people/templates/person/blocks/death.html:20
 msgid "death"
 msgstr "overlijden"
@@ -3477,25 +3480,25 @@ msgstr "Een gebeurtenis kan geen achtergrond van zichzelf zijn."
 msgid "Background is for the people in an event - add them first."
 msgstr "Achtergrond is voor de personen bij een gebeurtenis - voeg die eerst toe."
 
-#: events/models.py:277
+#: events/models.py:284
 msgid "That page isn't part of this item."
 msgstr "Die pagina hoort niet bij dit stuk."
 
-#: events/models.py:282
+#: events/models.py:289
 #, python-format
 msgid "Documented by “%(item)s” now."
 msgstr "Nu bewezen door “%(item)s”."
 
-#: events/models.py:293
+#: events/models.py:300
 msgid "Say what it was - required for kind 'other'."
 msgstr "Zeg wat het was - verplicht bij de soort 'anders'."
 
-#: events/models.py:328
+#: events/models.py:335
 #, python-format
 msgid "A %(kind)s is one person's - make one for each (twins too)."
 msgstr "Een %(kind)s hoort bij één persoon - maak er een per persoon (ook bij een tweeling)."
 
-#: events/models.py:334
+#: events/models.py:341
 #, python-format
 msgid "%(name)s already has a %(kind)s - change that one, or delete it first."
 msgstr "%(name)s heeft al een %(kind)s - wijzig die, of verwijder die eerst."
@@ -3597,7 +3600,7 @@ msgstr "De geschiedenis waarin het leven van de familie zich afspeelde. Elke geb
 msgid "Everything that happened, across all branches of the family."
 msgstr "Alles wat er gebeurde, in alle takken van de familie."
 
-#: events/templates/event/event_overview.html:56
+#: events/templates/event/event_overview.html:57
 msgid "no events here"
 msgstr "hier geen gebeurtenissen"
 
@@ -3779,17 +3782,52 @@ msgstr "door"
 msgid "linked from"
 msgstr "gekoppeld vanuit"
 
-#: notes/templates/note/note_overview.html:16
+#: notes/templates/note/note_overview.html:17
 msgid "Research: leads, questions, hypotheses, conclusions and background - linked to people, content, places and events."
 msgstr "Onderzoek: sporen, vragen, hypotheses, conclusies en achtergrond - gekoppeld aan personen, stukken, plaatsen en gebeurtenissen."
 
-#: notes/templates/note/note_overview.html:36
+#: notes/templates/note/note_overview.html:38
 msgid "no notes yet"
 msgstr "nog geen notities"
 
 #: notes/views/note_create.py:44
 msgid "New note - a draft only you can see until you publish it."
 msgstr "Nieuwe notitie - een concept dat alleen jij ziet tot je het publiceert."
+
+#: people/contributions.py:60
+#, python-format
+msgid "%(count)s photo or document"
+msgid_plural "%(count)s photos & documents"
+msgstr[0] "%(count)s foto of document"
+msgstr[1] "%(count)s foto's & documenten"
+
+#: people/contributions.py:62
+#, python-format
+msgid "%(count)s person"
+msgid_plural "%(count)s people"
+msgstr[0] "%(count)s persoon"
+msgstr[1] "%(count)s personen"
+
+#: people/contributions.py:64
+#, python-format
+msgid "%(count)s event"
+msgid_plural "%(count)s events"
+msgstr[0] "%(count)s gebeurtenis"
+msgstr[1] "%(count)s gebeurtenissen"
+
+#: people/contributions.py:66
+#, python-format
+msgid "%(count)s comment"
+msgid_plural "%(count)s comments"
+msgstr[0] "%(count)s opmerking"
+msgstr[1] "%(count)s opmerkingen"
+
+#: people/contributions.py:68
+#, python-format
+msgid "%(count)s note"
+msgid_plural "%(count)s notes"
+msgstr[0] "%(count)s notitie"
+msgstr[1] "%(count)s notities"
 
 #: people/forms.py:22
 msgid "given names"
@@ -3936,12 +3974,12 @@ msgstr "Personen"
 msgid "private"
 msgstr "privé"
 
-#: people/models/Person.py:211
+#: people/models/Person.py:217
 #: people/templates/person/functions/get_full_name.html:52
 msgid "née"
 msgstr "geb."
 
-#: people/models/Person.py:353
+#: people/models/Person.py:359
 msgid "A person needs at least one of given names, last name, married name, called name or nickname."
 msgstr "Een persoon heeft minstens een voornaam, achternaam, getrouwde naam, roepnaam of bijnaam nodig."
 
@@ -4261,19 +4299,19 @@ msgstr "Wordt toegevoegd als kind van %(name)s."
 msgid "Family and the biography come next, on their page."
 msgstr "Familie en het levensverhaal volgen daarna, op hun pagina."
 
-#: people/templates/people/person_detail.html:41
+#: people/templates/people/person_detail.html:42
 msgid "Relevant to the archive, but not related to the family"
 msgstr "Van belang voor het archief, maar geen familie"
 
-#: people/templates/people/person_detail.html:41
+#: people/templates/people/person_detail.html:42
 msgid "A relation is suspected but not yet known"
 msgstr "Er wordt een verwantschap vermoed, maar die is nog niet bekend"
 
-#: people/templates/people/person_detail.html:76
+#: people/templates/people/person_detail.html:77
 msgid "also known as"
 msgstr "ook bekend als"
 
-#: people/templates/people/person_detail.html:114
+#: people/templates/people/person_detail.html:118
 msgid "relationships"
 msgstr "familie"
 
@@ -4295,14 +4333,41 @@ msgstr "families"
 msgid "named %(name)s"
 msgstr "met de naam %(name)s"
 
-#: people/templates/people/person_list.html:53
+#: people/templates/people/person_list.html:51
 msgid "also"
 msgstr "ook"
 
-#: people/templates/people/person_list.html:57
+#: people/templates/people/person_list.html:55
 #, python-format
 msgid "search all names for “%(name)s”"
 msgstr "zoek “%(name)s” in alle namen"
+
+#: people/templates/person/_contributions.html:8
+msgid "uses this site"
+msgstr "gebruikt deze site"
+
+#: people/templates/person/_contributions.html:9
+#, python-format
+msgid "since %(date)s"
+msgstr "sinds %(date)s"
+
+#: people/templates/person/_contributions.html:16
+#, python-format
+msgid "%(counter)s place"
+msgid_plural "%(counter)s places"
+msgstr[0] "%(counter)s plaats"
+msgstr[1] "%(counter)s plaatsen"
+
+#: people/templates/person/_contributions.html:21
+#, python-format
+msgid "%(counter)s tag"
+msgid_plural "%(counter)s tags"
+msgstr[0] "%(counter)s tag"
+msgstr[1] "%(counter)s tags"
+
+#: people/templates/person/_contributions.html:27
+msgid "Nothing added yet."
+msgstr "Nog niets toegevoegd."
 
 #: people/templates/person/_line_step.html:7 templates/header.html:49
 msgid "you"
@@ -4341,6 +4406,10 @@ msgstr "overlijden toevoegen"
 #: people/templates/person/forms/portrait.html:49
 msgid "whole photo"
 msgstr "hele foto"
+
+#: people/templates/person/forms/portrait.html:43
+msgid "from"
+msgstr "van"
 
 #: people/templates/person/forms/portrait.html:51
 msgid "Drag or scroll to move, pinch or Ctrl + scroll to zoom. The square is the portrait; the circle shows the avatar."

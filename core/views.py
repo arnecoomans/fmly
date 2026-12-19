@@ -30,12 +30,20 @@ class CommentListView(LoginRequiredMixin, ListView):
   def get_queryset(self):
     on = self.request.GET.get('on') or None
     self.on = on if on in dict(self.FILTERS) else None
-    return visible_comment_feed(self.request, self.on)
+    comments = visible_comment_feed(self.request, self.on)
+    # ?added_by=<username>: one person's comments (core/filters/added_by.py, #512).
+    from core.filters.added_by import PARAM
+    username = (self.request.GET.get(PARAM) or '').strip()
+    return comments.filter(user__username=username) if username else comments
 
   def get_context_data(self, **kwargs):
     context = super().get_context_data(**kwargs)
     context['filters'] = self.FILTERS
     context['active_filter'] = self.on or ''
+    from core.filters.added_by import added_by_filter
+    found = added_by_filter(self.request)
+    from urllib.parse import urlencode
+    context['keep'] = urlencode(found['params']) if found else ''   # carried along by the filters and pages
     # Avatars (authors, and people commented on) and the people's
     # lifespans in batch queries, not one per row.
     from people.models import Person

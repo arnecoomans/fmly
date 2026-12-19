@@ -2216,23 +2216,22 @@ a.mention:hover { text-decoration-color: currentColor; }
 .comments-wider-notice p { margin: 0; }
 .comments-wider-notice__hint { flex-basis: 100%; font-size: var(--text-xs); color: var(--color-ink-3); }
 
-/* ===== Added in a period (core/_added_filter.html) =====
-   On a list narrowed to what was added when - from the archive over the
-   years. One chip, its × the whole list again. */
-.added-filter { margin: 0 0 var(--space-3); }
+/* ===== A list narrowed by a filter (core/filters, core/_filter_chip.html) =====
+   Added when, added by whom, from which source, with which family name:
+   one chip each, its × the list without it. */
+.filter-chip { margin: 0 0 var(--space-3); }
 /* Under a family-name chip (people list, issue #504): names that hold it, and a search. */
 .family-name-related { margin: calc(-1 * var(--space-2)) 0 var(--space-3); font-size: var(--text-sm); color: var(--color-ink-2); }
 .family-name-related__label, .family-name-related__count { color: var(--color-ink-3); }
-.added-filter__chip {
+.filter-chip__body {
+  max-width: 100%;
   display: inline-flex; align-items: center; gap: var(--space-2);
   padding: 4px 6px 4px 12px; border-radius: 999px;
   background: var(--color-accent-soft); color: var(--color-ink); font-size: var(--text-sm);
 }
-.added-filter__clear {
+.filter-chip__clear {
   display: inline-flex; align-items: center; justify-content: center;
   width: 22px; height: 22px; border-radius: 50%; color: var(--color-ink-2); text-decoration: none;
 }
-.added-filter__clear:hover { background: var(--color-surface); color: var(--color-ink); }
-/* The content list narrowed to a source (issue #510) - the added chip's shape; a long source is cut off. */
-.source-filter__chip { max-width: 100%; }
-.source-filter__source { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; color: inherit; }
+.filter-chip__clear:hover { background: var(--color-surface); color: var(--color-ink); }
+.filter-chip__text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; color: inherit; }

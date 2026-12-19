@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load added %}
 {% comment %}
   The notes overview (notes.views.NoteListView): every note this viewer may
   see, open work first (to do, questions, hypotheses), pills to narrow to
@@ -17,6 +18,7 @@
     </div>
     {% if perms.notes.add_note %}{% include 'note/_new_note.html' %}{% endif %}
   </header>
+  {% added_by_filter %}
 
   {% if notes %}
     {% if kinds|length > 1 %}

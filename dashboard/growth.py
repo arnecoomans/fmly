@@ -40,7 +40,7 @@ SERIES = (
 
 MONTH, WEEK, DAY = 'month', 'week', 'day'
 
-# Where each kind's list is, for "what was added then" (core/added.py):
+# Where each kind's list is, for "what was added then" (core/filters/added.py):
 # events on their overview with every kind, not only historical ones.
 # Transcripts have no list of their own: no link.
 LISTS = {'content': ('content:list', {}), 'people': ('people:person_list', {}), 'events': ('events:list', {'kind': 'all'})}
@@ -68,7 +68,7 @@ def added_links(start, last, by=None):
   browser: the other kinds stay a click away); a group of several (or
   the rest), all items of the period."""
   from django.urls import reverse
-  from core.added import added_url
+  from core.filters.added import added_url
   until = last + timedelta(days=1)
   if by == KIND:
     return {

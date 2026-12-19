@@ -56,7 +56,7 @@ class SameSourceTests(ContentTestCase):
     response = self.client.get(source_url(PAGE))
     self.assertEqual({c.name for c in response.context['content_list']}, {'Eerste', 'Tweede'})
     page = response.content.decode()
-    self.assertIn('source-filter', page)
+    self.assertIn('filter-chip', page)
     self.assertRegex(page, r'<input[^>]*name=source')                 # a search stays within it
     response = self.client.get(source_url(PAGE) + '&q=Tweede')
     self.assertEqual([c.name for c in response.context['content_list']], ['Tweede'])
@@ -65,7 +65,7 @@ class SameSourceTests(ContentTestCase):
     self.item('Eerste', source='Brief van oom'), self.item('Tweede', source='Brief van oom')
     response = self.client.get(source_url('Brief van oom'))
     self.assertEqual(len(list(response.context['content_list'])), 2)
-    self.assertNotRegex(response.content.decode(), r'source-filter__source[^>]*href')   # not a link
+    self.assertNotRegex(response.content.decode(), r'filter-chip__text[^>]*href')   # not a link
 
   def test_the_api_filters_too(self):
     self.item('Eerste'), self.item('Andere', source='Brief van oom')
@@ -112,4 +112,4 @@ class SourceNameTests(ContentTestCase):
   def test_the_chip_on_the_list(self):
     self.item(self.DELPHER)
     page = self.client.get(source_url(self.DELPHER)).content.decode()
-    self.assertRegex(page, r'source-filter__source[^>]*>Delpher<')
+    self.assertRegex(page, r'filter-chip__text[^>]*>from Delpher<')

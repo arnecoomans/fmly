@@ -41,7 +41,9 @@ class PersonListView(ListView):
   def get(self, request, *args, **kwargs):
     params = request.GET.copy()
     self.family_name = params.get('family_name', '').strip()
-    params.setdefault('family_connection', '' if self.family_name else Person.FamilyConnection.FAMILY)
+    # A family name or who added them (?added_by=, issue #512) doesn't say
+    # family or not: then everyone by default.
+    params.setdefault('family_connection', '' if self.family_name or params.get('added_by') else Person.FamilyConnection.FAMILY)
     self.connection = params['family_connection']
     self.result = build_list(Person, request, params=params)
     return super().get(request, *args, **kwargs)
@@ -69,6 +71,7 @@ class PersonListView(ListView):
       rest = self.request.GET.copy()
       rest.pop('family_name', None)
       context['family_name_clear'] = f"?{rest.urlencode()}" if rest else self.request.path
+      context['family_name_chip'] = {'clear_url': context['family_name_clear']}   # core/_filter_chip.html
       # Names that hold it (de Menthon Bake), suggested - as far as this
       # viewer may see those people; then a free-text search for the name.
       from cmnsd.api.filtering import visible_queryset

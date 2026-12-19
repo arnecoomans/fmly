@@ -893,7 +893,7 @@ class GrowthTests(DashboardTestCase):
 
 
 class AddedFilterTests(GrowthTests):
-  """What was added in a period, on the lists (core/added.py - cmnsd's
+  """What was added in a period, on the lists (core/filters/added.py - cmnsd's
   range filter on date_created) - the links from the chart."""
 
   def setUp(self):
@@ -903,7 +903,7 @@ class AddedFilterTests(GrowthTests):
     self.client.force_login(self.reader)
 
   def test_the_period_named(self):
-    from core.added import period_name
+    from core.filters.added import period_name
     self.assertEqual(period_name(date(2026, 10, 6), date(2026, 10, 7)), '6 October 2026')
     self.assertEqual(period_name(date(2026, 10, 1), date(2026, 11, 1)), 'October 2026')
     self.assertEqual(period_name(date(2026, 10, 5), date(2026, 10, 12)), '5 – 11 October 2026')
@@ -929,7 +929,7 @@ class AddedFilterTests(GrowthTests):
     self.assertIn('Cor', html)
     html = self.client.get('/events/?kind=all&date_created__gte=2026-11-01').content.decode()
     self.assertNotIn('Cor', html)
-    self.assertNotIn('added-filter', self.client.get('/content/').content.decode())
+    self.assertNotIn('filter-chip', self.client.get('/content/').content.decode())
 
   def test_linked_from_the_chart(self):
     self.item('Oud', date(2024, 1, 1))

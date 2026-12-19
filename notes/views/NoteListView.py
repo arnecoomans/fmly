@@ -14,7 +14,11 @@ class NoteListView(ListView):
   context_object_name = 'notes'
 
   def get_queryset(self):
-    return Note.objects.visible_to(self.request).in_order().select_related('user')
+    notes = Note.objects.visible_to(self.request).in_order().select_related('user')
+    # ?added_by=<username>: one person's notes (core/filters/added_by.py, #512).
+    from core.filters.added_by import PARAM
+    username = (self.request.GET.get(PARAM) or '').strip()
+    return notes.filter(user__username=username) if username else notes
 
   def get_context_data(self, **kwargs):
     context = super().get_context_data(**kwargs)

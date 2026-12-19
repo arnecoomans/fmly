@@ -25,8 +25,18 @@
   padding: 36px 40px;
 }
 
-.person-profile-card {
+/* The left column: the profile card, and under it what someone who uses
+   the site added (issue #512). */
+.person-detail__side {
   width: 300px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.person-profile-card {
+  width: 100%;
   flex-shrink: 0;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -532,6 +542,7 @@
 @media (max-width: 900px) {
   .person-detail { flex-direction: column; align-items: stretch; padding: 24px 16px; gap: var(--space-6); }
   .person-profile-card { width: auto; }
+  .person-detail__side { width: auto; }
 }
 /* A phone held upright: one family member per row. */
 @media (max-width: 560px) {
@@ -546,3 +557,19 @@
 /* The order and the count stay together: wrapped below the index as one, on the right. */
 .person-list-bar__end { display: flex; align-items: center; gap: var(--space-4); margin-left: auto; }
 .person-list-bar__end .person-list-count { margin-left: 0; }
+
+/* ===== Uses this site (people/contributions.py, issue #512) ===== */
+.person-contributions {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: 20px 24px;
+  font-size: var(--text-sm);
+}
+.person-contributions__title { font-family: var(--font-serif); font-size: var(--text-base); font-weight: 600; margin: 0; }
+.person-contributions__since, .person-contributions__none { color: var(--color-ink-3); margin: 2px 0 var(--space-3); }
+.person-contributions__none { margin: 0; }
+.person-contributions__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.person-contributions__list i { color: var(--color-ink-3); margin-right: 4px; }
+.person-contributions__chips { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; }
+.person-contributions__chips > span { width: 100%; }

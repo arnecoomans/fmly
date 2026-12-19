@@ -1,0 +1,30 @@
+{% comment %}
+  A person who uses the site (people/contributions.py, issue #512): below
+  the profile card, for anyone signed in - since when, and what they added,
+  each a link to the list narrowed to them; places and tags as chips.
+{% endcomment %}
+{% if work %}
+  <section class="person-contributions" aria-labelledby="person-contributions-title">
+    <h2 class="person-contributions__title" id="person-contributions-title"><i class="bi bi-person-check" aria-hidden="true"></i> {% translate "uses this site"|capfirst %}</h2>
+    <p class="person-contributions__since">{% blocktranslate with date=work.user.date_joined|date:"F Y" %}since {{ date }}{% endblocktranslate %}</p>
+    {% if work.rows or work.places.0 or work.tags.0 %}
+      <ul class="person-contributions__list">
+        {% for icon, text, url in work.rows %}
+          <li><a href="{{ url }}"><i class="bi bi-{{ icon }}" aria-hidden="true"></i> {{ text }}</a></li>
+        {% endfor %}
+        {% with count=work.places.0 latest=work.places.1 %}{% if count %}
+          <li class="person-contributions__chips"><span><i class="bi bi-geo-alt" aria-hidden="true"></i> {% blocktranslate count counter=count %}{{ counter }} place{% plural %}{{ counter }} places{% endblocktranslate %}</span>
+            {% for place in latest %}<a class="tag" href="{{ place.get_absolute_url }}">{{ place.name }}</a>{% endfor %}{% if count > latest|length %} …{% endif %}
+          </li>
+        {% endif %}{% endwith %}
+        {% with count=work.tags.0 latest=work.tags.1 %}{% if count %}
+          <li class="person-contributions__chips"><span><i class="bi bi-tag" aria-hidden="true"></i> {% blocktranslate count counter=count %}{{ counter }} tag{% plural %}{{ counter }} tags{% endblocktranslate %}</span>
+            {% for tag in latest %}<a class="tag" href="{{ tag.get_absolute_url }}">{{ tag.name }}</a>{% endfor %}{% if count > latest|length %} …{% endif %}
+          </li>
+        {% endif %}{% endwith %}
+      </ul>
+    {% else %}
+      <p class="person-contributions__none">{% translate "Nothing added yet." %}</p>
+    {% endif %}
+  </section>
+{% endif %}

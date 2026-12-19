@@ -1,0 +1,14 @@
+{% comment %}
+  A list narrowed by a filter (core/filters): what it's narrowed to, and x
+  for the list without it. chip: {'clear_url', ...}; text: the whole
+  phrase, translated ("added by Anna"); icon: a Bootstrap icon name;
+  href (optional): the phrase as a link - a source's own address.
+{% endcomment %}
+{% if chip %}
+  <p class="filter-chip">
+    <span class="filter-chip__body"><i class="bi bi-{{ icon }}" aria-hidden="true"></i>
+      {% if href %}<a class="filter-chip__text" href="{{ href }}" rel="noopener noreferrer" target="_blank" title="{{ href }}">{{ text }}</a>{% else %}<span class="filter-chip__text">{{ text }}</span>{% endif %}
+      <a class="filter-chip__clear" href="{{ chip.clear_url }}" title="{% translate 'show all'|capfirst %}" aria-label="{% translate 'show all'|capfirst %}"><i class="bi bi-x-lg"></i></a>
+    </span>
+  </p>
+{% endif %}

@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load added %}
 {% comment %}
   The comment list (core.views.CommentListView): the latest comments this
   viewer may see, newest first. Consecutive comments on the same item or
@@ -16,10 +17,11 @@
     <h1>{% translate "comments"|capfirst %}</h1>
     <nav class="comment-page__filters" aria-label="{% translate 'filter comments'|capfirst %}">
       {% for value, label in filters %}
-        <a class="comment-page__filter{% if value == active_filter %} is-active{% endif %}" href="?{% if value %}on={{ value }}{% endif %}"{% if value == active_filter %} aria-current="page"{% endif %}>{{ label|capfirst }}</a>
+        <a class="comment-page__filter{% if value == active_filter %} is-active{% endif %}" href="?{% if value %}on={{ value }}{% endif %}{% if keep %}{% if value %}&amp;{% endif %}{{ keep }}{% endif %}"{% if value == active_filter %} aria-current="page"{% endif %}>{{ label|capfirst }}</a>
       {% endfor %}
     </nav>
   </header>
+  {% added_by_filter %}
 
   {% if comments %}
     {% regroup comments by target as groups %}
@@ -37,9 +39,9 @@
     </div>
     {% if is_paginated %}
       <nav class="comment-page__pagination" aria-label="{% translate 'pages'|capfirst %}">
-        {% if page_obj.has_previous %}<a class="btn" href="?{% if active_filter %}on={{ active_filter }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">{% translate "newer"|capfirst %}</a>{% endif %}
+        {% if page_obj.has_previous %}<a class="btn" href="?{% if active_filter %}on={{ active_filter }}&amp;{% endif %}{% if keep %}{{ keep }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">{% translate "newer"|capfirst %}</a>{% endif %}
         <span>{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
-        {% if page_obj.has_next %}<a class="btn" href="?{% if active_filter %}on={{ active_filter }}&amp;{% endif %}page={{ page_obj.next_page_number }}">{% translate "older"|capfirst %}</a>{% endif %}
+        {% if page_obj.has_next %}<a class="btn" href="?{% if active_filter %}on={{ active_filter }}&amp;{% endif %}{% if keep %}{{ keep }}&amp;{% endif %}page={{ page_obj.next_page_number }}">{% translate "older"|capfirst %}</a>{% endif %}
       </nav>
     {% endif %}
   {% else %}

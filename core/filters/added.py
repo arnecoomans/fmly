@@ -53,17 +53,10 @@ def period_name(start, until):
 
 
 def added_filter(request):
-  """For a list's chip: {'name', 'clear_url', 'params'} when the address
-  narrows it to a period, else None. clear_url keeps the other parameters;
-  params, for a search form to carry along."""
+  """For a list's chip (core/filters chip()) when the address narrows it to
+  a period, else None."""
+  from . import chip
   start, until = _day(request.GET.get(FROM)), _day(request.GET.get(UNTIL))
   if not (start or until):
     return None
-  rest = request.GET.copy()
-  for key in (FROM, UNTIL):
-    rest.pop(key, None)
-  return {
-    'name': period_name(start, until),
-    'clear_url': f'?{rest.urlencode()}' if rest else request.path,
-    'params': [(key, request.GET[key]) for key in (FROM, UNTIL) if request.GET.get(key)],
-  }
+  return chip(request, (FROM, UNTIL), period_name(start, until))
