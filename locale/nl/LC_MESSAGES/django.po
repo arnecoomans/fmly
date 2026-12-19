@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FMLY\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 15:31+0100\n"
+"POT-Creation-Date: 2026-12-19 15:42+0100\n"
 "PO-Revision-Date: 2026-10-31 12:00+0100\n"
 "Last-Translator: Arne Coomans\n"
 "Language-Team: Dutch\n"
@@ -2225,71 +2225,67 @@ msgstr "Voorkeuren opgeslagen."
 msgid "Link removed - the words stay."
 msgstr "Link weggehaald - de woorden blijven."
 
-#: dashboard/blocks.py:110
+#: dashboard/blocks.py:109
 msgid "marked as a loose end"
 msgstr "gemarkeerd als los eindje"
 
-#: dashboard/blocks.py:111
+#: dashboard/blocks.py:110
 msgid "people without a birth"
 msgstr "personen zonder geboorte"
 
-#: dashboard/blocks.py:112
+#: dashboard/blocks.py:111
 msgid "people born over 100 years ago without a death"
 msgstr "personen meer dan 100 jaar geleden geboren, zonder overlijden"
 
-#: dashboard/blocks.py:113
+#: dashboard/blocks.py:112
 msgid "people without parents"
 msgstr "personen zonder ouders"
 
-#: dashboard/blocks.py:114
+#: dashboard/blocks.py:113
 msgid "pictures without people"
 msgstr "afbeeldingen zonder personen"
 
-#: dashboard/blocks.py:115
+#: dashboard/blocks.py:114
 msgid "people on items without a role"
 msgstr "personen bij stukken zonder rol"
 
-#: dashboard/blocks.py:116
+#: dashboard/blocks.py:115
 msgid "comments wider than their item"
 msgstr "opmerkingen zichtbaarder dan hun stuk"
 
-#: dashboard/blocks.py:117
+#: dashboard/blocks.py:116
 msgid "events without a date"
 msgstr "gebeurtenissen zonder datum"
 
-#: dashboard/blocks.py:118
+#: dashboard/blocks.py:117
 msgid "events of kind 'other' - does a kind fit?"
 msgstr "gebeurtenissen van de soort 'anders' - past een soort?"
 
-#: dashboard/blocks.py:119
+#: dashboard/blocks.py:118
 msgid "events without documentation"
 msgstr "gebeurtenissen zonder bewijs"
 
-#: dashboard/blocks.py:120
+#: dashboard/blocks.py:119
 msgid "transcripts to finish or check"
 msgstr "transcripties om af te maken of te controleren"
 
-#: dashboard/blocks.py:121
+#: dashboard/blocks.py:120
 msgid "documents without a transcript"
 msgstr "documenten zonder transcriptie"
 
-#: dashboard/blocks.py:122
+#: dashboard/blocks.py:121
 msgid "published documents without a source"
 msgstr "gepubliceerde documenten zonder bron"
 
-#: dashboard/blocks.py:123
-msgid "sources on the old site"
-msgstr "bronnen op de oude site"
-
-#: dashboard/blocks.py:124
+#: dashboard/blocks.py:122
 msgid "colonial place names after independence"
 msgstr "koloniale plaatsnamen na de onafhankelijkheid"
 
-#: dashboard/blocks.py:125
+#: dashboard/blocks.py:123
 msgid "images in low resolution"
 msgstr "afbeeldingen in lage resolutie"
 
-#: dashboard/blocks.py:126
+#: dashboard/blocks.py:124
 msgid "places on their own (no parent, nothing under them)"
 msgstr "losse plaatsen (nergens onder, niets eronder)"
 
@@ -3216,11 +3212,6 @@ msgstr[0] "%(counter)s zonder rol"
 msgstr[1] "%(counter)s zonder rol"
 
 #: dashboard/templates/dashboard/loose_end.html:43
-#, python-format
-msgid "old page of %(name)s"
-msgstr "oude pagina van %(name)s"
-
-#: dashboard/templates/dashboard/loose_end.html:43
 msgid "not checked"
 msgstr "niet gecontroleerd"
 
@@ -3701,7 +3692,7 @@ msgstr "aanstellingen"
 msgid "discharges"
 msgstr "ontslagen"
 
-#: fmly/settings.py:259
+#: fmly/settings.py:256
 msgid "Who are you - how are you related to the family, or who told you about this site?"
 msgstr "Wie ben je - hoe hoor je bij de familie, of wie heeft je over deze site verteld?"
 
@@ -4777,6 +4768,13 @@ msgstr "uitloggen"
 #: templates/navigation.html:31
 msgid "more"
 msgstr "meer"
+
+#~ msgid "sources on the old site"
+#~ msgstr "bronnen op de oude site"
+
+#, python-format
+#~ msgid "old page of %(name)s"
+#~ msgstr "oude pagina van %(name)s"
 
 #~ msgid "as SVG"
 #~ msgstr "als SVG"

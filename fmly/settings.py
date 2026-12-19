@@ -224,9 +224,6 @@ REGISTER_DEFAULT_GROUPS = env.list('REGISTER_DEFAULT_GROUPS', default=['Visitors
 
 # App Config: CMNSD
 SITE_NAME = env('SITE_NAME', default='A Family Archive')
-# The old site's domain(s) - this site's now: a source there that isn't a page
-# here is a loose end (dashboard, "sources on the old site").
-OLD_SITE_HOSTS = env.list('OLD_SITE_HOSTS', default=['fmly.cmns.nl'])
 # A colonial country's name (a top-level place) and the day it no longer
 # applied: an event from then on with a place in it is a loose end
 # (dashboard, "colonial place names after independence", issue #516).
