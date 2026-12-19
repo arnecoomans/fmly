@@ -137,7 +137,7 @@ class EventCreateForm(forms.ModelForm):
   people and places to tick. Ticked by role: no role or subject - moved
   (on the event, the item's own link removed: the event brings the item
   to their page, as related content); depicted - copied (who's on a photo
-  is more than who was there); creator, addressee, owner - not ticked, and
+  is more than who was there); creator, addressee, owner, mentioned - not ticked, and
   copied when ticked (they say something about the item). Someone with a
   frame is never moved. The description stays with the item. A refused
   event (a second birth) moves nothing: the form isn't valid."""

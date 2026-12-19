@@ -6,8 +6,8 @@ from cmnsd.models.mixins import RegionMixin
 
 class ContentPerson(RegionMixin, models.Model):
   """A person on an item (Content.people) and how (issue #471): in it
-  (or perhaps), made it, received it, it's about them, it was theirs - or unknown (no
-  role): linked, without saying how. One role per person per item. Not a
+  (or perhaps), made it, received it, it's about them, it was theirs, named
+  in it - or unknown (no role): linked, without saying how. One role per person per item. Not a
   mention: a mention is a text referring to someone (cmnsd Mention), kept
   from the text itself; this is a link someone chose.
 
@@ -34,6 +34,11 @@ class ContentPerson(RegionMixin, models.Model):
     # GEDCOM export) leaves it out; readers see the doubt.
     POSSIBLY_DEPICTED = 'possibly_depicted', _("possibly depicted")
     OWNER = 'owner', _("owner")             # it was theirs - a library, a passport, a medal
+    # Named in it, without it being about them - a witness on a marriage
+    # record, a name in a clipping or a letter. The weakest: set by hand,
+    # since most such items have no transcript to find the name in (a text
+    # mention - cmnsd Mention - is the other thing, kept from a text).
+    MENTIONED = 'mentioned', _("mentioned")
 
   # Who can be pointed out on it: who is depicted (or possibly) - or not
   # known yet (no role: pointing out is a reason to set it). Not a creator,

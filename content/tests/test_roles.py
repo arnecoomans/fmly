@@ -89,6 +89,23 @@ class PersonRoleTests(TestCase):
     self.assertIn('person-row__link-role>possibly depicted<', reading)   # readers see the doubt
 
 
+  def test_mentioned(self):
+    """Named in it, not about them - the weakest role: last in the menu and
+    the pills, and a role all the same (off the "without a role" list)."""
+    self.assertEqual(self.set_role(self.card, 'mentioned').status_code, 200)
+    self.assertEqual(self.role(self.card), 'mentioned')
+    self.assertEqual([value for value, _label in self.card.person_roles()][-1], 'mentioned')
+    reading = self.client_for(self.editor, edit=False).get(self.card.get_absolute_url()).content.decode().replace('"', '')
+    self.assertIn('person-row__link-role>mentioned<', reading)
+    self.set_role(self.photo, 'depicted')
+    items = self.corry.get_visible_content(self.client_for(self.editor).get('/').wsgi_request)
+    from content.templatetags.content_tags import role_counts
+    self.assertEqual([role for role, _label, _count in role_counts(items)], ['depicted', 'mentioned'])
+    from dashboard import blocks
+    self.assertNotIn(self.card, blocks.loose_end_items('people-without-role', self.client_for(self.editor).get('/').wsgi_request))
+    self.assertNotIn('mentioned', ContentPerson.FRAME_ROLES)          # not pointed out on a photo
+
+
 class SuggestedRoleTests(TestCase):
   """The role an item's kind suggests (content/roles.py SUGGESTED_ROLES):
   marked in the menu, set for everyone without one on request - never by

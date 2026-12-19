@@ -9,6 +9,7 @@
 - cmnsd: **range filters** on a list - `?<field>__gte=` (`__gt`, `__lt`, `__lte`) on a date, timestamp, time or number field, and `@api_model(filter_fields=[...])` for a field that may be filtered on without being readable through the API. Items, people and events allow `date_created`
 
 ### New
+- **Mentioned** - a role for a person on an item: named in it without it being about them - a witness on a marriage record, a name in a clipping or a letter. The weakest role, last in the menu and the pills
 - **Uses this site** - a person whose account is linked to them shows, under their profile card, what they added: photos & documents, people, events, comments, notes (each a link to its list *added by* them), and their latest places and tags. For anyone signed in: it opens up someone's line of research (#512)
 - **Why they'd like an account** - with approval on, registering asks who someone is and how they're related to the family; shown under *Accounts* → waiting for approval, in the notification mail and in the admin. cmnsd: `CMNSD_REGISTRATION_REASON` (follows approval unless set) and `CMNSD_REGISTRATION_REASON_HELP` ([#502](https://github.com/arnecoomans/fmly/issues/502))
 - **Approved? They hear it** - *Approve* under *Accounts* mails them that they can sign in (the sign-in page, their username); after registering they read that this mail will come, and signing in before approval says the account is waiting - not "wrong password". cmnsd: `registration.send_approved`
