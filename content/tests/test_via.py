@@ -48,3 +48,19 @@ class ViaTests(TestCase):
   def test_person_page_comments_are_no_region(self):
     html = self.html(self.person.get_absolute_url())
     self.assertEqual(html.count(f'data-cmnsd-via-links=person:{self.person.token}'), 4)   # tags, relationships, content, events
+
+  def test_a_new_event_comes_back_as_via(self):
+    """Issue #520: "add an event" on a person's page reloads with
+    ?via_event=<the new one> (cmnsd.js dialog.js data-cmnsd-create-via), so
+    via.js highlights it - each event on the page carries its via mark."""
+    from django.contrib.auth.models import Permission
+    for perm in ('add_event', 'change_person'):
+      self.user.user_permissions.add(Permission.objects.get(codename=perm))
+    self.user.save()
+    self.client.force_login(self.user)
+    self.client.post('/ui/edit/', {'on': '1', 'next': '/'})
+    from django.template.loader import render_to_string
+    request = self.client.get('/').wsgi_request                                  # signed in, edit mode on
+    html = render_to_string('person/functions/get_visible_events.html', {'person': self.person}, request=request).replace('"', '')
+    self.assertIn('data-cmnsd-create-then=reload data-cmnsd-create-via=event', html)
+    self.assertIn(f'data-cmnsd-via=event:{self.event.token}', html)

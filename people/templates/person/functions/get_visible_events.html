@@ -31,5 +31,5 @@
 {% endwith %}
 {% if edit_mode and perms.events.add_event and person|can_edit:request %}
   {# A new event with this person in it, in a dialog - the timeline reloads. #}
-  <button type="button" class="btn btn--secondary btn--sm timeline__new" data-cmnsd-create="{% url 'cmnsd_api:object_create' 'event' %}?person={{ person.token }}" data-cmnsd-create-title="{% translate 'new event'|capfirst %}" data-cmnsd-create-then="reload"><i class="bi bi-plus-lg"></i> {% translate "add an event"|capfirst %}</button>
+  <button type="button" class="btn btn--secondary btn--sm timeline__new" data-cmnsd-create="{% url 'cmnsd_api:object_create' 'event' %}?person={{ person.token }}" data-cmnsd-create-title="{% translate 'new event'|capfirst %}" data-cmnsd-create-then="reload" data-cmnsd-create-via="event"><i class="bi bi-plus-lg"></i> {% translate "add an event"|capfirst %}</button>
 {% endif %}

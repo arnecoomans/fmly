@@ -9,6 +9,7 @@
 - cmnsd: **range filters** on a list - `?<field>__gte=` (`__gt`, `__lt`, `__lte`) on a date, timestamp, time or number field, and `@api_model(filter_fields=[...])` for a field that may be filtered on without being readable through the API. Items, people and events allow `date_created`
 
 ### New
+- **A new event stands out** - after *add an event* on a person's page, the page comes back with the new event highlighted and scrolled into view, instead of a plain reload. cmnsd: `data-cmnsd-create-via` on a create button (dialog.js, via.js) (#520)
 - **Source names in housekeeping** - read-only: the sites a web-address source reads as, how many items use each, and the hosts without a name, most used first - candidates to add (#513)
 - **Colonial place names after independence** - a loose end: events from 17 August 1945 with a place under *Nederlands Indië*, to move to the place under Indonesia - or *fine as it is*. A date that could be either side is listed too (#516)
 - **Mentioned** - a role for a person on an item: named in it without it being about them - a witness on a marriage record, a name in a clipping or a letter. The weakest role, last in the menu and the pills
