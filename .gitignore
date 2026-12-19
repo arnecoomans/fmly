@@ -6,6 +6,7 @@ __pycache__
 
 # Ignore virtualenv
 .venv
+.venv.nosync
 
 # Keep database outside repo
 *.sqlite3

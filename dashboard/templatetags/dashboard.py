@@ -24,3 +24,11 @@ def years_ago(event):
     return ngettext("at most %(n)s year ago", "at most %(n)s years ago", years) % {'n': years}
   return ngettext("%(n)s year ago", "%(n)s years ago", years) % {'n': years}
 
+
+
+@register.filter
+def old_site_item(content, request):
+  """{{ item|old_site_item:request }} - the item here its old-site source
+  pointed to, or None (dashboard/blocks.py)."""
+  from dashboard.blocks import old_site_item as item
+  return item(content, request)

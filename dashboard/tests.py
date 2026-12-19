@@ -2,7 +2,7 @@ from datetime import date, timedelta
 
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Permission
-from django.test import Client, RequestFactory, TestCase
+from django.test import override_settings, Client, RequestFactory, TestCase
 
 from events.models import Event
 from people.models import Person
@@ -459,6 +459,43 @@ class NoSourceTests(DashboardTestCase):
     page = self.client.get('/dashboard/loose-ends/no-source/').content.decode()
     self.assertIn('Krantenbericht', page)
     self.assertRegex(page, r'dashboard__thumb-meta[^>]*>newspaper<')             # its type beside it
+
+
+@override_settings(OLD_SITE_HOSTS=['old.example'])
+class OldSiteSourceTests(DashboardTestCase):
+  """Sources on the old site's domain that aren't a page here: gone since
+  this site took the domain over (issue #509)."""
+
+  def make(self, name, source='', **fields):
+    from content.models import Content
+    return Content.objects.create(name=name, kind='photo', user=self.editor, status='p', visibility='c', source=source, **fields)
+
+  def test_which(self):
+    original = self.make('Foto')
+    copy = self.make('Foto ingekleurd', source=f'https://old.example/object/{original.pk}/foto/', parent=original)   # a part counts
+    www = self.make('Andere', source=' http://www.old.example/object/999999/ ')
+    self.make('Hier', source='https://old.example/people/')                       # a page of this site: a source like any
+    self.make('Delpher', source='https://www.delpher.nl/old.example/object/1/')
+    self.make('Tekst', source='old.example')                                       # not a URL
+    items = list(blocks.loose_end_items('old-site-sources', self.request(self.editor)))
+    self.assertEqual(items, [www, copy])                                           # newest first
+    self.assertEqual(blocks.old_site_item(copy, self.request(self.editor)), original)
+    self.assertIsNone(blocks.old_site_item(www, self.request(self.editor)))        # no such item
+
+  def test_on_the_dashboard_and_its_page(self):
+    original = self.make('Boot')
+    self.make('Boot ingekleurd', source=f'https://old.example/object/{original.pk}/boot/', parent=original)
+    rows = {name: count for name, _label, count, _bar in blocks.loose_ends(self.request(self.editor))}
+    self.assertEqual(rows.get('old-site-sources'), 1)
+    self.client.force_login(self.editor)
+    page = self.client.get('/dashboard/loose-ends/old-site-sources/').content.decode()
+    self.assertIn('Boot ingekleurd', page)
+    self.assertIn('old page of Boot', page)
+
+  @override_settings(OLD_SITE_HOSTS=[])
+  def test_without_an_old_site(self):
+    self.make('Foto', source='https://old.example/object/1/')
+    self.assertEqual(list(blocks.loose_end_items('old-site-sources', self.request(self.editor))), [])
 
 
 class NoTranscriptTests(DashboardTestCase):

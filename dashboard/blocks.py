@@ -5,6 +5,7 @@ through its people). The reading blocks are for everyone; the work blocks
 (inbox, notes, loose ends) only for someone who edits.
 """
 
+import re
 from datetime import date, timedelta
 
 from django.db import models
@@ -119,6 +120,7 @@ LOOSE_ENDS = {
   'open-transcripts': _("transcripts to finish or check"),
   'no-transcript': _("documents without a transcript"),
   'no-source': _("published documents without a source"),
+  'old-site-sources': _("sources on the old site"),
   'low-resolution': _("images in low resolution"),
   'lone-places': _("places on their own (no parent, nothing under them)"),
 }
@@ -222,6 +224,44 @@ def published_documents(request):
   )
 
 
+# A page of the old site (fmly.cmns.nl before this one replaced it): its
+# items were imported keeping their numbers, so /object/<n>/ was item n here.
+OLD_SITE_ITEM = r'^/object/(\d+)(/|$)'
+
+
+def old_site_path(source):
+  """The path of a source on the old site (settings.OLD_SITE_HOSTS) that
+  isn't a page of this site - None for anything else. The old site's
+  domain is this site's now: a link to a page here is a source like any."""
+  import re
+  from urllib.parse import unquote, urlsplit
+  from django.conf import settings
+  from django.urls import Resolver404, resolve
+  source = (source or '').strip()
+  if not re.match(r'^https?://', source, re.IGNORECASE):
+    return None
+  url = urlsplit(source)
+  if (url.hostname or '').removeprefix('www.') not in getattr(settings, 'OLD_SITE_HOSTS', ()):
+    return None
+  path = unquote(url.path) or '/'
+  try:
+    resolve(path)
+  except Resolver404:
+    return path
+  return None
+
+
+def old_site_item(content, request):
+  """The item here that an old-site source pointed to (OLD_SITE_ITEM) -
+  None when the path isn't an item's or this viewer may not see it."""
+  import re
+  from content.models import Content
+  match = re.match(OLD_SITE_ITEM, old_site_path(content.source) or '')
+  if not match:
+    return None
+  return Content.objects.visible_to(request).filter(pk=int(match.group(1))).first()
+
+
 def _loose_end_queryset(name, request):
   """Each loose end's own rule, before dismissals."""
   from content.models import Content
@@ -295,6 +335,19 @@ def _loose_end_queryset(name, request):
       published_documents(request).filter(source__regex=r'^\s*$')
       .select_related('document_detail').order_by('-date_created', '-pk')
     )
+  if name == 'old-site-sources':
+    # A source on the old site's domain that isn't a page here (old_site_path):
+    # gone since this site took the domain over - where did it really come
+    # from? Parts too: a coloured copy is a part of its original. Only a
+    # handful, so checked one by one. Newest first.
+    from django.conf import settings
+    hosts = getattr(settings, 'OLD_SITE_HOSTS', ())
+    if not hosts:
+      return Content.objects.none()
+    host = '|'.join(re.escape(h) for h in hosts)
+    candidates = Content.objects.visible_to(request).filter(source__iregex=rf'^\s*https?://(www\.)?({host})([:/]|\s*$)')
+    pks = [pk for pk, source in candidates.values_list('pk', 'source') if old_site_path(source)]
+    return Content.objects.filter(pk__in=pks).order_by('-date_created', '-pk')
   if name == 'open-transcripts':
     # A transcript marked incomplete, or an automatic one nobody checked -
     # each item once, with why (open_incomplete / open_unchecked), oldest first.

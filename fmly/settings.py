@@ -224,6 +224,9 @@ REGISTER_DEFAULT_GROUPS = env.list('REGISTER_DEFAULT_GROUPS', default=['Visitors
 
 # App Config: CMNSD
 SITE_NAME = env('SITE_NAME', default='A Family Archive')
+# The old site's domain(s) - this site's now: a source there that isn't a page
+# here is a loose end (dashboard, "sources on the old site").
+OLD_SITE_HOSTS = env.list('OLD_SITE_HOSTS', default=['fmly.cmns.nl'])
 META_DESCRIPTION = env('META_DESCRIPTION', default='An archive of a family\'s history, memories, and stories.')
 # The archive's families: a pill each above the people list, to everyone
 # born or married with that name (people list ?family_name=, issue #504).
