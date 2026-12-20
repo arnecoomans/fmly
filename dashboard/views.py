@@ -54,7 +54,7 @@ class DashboardView(TemplateView):
       'random_item': blocks.from_the_archive(request),
       'numbers': blocks.numbers(request),
       'work': blocks.your_work(request),
-      'loose_ends': blocks.loose_ends(request),
+      'loose_ends': blocks.loose_end_groups(blocks.loose_ends(request)),
       'you': blocks.you(request),
       # Staff: other people's drafts waiting, counted on the inbox block.
       'others_drafts': sum(group['count'] for group in others_drafts(request)),

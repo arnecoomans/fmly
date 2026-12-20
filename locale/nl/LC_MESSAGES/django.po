@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FMLY\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 19:22+0100\n"
+"POT-Creation-Date: 2026-12-20 17:43+0100\n"
 "PO-Revision-Date: 2026-10-31 12:00+0100\n"
 "Last-Translator: Arne Coomans\n"
 "Language-Team: Dutch\n"
@@ -183,11 +183,11 @@ msgstr "tekst"
 msgid "@ mention"
 msgstr "@ noemen"
 
-#: content/languages.py:10 fmly/settings.py:153
+#: content/languages.py:10 fmly/settings.py:157
 msgid "Dutch"
 msgstr "Nederlands"
 
-#: content/languages.py:11 fmly/settings.py:152
+#: content/languages.py:11 fmly/settings.py:156
 msgid "English"
 msgstr "Engels"
 
@@ -594,7 +594,7 @@ msgstr "bestand nog niet beschikbaar"
 #: content/templates/content/_content_grid.html:21
 #: content/templates/content/_content_grid.html:28 core/views.py:28
 #: dashboard/templates/dashboard/_growth_share.html:10
-#: dashboard/templates/dashboard/dashboard.html:172 dashboard/views.py:244
+#: dashboard/templates/dashboard/dashboard.html:185 dashboard/views.py:244
 #: events/views/EventListView.py:16 notes/templates/note/note_overview.html:26
 #: people/views/PersonListView.py:38
 msgid "all"
@@ -1094,7 +1094,7 @@ msgstr "nieuwe persoon"
 
 #: content/templates/content/content_detail.html:234 core/search.py:53
 #: dashboard/housekeeping.py:275 dashboard/housekeeping.py:289
-#: dashboard/templates/dashboard/dashboard.html:195
+#: dashboard/templates/dashboard/dashboard.html:208
 #: events/templates/event/event_detail.html:46
 #: notes/templates/note/_links.html:15
 #: places/templates/place/blocks/parent.html:9
@@ -1131,7 +1131,7 @@ msgstr "delen"
 #: dashboard/housekeeping.py:274 dashboard/housekeeping.py:286
 #: dashboard/housekeeping.py:307
 #: dashboard/templates/dashboard/_growth_by_date.html:14
-#: dashboard/templates/dashboard/dashboard.html:192
+#: dashboard/templates/dashboard/dashboard.html:205
 #: dashboard/templates/dashboard/loose_end.html:31
 #: events/templates/event/event_detail.html:32
 #: notes/templates/note/_links.html:9
@@ -1152,7 +1152,7 @@ msgstr "persoon toevoegen"
 #: core/templates/tag/tag_detail.html:64 dashboard/growth.py:37
 #: dashboard/housekeeping.py:287 dashboard/housekeeping.py:308
 #: dashboard/templates/dashboard/_growth_by_date.html:14
-#: dashboard/templates/dashboard/dashboard.html:194
+#: dashboard/templates/dashboard/dashboard.html:207
 #: dashboard/templates/dashboard/loose_end.html:33 dashboard/views.py:105
 #: events/templates/event/event_calendar.html:16
 #: events/templates/event/event_detail.html:17
@@ -1874,7 +1874,7 @@ msgid "Show star signs on people's pages"
 msgstr "Sterrenbeelden tonen op de pagina's van personen"
 
 #: core/search.py:52 dashboard/templates/dashboard/dashboard.html:121
-#: dashboard/templates/dashboard/dashboard.html:197
+#: dashboard/templates/dashboard/dashboard.html:210
 #: dashboard/templates/dashboard/loose_end.html:34 notes/apps.py:7
 #: notes/models.py:118 notes/templates/note/_notes_section.html:11
 #: notes/templates/note/note_detail.html:17
@@ -1886,7 +1886,7 @@ msgstr "notities"
 #: core/search.py:54 core/templates/tag/blocks/parent.html:9
 #: core/templates/tag/tag_overview.html:10
 #: core/templates/tag/tag_overview.html:16
-#: dashboard/templates/dashboard/dashboard.html:198
+#: dashboard/templates/dashboard/dashboard.html:211
 #: events/templates/event/event_detail.html:58
 #: notes/templates/note/_links.html:17
 #: people/templates/person/functions/get_tags.html:11
@@ -1980,7 +1980,7 @@ msgstr "verbergen"
 #: core/templates/comment/comment_overview.html:12
 #: core/templates/comment/comment_overview.html:17
 #: core/templates/comment/comments.html:11
-#: dashboard/templates/dashboard/dashboard.html:196
+#: dashboard/templates/dashboard/dashboard.html:209
 #: people/templates/people/person_detail.html:125 templates/navigation.html:34
 msgid "comments"
 msgstr "opmerkingen"
@@ -2225,72 +2225,80 @@ msgstr "Voorkeuren opgeslagen."
 msgid "Link removed - the words stay."
 msgstr "Link weggehaald - de woorden blijven."
 
-#: dashboard/blocks.py:109
-msgid "marked as a loose end"
-msgstr "gemarkeerd als los eindje"
-
-#: dashboard/blocks.py:110
-msgid "people without a birth"
-msgstr "personen zonder geboorte"
-
-#: dashboard/blocks.py:111
-msgid "people born over 100 years ago without a death"
-msgstr "personen meer dan 100 jaar geleden geboren, zonder overlijden"
-
-#: dashboard/blocks.py:112
-msgid "people without parents"
-msgstr "personen zonder ouders"
-
-#: dashboard/blocks.py:113
-msgid "pictures without people"
-msgstr "afbeeldingen zonder personen"
-
 #: dashboard/blocks.py:114
-msgid "people on items without a role"
-msgstr "personen bij stukken zonder rol"
-
-#: dashboard/blocks.py:115
 msgid "comments wider than their item"
 msgstr "opmerkingen zichtbaarder dan hun stuk"
 
-#: dashboard/blocks.py:116
-msgid "events without a date"
-msgstr "gebeurtenissen zonder datum"
+#: dashboard/blocks.py:115
+msgid "marked as a loose end"
+msgstr "gemarkeerd als los eindje"
 
-#: dashboard/blocks.py:117
+#: dashboard/blocks.py:116
 msgid "events of kind 'other' - does a kind fit?"
 msgstr "gebeurtenissen van de soort 'anders' - past een soort?"
+
+#: dashboard/blocks.py:117
+msgid "people on items without a role"
+msgstr "personen bij stukken zonder rol"
 
 #: dashboard/blocks.py:118
 msgid "events without documentation"
 msgstr "gebeurtenissen zonder bewijs"
 
 #: dashboard/blocks.py:119
-msgid "transcripts to finish or check"
-msgstr "transcripties om af te maken of te controleren"
+msgid "events without a date"
+msgstr "gebeurtenissen zonder datum"
 
 #: dashboard/blocks.py:120
-msgid "documents without a transcript"
-msgstr "documenten zonder transcriptie"
+msgid "people without a birth"
+msgstr "personen zonder geboorte"
 
 #: dashboard/blocks.py:121
-msgid "published documents without a source"
-msgstr "gepubliceerde documenten zonder bron"
+msgid "people born over 100 years ago without a death"
+msgstr "personen meer dan 100 jaar geleden geboren, zonder overlijden"
 
 #: dashboard/blocks.py:122
+msgid "pictures without people"
+msgstr "afbeeldingen zonder personen"
+
+#: dashboard/blocks.py:124
+msgid "people without parents"
+msgstr "personen zonder ouders"
+
+#: dashboard/blocks.py:125
 msgid "colonial place names after independence"
 msgstr "koloniale plaatsnamen na de onafhankelijkheid"
 
-#: dashboard/blocks.py:123
-msgid "images in low resolution"
-msgstr "afbeeldingen in lage resolutie"
+#: dashboard/blocks.py:126
+msgid "published documents without a source"
+msgstr "gepubliceerde documenten zonder bron"
 
-#: dashboard/blocks.py:124
+#: dashboard/blocks.py:127
+msgid "documents without a transcript"
+msgstr "documenten zonder transcriptie"
+
+#: dashboard/blocks.py:128
+msgid "transcripts to finish or check"
+msgstr "transcripties om af te maken of te controleren"
+
+#: dashboard/blocks.py:129
 msgid "places on their own (no parent, nothing under them)"
 msgstr "losse plaatsen (nergens onder, niets eronder)"
 
+#: dashboard/blocks.py:130
+msgid "images in low resolution"
+msgstr "afbeeldingen in lage resolutie"
+
+#: dashboard/blocks.py:495
+msgid "high impact"
+msgstr "grote impact"
+
+#: dashboard/blocks.py:495
+msgid "low impact"
+msgstr "kleine impact"
+
 #: dashboard/growth.py:35 dashboard/templates/dashboard/_growth_by_date.html:14
-#: dashboard/templates/dashboard/dashboard.html:193
+#: dashboard/templates/dashboard/dashboard.html:206
 #: dashboard/templates/dashboard/housekeeping/source-names.html:12
 #: dashboard/templates/dashboard/housekeeping/source-names.html:21
 #: dashboard/views.py:105
@@ -2766,7 +2774,7 @@ msgstr[1] "nog %(counter)s"
 
 #: dashboard/templates/dashboard/accounts.html:11
 #: dashboard/templates/dashboard/accounts.html:18
-#: dashboard/templates/dashboard/dashboard.html:172 templates/header.html:63
+#: dashboard/templates/dashboard/dashboard.html:185 templates/header.html:63
 msgid "accounts"
 msgstr "accounts"
 
@@ -2911,34 +2919,34 @@ msgstr "Toegevoegd"
 msgid "loose ends"
 msgstr "losse eindjes"
 
-#: dashboard/templates/dashboard/dashboard.html:172
+#: dashboard/templates/dashboard/dashboard.html:185
 msgid "waiting"
 msgstr "wachtend"
 
-#: dashboard/templates/dashboard/dashboard.html:173
+#: dashboard/templates/dashboard/dashboard.html:186
 msgid "approve or decline"
 msgstr "goedkeuren of afwijzen"
 
-#: dashboard/templates/dashboard/dashboard.html:180
+#: dashboard/templates/dashboard/dashboard.html:193
 msgid "you in the archive"
 msgstr "jij in het archief"
 
-#: dashboard/templates/dashboard/dashboard.html:183
+#: dashboard/templates/dashboard/dashboard.html:196
 msgid "your record"
 msgstr "jouw gegevens"
 
-#: dashboard/templates/dashboard/dashboard.html:184
+#: dashboard/templates/dashboard/dashboard.html:197
 #, python-format
 msgid "in %(counter)s item"
 msgid_plural "in %(counter)s items"
 msgstr[0] "in %(counter)s stuk"
 msgstr[1] "in %(counter)s stukken"
 
-#: dashboard/templates/dashboard/dashboard.html:190 dashboard/views.py:88
+#: dashboard/templates/dashboard/dashboard.html:203 dashboard/views.py:88
 msgid "the archive"
 msgstr "het archief"
 
-#: dashboard/templates/dashboard/dashboard.html:190
+#: dashboard/templates/dashboard/dashboard.html:203
 msgid "how it grew"
 msgstr "hoe het groeide"
 
@@ -3696,7 +3704,7 @@ msgstr "aanstellingen"
 msgid "discharges"
 msgstr "ontslagen"
 
-#: fmly/settings.py:260
+#: fmly/settings.py:264
 msgid "Who are you - how are you related to the family, or who told you about this site?"
 msgstr "Wie ben je - hoe hoor je bij de familie, of wie heeft je over deze site verteld?"
 
@@ -4772,6 +4780,12 @@ msgstr "uitloggen"
 #: templates/navigation.html:31
 msgid "more"
 msgstr "meer"
+
+#~ msgid "need to have"
+#~ msgstr "nodig"
+
+#~ msgid "nice to have"
+#~ msgstr "mooi meegenomen"
 
 #~ msgid "sources on the old site"
 #~ msgstr "bronnen op de oude site"

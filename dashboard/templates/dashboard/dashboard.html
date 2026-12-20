@@ -156,11 +156,23 @@
       {% if loose_ends %}
         <section class="dashboard__block">
           <h2 class="section-title">{% translate "loose ends"|capfirst %}</h2>
-          <ul class="dashboard__loose-ends">
-            {% for name, label, count, bar in loose_ends %}
-              <li><a href="{% url 'dashboard:loose_end' name %}"><span class="tag__count">{{ count }}</span> {{ label }}</a>{% if bar %}{% include 'dashboard/_progress.html' %}{% endif %}</li>
-            {% endfor %}
-          </ul>
+          {% comment %}
+            Two groups (dashboard/blocks.py LOOSE_ENDS, LOW_IMPACT): high
+            impact first; low impact folds, open or closed remembered
+            (dashboard.low-impact, as the blocks on the left).
+          {% endcomment %}
+          {% for key, group_label, rows in loose_ends %}
+            {% if key == 'low' %}
+              {% section_open 'dashboard.low-impact' as is_open %}
+              <details class="dashboard__loose-ends-fold" data-cmnsd-section="dashboard.low-impact"{% if is_open %} open{% endif %}>
+                <summary><h3 class="dashboard__loose-ends-group">{{ group_label|capfirst }} <span class="tag__count">{{ rows|length }}</span></h3></summary>
+                {% include 'dashboard/_loose_ends.html' %}
+              </details>
+            {% else %}
+              <h3 class="dashboard__loose-ends-group">{{ group_label|capfirst }}</h3>
+              {% include 'dashboard/_loose_ends.html' %}
+            {% endif %}
+          {% endfor %}
         </section>
       {% endif %}
 

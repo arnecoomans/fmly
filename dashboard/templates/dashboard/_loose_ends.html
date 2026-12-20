@@ -1,0 +1,10 @@
+{% comment %}
+  One group of the dashboard's loose ends (dashboard.html): each with its
+  count, a link to its list, and its progress bar when it has one.
+  Context: rows [(name, label, count, bar)].
+{% endcomment %}
+<ul class="dashboard__loose-ends">
+  {% for name, label, count, bar in rows %}
+    <li><a href="{% url 'dashboard:loose_end' name %}"><span class="tag__count">{{ count }}</span> {{ label }}</a>{% if bar %}{% include 'dashboard/_progress.html' %}{% endif %}</li>
+  {% endfor %}
+</ul>

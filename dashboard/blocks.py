@@ -105,24 +105,33 @@ def your_work(request):
 
 
 # Loose ends: what's missing, each a filtered list (dashboard/loose-ends/<name>/).
+# In the order of the dashboard: first high impact - what makes the
+# archive more useful or more right when done: documented events, people
+# with their facts and on their pictures - then low impact (LOW_IMPACT),
+# each group most pressing first.
 LOOSE_ENDS = {
+  # High impact.
+  'wider-comments': _("comments wider than their item"),
   'marked': _("marked as a loose end"),
+  'other-events': _("events of kind 'other' - does a kind fit?"),
+  'people-without-role': _("people on items without a role"),
+  'undocumented-events': _("events without documentation"),   # documented events make the content useful
+  'undated-events': _("events without a date"),
   'no-birth': _("people without a birth"),
   'no-death': _("people born over 100 years ago without a death"),
-  'no-parents': _("people without parents"),
   'photos-without-people': _("pictures without people"),   # photos and artworks (Content.PICTURES); the name stays - dismissals and addresses use it
-  'people-without-role': _("people on items without a role"),
-  'wider-comments': _("comments wider than their item"),
-  'undated-events': _("events without a date"),
-  'other-events': _("events of kind 'other' - does a kind fit?"),
-  'undocumented-events': _("events without documentation"),
-  'open-transcripts': _("transcripts to finish or check"),
-  'no-transcript': _("documents without a transcript"),
-  'no-source': _("published documents without a source"),
+  # Low impact.
+  'no-parents': _("people without parents"),
   'colonial-place-names': _("colonial place names after independence"),
-  'low-resolution': _("images in low resolution"),
+  'no-source': _("published documents without a source"),
+  'no-transcript': _("documents without a transcript"),
+  'open-transcripts': _("transcripts to finish or check"),
   'lone-places': _("places on their own (no parent, nothing under them)"),
+  'low-resolution': _("images in low resolution"),
 }
+# Worth doing, little missed when they stay: a better scan, a family further
+# back, a transcript - a group of their own below the high-impact ones.
+LOW_IMPACT = ('no-parents', 'colonial-place-names', 'no-source', 'no-transcript', 'open-transcripts', 'lone-places', 'low-resolution')
 
 # Document kinds whose value is a few facts, not their text: an identity
 # document - a passport application, an ID card - is a form; its people are
@@ -162,6 +171,23 @@ def marked_loose_ends(request):
 
 
 DISMISSABLE = lambda name: name in LOOSE_ENDS and name != 'marked'   # marked: remove the tag instead
+
+
+def family_names_first(people):
+  """People born with one of the archive's family names (settings.FAMILIES,
+  their last name at birth, any case) first, then the rest - each in
+  Person's own order."""
+  from django.conf import settings
+  from django.db.models import BooleanField, Case, Q, Value, When
+  from people.models import Person
+  names = [name.strip() for name in getattr(settings, 'FAMILIES', []) if name.strip()]
+  if not names:
+    return people
+  born = Q()
+  for name in names:
+    born |= Q(last_name__iexact=name)
+  ranked = people.annotate(born_in_family=Case(When(born, then=Value(True)), default=Value(False), output_field=BooleanField()))
+  return ranked.order_by('-born_in_family', *Person._meta.ordering)
 
 
 def loose_end_items(name, request, dismissed=False):
@@ -298,7 +324,9 @@ def _loose_end_queryset(name, request):
     died = Event.objects.current().filter(kind='death').values('people')
     return people.exclude(family_connection=Person.FamilyConnection.OUTSIDER).filter(pk__in=long_ago).exclude(pk__in=died)
   if name == 'no-parents':
-    return people.exclude(relations_to__relation_type='parent').filter(family_connection='family')
+    # Born with one of the archive's own names (settings.FAMILIES) first:
+    # their parents are the family's line; then the ones who married in.
+    return family_names_first(people.exclude(relations_to__relation_type='parent').filter(family_connection='family'))
   if name == 'photos-without-people':
     return Content.objects.visible_to(request).listable().filter(kind__in=Content.PICTURES, people__isnull=True)
   if name == 'undocumented-events':
@@ -456,6 +484,15 @@ def loose_ends(request):
       rows.append((name, label, count))
   from .progress import attach
   return attach(rows, request)
+
+
+def loose_end_groups(rows):
+  """The dashboard's loose ends (loose_ends) in their two groups:
+  [(key, label, rows)] - 'high', 'low' (folds on the dashboard) - only
+  the ones not empty."""
+  high = [row for row in rows if row[0] not in LOW_IMPACT]
+  low = [row for row in rows if row[0] in LOW_IMPACT]
+  return [group for group in (('high', _("high impact"), high), ('low', _("low impact"), low)) if group[2]]
 
 
 def you(request):

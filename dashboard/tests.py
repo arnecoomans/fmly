@@ -108,6 +108,32 @@ class DashboardPageTests(DashboardTestCase):
     self.assertEqual(reader.get('/dashboard/loose-ends/no-birth/').status_code, 404)
     self.assertEqual(client.get('/dashboard/loose-ends/nonsense/').status_code, 404)
 
+  def test_loose_ends_in_two_groups(self):
+    from dashboard import blocks
+    self.assertTrue(set(blocks.LOW_IMPACT) <= set(blocks.LOOSE_ENDS))
+    rows = [('no-birth', 'a', 1, None), ('low-resolution', 'b', 2, None), ('no-parents', 'c', 3, None)]
+    groups = blocks.loose_end_groups(rows)
+    self.assertEqual([(key, [row[0] for row in group]) for key, _label, group in groups], [('high', ['no-birth']), ('low', ['low-resolution', 'no-parents'])])
+    self.assertEqual(len(blocks.loose_end_groups(rows[1:])), 1)            # an empty group isn't shown
+    self.person('Zonder geboorte')
+    client = Client()
+    client.force_login(self.editor)
+    html = client.get('/').content.decode().replace('"', '')
+    self.assertIn('dashboard__loose-ends-group', html)
+    self.assertIn('data-cmnsd-section=dashboard.low-impact open', html)   # no parents either: folds, open until folded
+
+  def test_people_without_parents_family_names_first(self):
+    from django.test import override_settings
+    from dashboard import blocks
+    married_in = self.person('Aagje', last_name='Aalders', family_connection='family')
+    born = self.person('Zeger', last_name='coomans', family_connection='family')       # any case
+    married = self.person('Bets', last_name='Brink', married_name='Coomans', family_connection='family')   # married to the name: not born with it
+    with override_settings(FAMILIES=['Coomans', 'Bake']):
+      order = list(blocks.loose_end_items('no-parents', self.request(self.editor)))
+    self.assertEqual(order, [born, married_in, married])
+    with override_settings(FAMILIES=[]):
+      self.assertEqual(list(blocks.loose_end_items('no-parents', self.request(self.editor))), [married_in, married, born])
+
   def test_logo_and_menu_lead_home(self):
     client = Client()
     client.force_login(self.reader)

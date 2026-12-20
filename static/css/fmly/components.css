@@ -1926,6 +1926,17 @@ dl .edit-block.is-editing { grid-column: 1 / -1; }
 .dashboard__loose-ends { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .dashboard__loose-ends a { color: var(--color-ink-2); text-decoration: none; font-size: var(--text-sm); }
 .dashboard__loose-ends a:hover { color: var(--color-accent); }
+/* Its two groups - high impact, low impact - a quiet label each. */
+.dashboard__loose-ends-group { margin: var(--space-3) 0 var(--space-1); font-size: var(--text-xs); font-weight: 600; color: var(--color-ink-3); text-transform: uppercase; letter-spacing: .04em; }
+.dashboard__block > .dashboard__loose-ends-group:first-of-type { margin-top: 0; }
+.dashboard__loose-ends-fold { margin-top: var(--space-3); }
+.dashboard__loose-ends-fold .dashboard__loose-ends-group { margin-top: 0; }
+/* Low impact folds: the label is the toggle, with a chevron after it. */
+.dashboard__loose-ends-fold > summary { list-style: none; cursor: pointer; }
+.dashboard__loose-ends-fold > summary::-webkit-details-marker { display: none; }
+.dashboard__loose-ends-fold > summary .dashboard__loose-ends-group::after { content: "\F282"; font-family: "bootstrap-icons"; margin-left: var(--space-1); display: inline-block; transition: transform .15s; }
+.dashboard__loose-ends-fold:not([open]) > summary .dashboard__loose-ends-group::after { transform: rotate(-90deg); }
+.dashboard__loose-ends-fold > summary:hover .dashboard__loose-ends-group { color: var(--color-ink-2); }
 /* A loose end's progress (dashboard/_progress.html, dashboard/progress.py):
    a thin bar of parts side by side - done (green), partly (accent / amber),
    to do (grey) - with the numbers in its tooltip; a legend on the loose
