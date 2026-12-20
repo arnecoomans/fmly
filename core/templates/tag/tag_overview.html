@@ -3,8 +3,8 @@
   The tags overview (core.views.TagListView): the tags that group others
   (e.g. "Collection"), each heading linking to its page with its
   collections as chips under it, then all other tags. Every chip shows
-  its content count for this viewer; empty tags are left out
-  (core/tags.py).
+  its content count for this viewer, a heading the total of its group
+  (each item once); empty tags are left out (core/tags.py).
 {% endcomment %}
 
 {% block title %}{% translate "tags"|capfirst %}{% endblock %}

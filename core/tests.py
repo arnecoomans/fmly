@@ -705,3 +705,30 @@ class AccountPersonAdminTests(TestCase):
     family, outsiders = page.index('label=Family'), page.index('label=Outsiders')
     self.assertTrue(family < page.index('Marinda') < outsiders < page.index('Wendy'))
     self.assertNotIn('label=Possibly family', page)                    # an empty group isn't shown
+
+
+class GroupTotalTests(TestCase):
+  """/tags/: a group's heading counts what it and every tag below it hold,
+  each item once - an item in two newspapers is one under "Krant"."""
+
+  def test_total_over_the_tags_below(self):
+    from django.contrib.auth import get_user_model
+    from django.test import RequestFactory
+    from content.models import Content
+    from core.models import Tag
+    from core.tags import tag_overview
+    user = get_user_model().objects.create(username='eigenaar')
+    krant = Tag.objects.create(name='Krant', user=user, status='p', visibility='c')
+    trouw = Tag.objects.create(name='Trouw', parent=krant, user=user, status='p', visibility='c')
+    nrc = Tag.objects.create(name='NRC', parent=krant, user=user, status='p', visibility='c')
+    bijlage = Tag.objects.create(name='Bijlage', parent=nrc, user=user, status='p', visibility='c')   # a level deeper
+    make = lambda name: Content.objects.create(name=name, kind='document', user=user, status='p', visibility='c')
+    make('Eerste').tags.add(trouw)
+    make('Tweede').tags.add(trouw, nrc)    # in two: once
+    make('Derde').tags.add(bijlage)
+    request = RequestFactory().get('/tags/')
+    request.user = user
+    groups, loose = tag_overview(request)
+    group = next(tag for tag in groups if tag.pk == krant.pk)
+    self.assertEqual((group.content_count, group.count), (3, 3))
+    self.assertEqual({t.name: t.count for t in group.listed_children}, {'NRC': 1, 'Trouw': 2})   # its children: their own

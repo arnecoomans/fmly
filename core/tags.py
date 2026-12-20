@@ -45,6 +45,9 @@ def attach_content_counts(tags, request):
   for tag_id, note_id in Note.objects.visible_to(request).filter(tags__in=ids).values_list('tags', 'pk'):
     notes[tag_id].add(note_id)
   for tag in tags:
+    # The sets themselves, for a total over a tag and those below it
+    # (tag_overview): an item under two of them counts once.
+    tag.holds = (items[tag.pk], people[tag.pk], events[tag.pk], notes[tag.pk])
     tag.content_count = len(items[tag.pk])
     tag.people_count = len(people[tag.pk])
     tag.event_count = len(events[tag.pk])
@@ -92,25 +95,46 @@ def tag_overview(request):
   tags. A tag with nothing in it for this viewer is left out, and a
   group with no non-empty children unless it holds content itself. One
   level of children; deeper levels are on the tag's own page. A tag whose
-  parent this viewer may not see counts as a root tag."""
+  parent this viewer may not see counts as a root tag. A group's counts
+  are its total: what it and every tag below it holds, each thing once
+  (an item in two newspapers is one item under "Krant")."""
   tags = attach_content_counts(filter_accessible(Tag.objects.all(), request), request)
   # A tag under a parent this viewer may not see is one of its own here (visible_path).
   shown = {tag.pk for tag in tags}
   under = lambda tag: tag.parent_id if tag.parent_id in shown else None
-  children = defaultdict(list)
+  children, below = defaultdict(list), defaultdict(list)
   for tag in tags:
-    if under(tag) and tag.count:
-      children[tag.parent_id].append(tag)
+    if under(tag):
+      below[tag.parent_id].append(tag)
+      if tag.count:
+        children[tag.parent_id].append(tag)
   groups, loose = [], []
   for tag in tags:
     if under(tag):
       continue
     if children[tag.pk]:
       tag.listed_children = sorted(children[tag.pk], key=_by_name)
+      _total(tag, below)
       groups.append(tag)
     elif tag.count:
       loose.append(tag)
   return sorted(groups, key=_by_name), sorted(loose, key=_by_name)
+
+
+def _total(tag, below):
+  """Set tag's counts to what it and all tags below it hold, each once."""
+  totals = [set(held) for held in tag.holds]
+  stack, seen = list(below[tag.pk]), {tag.pk}
+  while stack:
+    node = stack.pop()
+    if node.pk in seen:
+      continue
+    seen.add(node.pk)
+    for total, held in zip(totals, node.holds):
+      total |= held
+    stack.extend(below[node.pk])
+  tag.content_count, tag.people_count, tag.event_count, tag.note_count = (len(total) for total in totals)
+  tag.count = sum(len(total) for total in totals)
 
 
 def visible_tag_ids(request):
