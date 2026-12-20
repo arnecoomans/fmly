@@ -119,6 +119,10 @@ WSGI_APPLICATION = 'fmly.wsgi.application'
 DATABASES = {
   'default': env.db('DATABASE_URL', default=f'sqlite:///{BASE_DIR / "db.sqlite3"}'),
 }
+# SQLite (dev) can't hold Tag's nulls_distinct=False constraint: Django's
+# validation guards it there (full_clean on save); PostgreSQL (prod) has it.
+if DATABASES['default']['ENGINE'].endswith('sqlite3'):
+  SILENCED_SYSTEM_CHECKS.append('models.W047')
 
 
 # Password validation
