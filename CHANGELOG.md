@@ -9,6 +9,7 @@
 - cmnsd: **range filters** on a list - `?<field>__gte=` (`__gt`, `__lt`, `__lte`) on a date, timestamp, time or number field, and `@api_model(filter_fields=[...])` for a field that may be filtered on without being readable through the API. Items, people and events allow `date_created`
 
 ### New
+- **Documents without a transcript: Delpher first** - items with a Delpher link at the top of the list (quick: Delpher has the text), then newest first
 - **People without parents: the family first** - born with one of the archive's family names (`FAMILIES`) at the top of the list, then who married in
 - **Loose ends in two groups** - *high impact* first (comments wider than their item, marked, a role, documentation for events, a date, a birth or death, people on pictures), then *low impact*, folding (parents, colonial place names, a source for published documents, transcripts, places on their own, low resolution), each most pressing first
 - **A total per group on the tags page** - a heading such as *Krant* counts what it and every tag below it hold, an item in two of them once

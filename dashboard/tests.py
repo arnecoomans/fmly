@@ -568,6 +568,13 @@ class NoTranscriptTests(DashboardTestCase):
     self.assertEqual(list(blocks.loose_end_items('no-transcript', self.request(self.editor))), [letter])
     self.assertEqual(bar('no-transcript', self.request(self.editor))['total'], 1)   # nor counted in the documents bar
 
+  def test_delpher_first(self):
+    from content.models import Content
+    make = lambda name, source='': Content.objects.create(name=name, kind='document', user=self.editor, status='p', visibility='c', file=f'content/2026/{name}.jpg', source=source)
+    clipping = make('Knipsel', 'https://www.delpher.nl/nl/kranten/view?identifier=ddd:1')
+    letter = make('Brief')                                                       # newer, but not from Delpher
+    self.assertEqual(list(blocks.loose_end_items('no-transcript', self.request(self.editor))), [clipping, letter])
+
 
 class AccountsTests(DashboardTestCase):
   """dashboard/accounts/: waiting accounts approved or declined, activity -

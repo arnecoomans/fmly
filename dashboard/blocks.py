@@ -364,12 +364,15 @@ def _loose_end_queryset(name, request):
   if name == 'no-transcript':
     # Scanned documents nobody transcribed yet - images only: the transcribe
     # page doesn't do PDF pages yet; not the kinds that need none
-    # (NO_TRANSCRIPT_KINDS). Newest first.
+    # (NO_TRANSCRIPT_KINDS). Those from Delpher first - quick: its OCR is a
+    # start - then newest first.
+    from_delpher = models.Case(models.When(source__icontains='delpher.nl', then=models.Value(True)), default=models.Value(False), output_field=models.BooleanField())
     return (
       Content.objects.visible_to(request).listable()
       .filter(kind=Content.Kind.DOCUMENT, file__iregex=r'\.(jpe?g|png|gif|webp|tiff?)$', transcripts__isnull=True)
       .exclude(document_detail__document_kind__in=NO_TRANSCRIPT_KINDS)
-      .order_by('-date_created', '-pk')
+      .annotate(from_delpher=from_delpher)
+      .order_by('-from_delpher', '-date_created', '-pk')
     )
   if name == 'no-source':
     # Published, and nothing in *source* (spaces don't count). Newest first:
