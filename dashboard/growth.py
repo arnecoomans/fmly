@@ -60,20 +60,45 @@ KIND_SERIES = tuple(
   Series(key, label, colour) for (key, label, _kinds), colour in zip(KIND_GROUPS, ('#2a78d6', '#eb6834', '#9a4fb8', '#1baf7a', '#eda100'))
 )
 
+# The view by kind of event (?by=events): the same five-line limit - births,
+# deaths and marriages as on the view by date, history apart (added on its
+# own: no people), the rest as one.
+EVENTS = 'events'
+EVENT_GROUPS = (
+  ('births', _("births"), ('birth',)),
+  ('deaths', _("deaths"), ('death',)),
+  ('marriages', _("marriages"), ('marriage',)),
+  ('history', _("history"), ('historical',)),
+  ('other', _("other events"), None),         # everything else: residence, migration, career, engagement, divorce
+)
+EVENT_SERIES = tuple(
+  Series(key, label, colour) for (key, label, _kinds), colour in zip(EVENT_GROUPS, ('#2a78d6', '#eb6834', '#1baf7a', '#9a4fb8', '#eda100'))
+)
+
+# Per grouped view: its groups, its series, what it splits (a counted()
+# key) and that list's own "all" (the events list shows history alone
+# without ?kind=).
+GROUPINGS = {
+  KIND: (KIND_GROUPS, KIND_SERIES, 'content', {}),
+  EVENTS: (EVENT_GROUPS, EVENT_SERIES, 'events', {'kind': 'all'}),
+}
+
 
 def added_links(start, last, by=None):
   """{key: address} - each kind's list, narrowed to what was added from
-  start up to and including last. By kind: the items of the period with
-  that kind's button pressed (?kind= - the content list's own, in the
-  browser: the other kinds stay a click away); a group of several (or
-  the rest), all items of the period."""
+  start up to and including last. By kind (of item or event): the list of
+  the period with that kind's button pressed (?kind= - the list's own, in
+  the browser: the other kinds stay a click away); a group of several (or
+  the rest), all of the period."""
   from django.urls import reverse
   from core.filters.added import added_url
   until = last + timedelta(days=1)
-  if by == KIND:
+  if by in GROUPINGS:
+    groups, _series, source, every = GROUPINGS[by]
+    name = LISTS[source][0]
     return {
-      key: added_url(reverse('content:list'), start, until, **({'kind': kinds[0]} if kinds and len(kinds) == 1 else {}))
-      for key, _label, kinds in KIND_GROUPS
+      key: added_url(reverse(name), start, until, **({'kind': kinds[0]} if kinds and len(kinds) == 1 else every))
+      for key, _label, kinds in groups
     }
   return {key: added_url(reverse(name), start, until, **extra) for key, (name, extra) in LISTS.items()}
 
@@ -100,13 +125,15 @@ def counted(request):
   return {key: qs.model.objects.filter(pk__in=qs.values('pk')) for key, qs in querysets.items()}
 
 
-def counted_by_kind(request):
-  """{group: queryset} - the items counted (as counted()'s), by kind group."""
-  items = counted(request)['content']
-  known = [kind for _key, _label, kinds in KIND_GROUPS if kinds for kind in kinds]
+def counted_by_kind(request, by=KIND):
+  """{group: queryset} - the items (by=KIND) or events (by=EVENTS)
+  counted (as counted()'s), by kind group."""
+  groups, _series, source, _every = GROUPINGS[by]
+  records = counted(request)[source]
+  known = [kind for _key, _label, kinds in groups if kinds for kind in kinds]
   return {
-    key: items.filter(kind__in=kinds) if kinds else items.exclude(kind__in=known)
-    for key, _label, kinds in KIND_GROUPS
+    key: records.filter(kind__in=kinds) if kinds else records.exclude(kind__in=known)
+    for key, _label, kinds in groups
   }
 
 
@@ -163,9 +190,10 @@ def growth(request, start=None, end=None, today=None, by=None):
   """{'start', 'end', 'step', 'periods', 'series', 'first', 'by'} for
   start..end (both days; None: from the first record, up to today) - each
   period with what was added per kind and the totals at its end. by=KIND:
-  the items by kind group. None when nothing is counted yet."""
+  the items by kind group; by=EVENTS the events. None when nothing is
+  counted yet."""
   today = today or timezone.localdate()
-  querysets = counted_by_kind(request) if by == KIND else counted(request)
+  querysets = counted_by_kind(request, by) if by in GROUPINGS else counted(request)
   first = first_day(querysets)
   if first is None:
     return None
@@ -199,7 +227,7 @@ def growth(request, start=None, end=None, today=None, by=None):
     for key in querysets:
       totals[key] += row[key]
     result.append(Period(period_first, period_last, row, dict(totals)))
-  series = KIND_SERIES if by == KIND else SERIES
+  series = GROUPINGS[by][1] if by in GROUPINGS else SERIES
   return {'start': start, 'end': shown_end, 'step': step, 'periods': result, 'series': series, 'first': first, 'by': by}
 
 

@@ -1035,6 +1035,36 @@ class GrowthByKindTests(GrowthTests):
     self.assertIn('/content/?kind=document&date_created__gte=2026-10-20&date_created__lt=2026-10-21', html)
 
 
+class GrowthByEventKindTests(GrowthTests):
+  """?by=events: the events by kind group, over the same timeline."""
+
+  def event(self, kind, day):
+    from events.models import Event
+    return self.added(Event.objects.create(kind=kind, year=1900, user=self.editor, status='p'), day)
+
+  def test_groups(self):
+    from .growth import growth
+    for kind in ('birth', 'birth', 'death', 'marriage', 'historical', 'residence', 'engagement'):
+      self.event(kind, date(2026, 10, 20))
+    data = growth(self.request(self.editor), today=date(2026, 12, 1), by='events')
+    self.assertEqual([s.key for s in data['series']], ['births', 'deaths', 'marriages', 'history', 'other'])
+    self.assertEqual(data['periods'][-1].totals, {'births': 2, 'deaths': 1, 'marriages': 1, 'history': 1, 'other': 2})
+
+  def test_the_page(self):
+    self.event('birth', date(2026, 10, 20))
+    self.event('residence', date(2026, 10, 20))
+    client = Client()
+    self.reader.save()
+    client.force_login(self.reader)
+    html = client.get('/dashboard/growth/?by=events').content.decode().replace('&amp;', '&').replace('"', '')
+    self.assertIn('Births', html)
+    self.assertIn('aria-current=page>Events by kind', html)
+    html = client.get('/dashboard/growth/?by=events&from=2026-10&to=2026-10').content.decode().replace('&amp;', '&')
+    self.assertIn('/events/?kind=birth&date_created__gte=2026-10-20&date_created__lt=2026-10-21', html)
+    self.assertIn('/events/?kind=all&date_created__gte=2026-10-20&date_created__lt=2026-10-21', html)   # other: every kind
+    self.assertEqual(client.get('/dashboard/growth/image.svg?by=events').status_code, 200)
+
+
 class GrowthImageTests(GrowthTests):
   """dashboard/growth/image.svg - the view shown, square and light, to share."""
 

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FMLY\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 09:56+0100\n"
+"POT-Creation-Date: 2026-12-21 10:53+0100\n"
 "PO-Revision-Date: 2026-10-31 12:00+0100\n"
 "Last-Translator: Arne Coomans\n"
 "Language-Team: Dutch\n"
@@ -594,7 +594,7 @@ msgstr "bestand nog niet beschikbaar"
 #: content/templates/content/_content_grid.html:21
 #: content/templates/content/_content_grid.html:28 core/views.py:28
 #: dashboard/templates/dashboard/_growth_share.html:10
-#: dashboard/templates/dashboard/dashboard.html:185 dashboard/views.py:244
+#: dashboard/templates/dashboard/dashboard.html:185 dashboard/views.py:245
 #: events/views/EventListView.py:16 notes/templates/note/note_overview.html:26
 #: people/views/PersonListView.py:38
 msgid "all"
@@ -1153,7 +1153,7 @@ msgstr "persoon toevoegen"
 #: dashboard/housekeeping.py:287 dashboard/housekeeping.py:308
 #: dashboard/templates/dashboard/_growth_by_date.html:14
 #: dashboard/templates/dashboard/dashboard.html:207
-#: dashboard/templates/dashboard/loose_end.html:33 dashboard/views.py:105
+#: dashboard/templates/dashboard/loose_end.html:33 dashboard/views.py:106
 #: events/templates/event/event_calendar.html:16
 #: events/templates/event/event_detail.html:17
 #: events/templates/event/event_overview.html:10
@@ -2313,19 +2313,19 @@ msgstr "kleine impact"
 #: dashboard/templates/dashboard/dashboard.html:206
 #: dashboard/templates/dashboard/housekeeping/source-names.html:12
 #: dashboard/templates/dashboard/housekeeping/source-names.html:21
-#: dashboard/views.py:105
+#: dashboard/views.py:106
 msgid "items"
 msgstr "stukken"
 
-#: dashboard/growth.py:53 dashboard/growth.py:410
+#: dashboard/growth.py:53 dashboard/growth.py:438
 msgid "documents"
 msgstr "documenten"
 
-#: dashboard/growth.py:54 dashboard/growth.py:411
+#: dashboard/growth.py:54 dashboard/growth.py:439
 msgid "photos"
 msgstr "foto's"
 
-#: dashboard/growth.py:55 dashboard/growth.py:412
+#: dashboard/growth.py:55 dashboard/growth.py:440
 msgid "artworks"
 msgstr "kunstwerken"
 
@@ -2333,49 +2333,56 @@ msgstr "kunstwerken"
 msgid "books"
 msgstr "boeken"
 
-#: dashboard/growth.py:57 dashboard/growth.py:413
+#: dashboard/growth.py:57 dashboard/growth.py:441
 msgid "other items"
 msgstr "andere stukken"
 
-#: dashboard/growth.py:212
+#: dashboard/growth.py:68 dashboard/growth.py:445
+#: events/views/EventListView.py:17
+msgid "births"
+msgstr "geboortes"
+
+#: dashboard/growth.py:69 dashboard/growth.py:446
+#: events/views/EventListView.py:25
+msgid "deaths"
+msgstr "overlijdens"
+
+#: dashboard/growth.py:70 dashboard/growth.py:447
+#: events/views/EventListView.py:19
+msgid "marriages"
+msgstr "huwelijken"
+
+#: dashboard/growth.py:71 events/templates/event/_event.html:35
+msgid "history"
+msgstr "geschiedenis"
+
+#: dashboard/growth.py:72 dashboard/growth.py:448
+msgid "other events"
+msgstr "andere gebeurtenissen"
+
+#: dashboard/growth.py:240
 msgid "everything"
 msgstr "alles"
 
-#: dashboard/growth.py:212
+#: dashboard/growth.py:240
 msgid "last 12 months"
 msgstr "laatste 12 maanden"
 
-#: dashboard/growth.py:212
+#: dashboard/growth.py:240
 msgid "last 60 days"
 msgstr "laatste 60 dagen"
 
-#: dashboard/growth.py:214
+#: dashboard/growth.py:242
 msgid "since FMLY 3.0"
 msgstr "sinds FMLY 3.0"
 
-#: dashboard/growth.py:280
+#: dashboard/growth.py:308
 #, python-format
 msgid "week of %(day)s"
 msgstr "week van %(day)s"
 
-#: dashboard/growth.py:417 events/views/EventListView.py:17
-msgid "births"
-msgstr "geboortes"
-
-#: dashboard/growth.py:418 events/views/EventListView.py:25
-msgid "deaths"
-msgstr "overlijdens"
-
-#: dashboard/growth.py:419 events/views/EventListView.py:19
-msgid "marriages"
-msgstr "huwelijken"
-
-#: dashboard/growth.py:420
-msgid "other events"
-msgstr "andere gebeurtenissen"
-
-#: dashboard/growth.py:424
-#: dashboard/templates/dashboard/_growth_by_date.html:29 dashboard/views.py:105
+#: dashboard/growth.py:452
+#: dashboard/templates/dashboard/_growth_by_date.html:29 dashboard/views.py:106
 msgid "family members alive"
 msgstr "familieleden in leven"
 
@@ -2763,7 +2770,7 @@ msgstr "decennium"
 msgid "the archive over the years"
 msgstr "het archief door de jaren"
 
-#: dashboard/templates/dashboard/_growth_chart.html:26 dashboard/views.py:136
+#: dashboard/templates/dashboard/_growth_chart.html:26 dashboard/views.py:137
 msgid "in the archive"
 msgstr "in het archief"
 
@@ -3005,8 +3012,12 @@ msgid "The numbers in the table lead to what was added."
 msgstr "De getallen in de tabel leiden naar wat er is toegevoegd."
 
 #: dashboard/templates/dashboard/growth.html:52
-msgid "Photos and artworks together, recordings and objects as other items."
-msgstr "Foto's en kunstwerken samen, opnames en voorwerpen als andere stukken."
+msgid "Recordings and objects as other items."
+msgstr "Opnames en voorwerpen als andere stukken."
+
+#: dashboard/templates/dashboard/growth.html:52
+msgid "Residence, migration, career, engagement and divorce as other events."
+msgstr "Woonplaats, migratie, loopbaan, verloving en scheiding als andere gebeurtenissen."
 
 #: dashboard/templates/dashboard/growth.html:52
 msgid "As you may see them; people: family only. Counted from what's in the archive today, by when it was added - something deleted since is missing from earlier periods too."
@@ -3304,99 +3315,103 @@ msgid "items by kind"
 msgstr "stukken per soort"
 
 #: dashboard/views.py:90
+msgid "events by kind"
+msgstr "gebeurtenissen per soort"
+
+#: dashboard/views.py:91
 msgid "by date"
 msgstr "naar datum"
 
-#: dashboard/views.py:125
+#: dashboard/views.py:126
 msgid "added per month"
 msgstr "toegevoegd per maand"
 
-#: dashboard/views.py:125
+#: dashboard/views.py:126
 msgid "added per week"
 msgstr "toegevoegd per week"
 
-#: dashboard/views.py:125
+#: dashboard/views.py:126
 msgid "added per day"
 msgstr "toegevoegd per dag"
 
-#: dashboard/views.py:146
+#: dashboard/views.py:147
 msgid "by month"
 msgstr "per maand"
 
-#: dashboard/views.py:146
+#: dashboard/views.py:147
 msgid "by week"
 msgstr "per week"
 
-#: dashboard/views.py:146
+#: dashboard/views.py:147
 msgid "by day"
 msgstr "per dag"
 
-#: dashboard/views.py:278
+#: dashboard/views.py:279
 msgid "Back on the list."
 msgstr "Terug op de lijst."
 
-#: dashboard/views.py:284
+#: dashboard/views.py:285
 msgid "Off the list - fine as it is."
 msgstr "Van de lijst - prima zo."
 
-#: dashboard/views.py:346
+#: dashboard/views.py:347
 #, python-format
 msgid "%(n)s record purged."
 msgid_plural "%(n)s records purged."
 msgstr[0] "%(n)s record definitief verwijderd."
 msgstr[1] "%(n)s records definitief verwijderd."
 
-#: dashboard/views.py:356
+#: dashboard/views.py:357
 #, python-format
 msgid "%(n)s file deleted."
 msgid_plural "%(n)s files deleted."
 msgstr[0] "%(n)s bestand verwijderd."
 msgstr[1] "%(n)s bestanden verwijderd."
 
-#: dashboard/views.py:366
+#: dashboard/views.py:367
 #, python-format
 msgid "%(n)s tag deleted."
 msgid_plural "%(n)s tags deleted."
 msgstr[0] "%(n)s tag verwijderd."
 msgstr[1] "%(n)s tags verwijderd."
 
-#: dashboard/views.py:366
+#: dashboard/views.py:367
 #, python-format
 msgid "%(n)s place deleted."
 msgid_plural "%(n)s places deleted."
 msgstr[0] "%(n)s plaats verwijderd."
 msgstr[1] "%(n)s plaatsen verwijderd."
 
-#: dashboard/views.py:370
+#: dashboard/views.py:371
 msgid "Nothing selected."
 msgstr "Niets geselecteerd."
 
-#: dashboard/views.py:440
+#: dashboard/views.py:441
 #, python-format
 msgid "%(name)s can sign in now."
 msgstr "%(name)s kan nu inloggen."
 
-#: dashboard/views.py:446
+#: dashboard/views.py:447
 #, python-format
 msgid "%(name)s has no email address - let them know yourself."
 msgstr "%(name)s heeft geen e-mailadres - laat het hen zelf weten."
 
-#: dashboard/views.py:451
+#: dashboard/views.py:452
 #, python-format
 msgid "The mail to %(name)s didn't go out - let them know yourself."
 msgstr "De mail aan %(name)s is niet verstuurd - laat het hen zelf weten."
 
-#: dashboard/views.py:453
+#: dashboard/views.py:454
 #, python-format
 msgid "%(name)s has been sent an email."
 msgstr "%(name)s heeft een e-mail gekregen."
 
-#: dashboard/views.py:458
+#: dashboard/views.py:459
 #, python-format
 msgid "%(name)s was declined and removed."
 msgstr "%(name)s is afgewezen en verwijderd."
 
-#: dashboard/views.py:460
+#: dashboard/views.py:461
 #, python-format
 msgid "%(name)s isn't waiting for approval."
 msgstr "%(name)s wacht niet op goedkeuring."
@@ -3569,10 +3584,6 @@ msgstr "Tot 12 mei 1701 stapten de Nederlandse gewesten op verschillende momente
 #: events/templates/event/_event.html:31
 msgid "you came here through this event"
 msgstr "je kwam hier via deze gebeurtenis"
-
-#: events/templates/event/_event.html:35
-msgid "history"
-msgstr "geschiedenis"
 
 #: events/templates/event/_event.html:36
 msgid "same day"

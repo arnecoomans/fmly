@@ -49,7 +49,7 @@
 
     <p class="growth__caption">
       {% if step != 'day' %}{% translate "Click a bar to zoom in." %}{% endif %} {% translate "The numbers in the table lead to what was added." %}
-      {% if by == 'kind' %}{% translate "Photos and artworks together, recordings and objects as other items." %} {% endif %}{% translate "As you may see them; people: family only. Counted from what's in the archive today, by when it was added - something deleted since is missing from earlier periods too." %}
+      {% if by == 'kind' %}{% translate "Recordings and objects as other items." %} {% elif by == 'events' %}{% translate "Residence, migration, career, engagement and divorce as other events." %} {% endif %}{% translate "As you may see them; people: family only. Counted from what's in the archive today, by when it was added - something deleted since is missing from earlier periods too." %}
     </p>
 
     {% include 'dashboard/_growth_share.html' %}

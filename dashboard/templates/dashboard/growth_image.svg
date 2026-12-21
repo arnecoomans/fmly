@@ -31,7 +31,7 @@
   <rect width="100%" height="100%" fill="#FFFFFF"/>
 
   <text class="title" x="{{ chart.left }}" y="92">{% translate "the archive over the years"|capfirst %}</text>
-  <text class="sub" x="{{ chart.left }}" y="134">{{ data.start|date:"j F Y" }} – {{ data.end|date:"j F Y" }}{% if by %} · {% translate "items by kind" %}{% endif %}</text>
+  <text class="sub" x="{{ chart.left }}" y="134">{{ data.start|date:"j F Y" }} – {{ data.end|date:"j F Y" }}{% if by == 'kind' %} · {% translate "items by kind" %}{% elif by == 'events' %} · {% translate "events by kind" %}{% endif %}</text>
   {% if panel == 'added' %}
   <text class="legend" x="{{ chart.left }}" y="186">{% for sum in chart.added_sums %}<tspan fill="{{ sum.series.colour }}"{% if not forloop.first %} dx="30"{% endif %}>■</tspan> {{ sum.series.label|capfirst }} <tspan class="n">+{{ sum.total }}</tspan>{% endfor %}</text>
   {% else %}

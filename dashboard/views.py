@@ -72,7 +72,7 @@ class GrowthView(LoginRequiredMixin, TemplateView):
   growth.py): items, people, events and transcripts as this viewer may
   see them, in total and added per period. ?from=&to= (a month 2023-12 or
   a day 2023-12-04) zooms in; each period's bar is a link to it. ?by=kind:
-  the items by kind. ?by=date: not when things were added but the years
+  the items by kind, ?by=events the events. ?by=date: not when things were added but the years
   they're about - items and events per decade (growth.by_date), its own
   chart and table, no periods. For everyone signed in."""
   template_name = 'dashboard/growth.html'
@@ -83,10 +83,11 @@ class GrowthView(LoginRequiredMixin, TemplateView):
     context = super().get_context_data(**kwargs)
     get = self.request.GET
     start, end = growth.parse_bound(get.get('from')), growth.parse_bound(get.get('to'), end=True)
-    by = get.get('by') if get.get('by') in (growth.KIND, growth.DATE) else None
+    by = get.get('by') if get.get('by') in (growth.KIND, growth.EVENTS, growth.DATE) else None
     context['views'] = [
       {'label': _("the archive"), 'url': '?', 'active': by is None},
       {'label': _("items by kind"), 'url': '?by=kind', 'active': by == growth.KIND},
+      {'label': _("events by kind"), 'url': '?by=events', 'active': by == growth.EVENTS},
       {'label': _("by date"), 'url': '?by=date', 'active': by == growth.DATE},
     ]
     context['by'] = by
