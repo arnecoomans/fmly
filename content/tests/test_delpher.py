@@ -152,3 +152,14 @@ class DelpherSourcesTests(ContentTestCase):
     self.assertEqual(self.papers(other), [])
     self.assertIn('2 newspaper item(s): 1 tagged, 1 had the tag', out)
     self.assertIn('nosuchtoken: no such item', out)
+
+  def test_pending_counts_without_fetching(self):
+    self.item('Eerste'), self.item('Tweede')
+    self.item('Gedaan').tags.add(self.paper('Trouw'))
+    out = self.run_command([], '--pending')                                       # no titles: a fetch would fail
+    self.assertEqual(out.strip(), '2 Delpher newspaper item(s) without a newspaper tag - run: python manage.py delpher_sources')
+    self.assertIn('1 Delpher newspaper item(s) to check', self.run_command([], '--check', '--pending'))
+
+  def test_pending_is_silent_with_nothing_to_do(self):
+    self.item('Gedaan').tags.add(self.paper('Trouw'))
+    self.assertEqual(self.run_command([], '--pending'), '')

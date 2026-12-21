@@ -24,5 +24,9 @@ python manage.py login_links_cleanup
 # (queryset.update, a data migration) - or call it from that migration.
 # python manage.py mentions_index
 
+# Delpher newspaper items without their paper's tag: a hint only - counts,
+# fetches nothing (the run itself reads Delpher, 15 pages at a time: by hand).
+python manage.py delpher_sources --pending
+
 # Warnings worth seeing after an update, e.g. a missing OCR language.
 python manage.py check

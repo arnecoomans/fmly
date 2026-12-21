@@ -22,7 +22,8 @@ class Command(BaseCommand):
     "delpher_sources_check reads those. --token <token> (repeatable) does "
     "only those items, tagged or not. --start N skips the first N (a dry "
     "run in batches - the summary gives N). Idempotent. --dry-run changes "
-    "nothing."
+    "nothing. --pending only counts, fetches nothing: silent when there is "
+    "nothing to do (.post_update.sh)."
   )
 
   def add_arguments(self, parser):
@@ -32,6 +33,7 @@ class Command(BaseCommand):
     parser.add_argument('--limit', type=int, default=15, help="At most N Delpher pages a run (default: 15; 0: no limit).")
     parser.add_argument('--token', action='append', default=[], help="Only this item (its token) - tagged or not; repeat for more.")
     parser.add_argument('--start', type=int, default=0, help="Skip the first N items - the next batch (the summary says where).")
+    parser.add_argument('--pending', action='store_true', help="Only say how many items there are to do, if any - fetches nothing.")
 
   def handle(self, *args, **options):
     dry_run = options['dry_run']
@@ -56,6 +58,14 @@ class Command(BaseCommand):
       with_paper = Content.objects.filter(tags__parent=parent).values('pk')
       items = items.filter(pk__in=with_paper) if self.tagged_only else items.exclude(pk__in=with_paper)
       items = [item for item in items.prefetch_related('tags').order_by('pk') if is_newspaper_url(item.source)]
+    if options['pending']:
+      # A hint after an update: nothing fetched, nothing said when none.
+      if items:
+        self.stdout.write(self.style.WARNING(
+          f"{len(items)} Delpher newspaper item(s) {'to check' if self.tagged_only else 'without a newspaper tag'}"
+          f" - run: python manage.py {'delpher_sources_check' if self.tagged_only else 'delpher_sources'}"
+        ))
+      return
     start = options['start']
     if start and start >= len(items):
       self.stdout.write(self.style.WARNING(f"--start {start}: there are only {len(items)} item(s) - nothing left."))
