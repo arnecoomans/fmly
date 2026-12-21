@@ -149,6 +149,14 @@ class TranscribePageTests(TestCase):
     self.assertEqual(data['child']['edit'], f'{self.base()}{created.pk}/')
     self.assertEqual(data['modified'], created.date_modified.isoformat())
 
+  def test_start_again(self):
+    html = self.html('?left=image')
+    self.assertIn(f'data-reset-url=/api/content/{self.item.token}/children/transcripts/{self.original.pk}/delete/', html)
+    self.assertIn('data-reset-next=?left=image&transcript=new', html)
+    self.assertNotIn('data-reset-url', self.html('?transcript=new'))         # nothing to remove yet
+    no_delete = self.user('helper', 'add_transcript', 'change_transcript')
+    self.assertNotIn('data-reset-url', self.html(user=no_delete))
+
   def test_transcribe_is_a_reserved_slug(self):
     named = Content.objects.create(name='Transcribe', kind='photo', user=self.editor, status='p', visibility='c')
     self.assertNotEqual(named.slug, 'transcribe')

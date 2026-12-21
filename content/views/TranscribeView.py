@@ -84,6 +84,11 @@ class TranscribeView(LoginRequiredMixin, TemplateView):
     query = request.GET.copy()
     query.pop('left', None)
     switch = lambda value: f"?{query.urlencode()}{'&' if query else ''}left={value}"
+    # Start again: remove this transcript (cmnsd's child delete, logged)
+    # and open a new one in its place - for an automatic text that's no use.
+    fresh = request.GET.copy()
+    fresh['transcript'] = 'new'
+    can_reset = bool(transcript and perms['delete'] and perms['add'])
 
     context.update({
       'left': left,
@@ -106,6 +111,8 @@ class TranscribeView(LoginRequiredMixin, TemplateView):
       'form_action': action,
       'modified': _modified(transcript) if transcript else '',
       'can_add': perms['add'],
+      'reset_url': child_urls('content', content, 'transcripts', transcript)['delete'] if can_reset else '',
+      'reset_next': f"?{fresh.urlencode()}",
       **self._pages(content, request),
     })
     return context

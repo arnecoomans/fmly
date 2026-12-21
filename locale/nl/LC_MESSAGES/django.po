@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FMLY\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 17:43+0100\n"
+"POT-Creation-Date: 2026-12-21 09:30+0100\n"
 "PO-Revision-Date: 2026-10-31 12:00+0100\n"
 "Last-Translator: Arne Coomans\n"
 "Language-Team: Dutch\n"
@@ -174,12 +174,12 @@ msgstr "hoe het gemaakt is"
 msgid "transcription incomplete"
 msgstr "transcriptie onvolledig"
 
-#: content/forms.py:256 content/templates/content/transcribe.html:105
+#: content/forms.py:256 content/templates/content/transcribe.html:107
 #: notes/forms.py:30
 msgid "text"
 msgstr "tekst"
 
-#: content/forms.py:258 content/templates/content/transcribe.html:105
+#: content/forms.py:258 content/templates/content/transcribe.html:107
 msgid "@ mention"
 msgstr "@ noemen"
 
@@ -351,13 +351,13 @@ msgstr "eigenaar"
 msgid "mentioned"
 msgstr "genoemd"
 
-#: content/models/Transcript.py:25 content/templates/content/transcribe.html:61
+#: content/models/Transcript.py:25 content/templates/content/transcribe.html:62
 msgid "original"
 msgstr "origineel"
 
 #: content/models/Transcript.py:26
 #: content/templates/content/content_detail.html:119
-#: content/templates/content/transcribe.html:28
+#: content/templates/content/transcribe.html:29
 msgid "translation"
 msgstr "vertaling"
 
@@ -762,8 +762,8 @@ msgstr "transcriptie"
 #: content/templates/content/_transcript_badge.html:10
 #: content/templates/content/children/transcripts.html:12
 #: content/templates/content/content_detail.html:130
-#: content/templates/content/transcribe.html:28
-#: content/templates/content/transcribe.html:61
+#: content/templates/content/transcribe.html:29
+#: content/templates/content/transcribe.html:62
 #: dashboard/templates/dashboard/loose_end.html:43
 msgid "incomplete"
 msgstr "onvolledig"
@@ -952,7 +952,7 @@ msgid "view larger"
 msgstr "groter bekijken"
 
 #: content/templates/content/content_detail.html:42
-#: content/templates/content/transcribe.html:87
+#: content/templates/content/transcribe.html:89
 msgid "close"
 msgstr "sluiten"
 
@@ -977,14 +977,14 @@ msgstr "volgende"
 
 #: content/templates/content/content_detail.html:44
 #: content/templates/content/forms/thumbnail.html:21
-#: content/templates/content/transcribe.html:68
+#: content/templates/content/transcribe.html:69
 #: people/templates/person/forms/portrait.html:37
 msgid "zoom in"
 msgstr "inzoomen"
 
 #: content/templates/content/content_detail.html:44
 #: content/templates/content/forms/thumbnail.html:22
-#: content/templates/content/transcribe.html:69
+#: content/templates/content/transcribe.html:70
 #: people/templates/person/forms/portrait.html:38
 msgid "zoom out"
 msgstr "uitzoomen"
@@ -1010,7 +1010,7 @@ msgstr "downloaden"
 
 #: content/templates/content/content_detail.html:103
 #: content/templates/content/content_detail.html:114
-#: content/templates/content/transcribe.html:15
+#: content/templates/content/transcribe.html:16
 msgid "transcribe"
 msgstr "transcriberen"
 
@@ -1352,99 +1352,111 @@ msgstr[1] "%(counter)s concepten"
 msgid "the oldest %(when)s ago"
 msgstr "het oudste %(when)s geleden"
 
-#: content/templates/content/transcribe.html:26 dashboard/growth.py:38
+#: content/templates/content/transcribe.html:27 dashboard/growth.py:38
 msgid "transcripts"
 msgstr "transcripties"
 
-#: content/templates/content/transcribe.html:30
+#: content/templates/content/transcribe.html:31
 msgid "new"
 msgstr "nieuw"
 
-#: content/templates/content/transcribe.html:33
+#: content/templates/content/transcribe.html:34
 msgid "show on the left"
 msgstr "links tonen"
 
-#: content/templates/content/transcribe.html:34
+#: content/templates/content/transcribe.html:35
 msgid "image"
 msgstr "afbeelding"
 
-#: content/templates/content/transcribe.html:35
+#: content/templates/content/transcribe.html:36
 msgid "original text"
 msgstr "oorspronkelijke tekst"
 
-#: content/templates/content/transcribe.html:36
+#: content/templates/content/transcribe.html:37
 msgid "Delpher text"
 msgstr "Delpher-tekst"
 
-#: content/templates/content/transcribe.html:40
+#: content/templates/content/transcribe.html:41
 #: core/templates/comment/comment_overview.html:41
 msgid "pages"
 msgstr "pagina's"
 
-#: content/templates/content/transcribe.html:41
+#: content/templates/content/transcribe.html:42
 msgid "previous page"
 msgstr "vorige pagina"
 
-#: content/templates/content/transcribe.html:42
+#: content/templates/content/transcribe.html:43
 #, python-format
 msgid "page %(number)s of %(count)s"
 msgstr "pagina %(number)s van %(count)s"
 
-#: content/templates/content/transcribe.html:43
+#: content/templates/content/transcribe.html:44
 msgid "next page"
 msgstr "volgende pagina"
 
-#: content/templates/content/transcribe.html:52
+#: content/templates/content/transcribe.html:53
 msgid "Delpher - the article's text"
 msgstr "Delpher - de tekst van het artikel"
 
-#: content/templates/content/transcribe.html:70
+#: content/templates/content/transcribe.html:71
 msgid "fit"
 msgstr "passend"
 
-#: content/templates/content/transcribe.html:71
+#: content/templates/content/transcribe.html:72
 msgid "rotate"
 msgstr "draaien"
 
-#: content/templates/content/transcribe.html:76
+#: content/templates/content/transcribe.html:77
 msgid "This item has no image to show here."
 msgstr "Dit stuk heeft geen afbeelding om hier te tonen."
 
-#: content/templates/content/transcribe.html:76
+#: content/templates/content/transcribe.html:77
 msgid "open the original"
 msgstr "het origineel openen"
 
-#: content/templates/content/transcribe.html:89
+#: content/templates/content/transcribe.html:88
+msgid "remove this transcript and start again"
+msgstr "deze transcriptie verwijderen en opnieuw beginnen"
+
+#: content/templates/content/transcribe.html:88
+msgid "start again"
+msgstr "opnieuw beginnen"
+
+#: content/templates/content/transcribe.html:91
 msgid "saving…"
 msgstr "opslaan…"
 
-#: content/templates/content/transcribe.html:89
+#: content/templates/content/transcribe.html:91
 msgid "saved"
 msgstr "opgeslagen"
 
-#: content/templates/content/transcribe.html:90
+#: content/templates/content/transcribe.html:92
 msgid "not saved yet"
 msgstr "nog niet opgeslagen"
 
-#: content/templates/content/transcribe.html:90
+#: content/templates/content/transcribe.html:92
 msgid "not saved"
 msgstr "niet opgeslagen"
 
-#: content/templates/content/transcribe.html:105
+#: content/templates/content/transcribe.html:107
 msgid "Type what is written - a ? where you can’t read it."
 msgstr "Typ wat er staat - een ? waar je het niet kunt lezen."
 
-#: content/templates/content/transcribe.html:107
+#: content/templates/content/transcribe.html:109
 msgid "Saves itself · Ctrl+S saves now · Alt + arrows / plus / minus moves the image"
 msgstr "Slaat zichzelf op · Ctrl+S slaat nu op · Alt + pijlen / plus / min verplaatst de afbeelding"
 
-#: content/templates/content/transcribe.html:122
+#: content/templates/content/transcribe.html:124
 msgid "Replace your text with this?"
 msgstr "Je tekst hierdoor vervangen?"
 
-#: content/templates/content/transcribe.html:124
+#: content/templates/content/transcribe.html:126
 msgid "Fetching…"
 msgstr "Ophalen…"
+
+#: content/templates/content/transcribe.html:148
+msgid "Remove this transcript and start again? Its text is gone."
+msgstr "Deze transcriptie verwijderen en opnieuw beginnen? De tekst is dan weg."
 
 #: content/templates/content/upload.html:17
 msgid "Each file becomes a draft in your inbox, visible only to you until you publish it. Describe it there - pages of one letter or album can be made one item."
@@ -2289,11 +2301,11 @@ msgstr "losse plaatsen (nergens onder, niets eronder)"
 msgid "images in low resolution"
 msgstr "afbeeldingen in lage resolutie"
 
-#: dashboard/blocks.py:495
+#: dashboard/blocks.py:498
 msgid "high impact"
 msgstr "grote impact"
 
-#: dashboard/blocks.py:495
+#: dashboard/blocks.py:498
 msgid "low impact"
 msgstr "kleine impact"
 

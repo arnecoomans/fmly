@@ -6,7 +6,8 @@
   (autosave.js - through cmnsd's child-record endpoints, the same checks as
   on the item page). Full height, no site header or footer: the work is the
   page. Top bar: back to the item, the transcripts as tabs (+ new), the
-  pages of the whole and its parts, and Close - usable only once
+  pages of the whole and its parts, Start again (remove this transcript,
+  after asking, and open a new one) and Close - usable only once
   everything is saved (autosave.js). The left side shows the image or - to
   translate - the original's text (?left=image|original; a translation
   opens on the original).
@@ -84,6 +85,7 @@
           <label class="transcribe__field">{{ field.label|capfirst }} {{ field }}</label>
         {% endif %}{% endfor %}
         <label class="transcribe__check">{{ form.incomplete }} {{ form.incomplete.label|capfirst }}</label>
+        {% if reset_url %}<button type="button" class="btn btn--secondary btn--sm transcribe__reset" data-reset-url="{{ reset_url }}" data-reset-next="{{ reset_next }}" title="{% translate 'remove this transcript and start again'|capfirst %}"><i class="bi bi-arrow-counterclockwise"></i> {% translate "start again"|capfirst %}</button>{% endif %}
         <a class="btn btn--primary btn--sm transcribe__close" href="{{ content.get_absolute_url }}" data-autosave-close="transcribe-form">{% translate "close"|capfirst %}</a>
         <span class="transcribe__status" data-autosave-status aria-live="polite"
               data-text-saving="{% translate 'saving…'|capfirst %}" data-text-saved="{% translate 'saved'|capfirst %}"
@@ -136,6 +138,23 @@
     guessBox.querySelectorAll('.transcribe__source').forEach((el) => { el.hidden = true; });
     text.dispatchEvent(new Event('input', { bubbles: true }));   // autosave takes it from here
     text.focus();
+  });
+
+  // Start again: after an "are you sure", remove this transcript and open a
+  // new one - the form taken off the page first, so autosave neither saves
+  // into the removed one nor warns about leaving.
+  document.querySelector('.transcribe__reset')?.addEventListener('click', async (event) => {
+    const button = event.currentTarget;
+    if (!window.confirm("{% translate 'Remove this transcript and start again? Its text is gone.' %}")) return;
+    button.disabled = true;
+    const { ok, data } = await request(button.dataset.resetUrl, { method: 'POST', messages: 'keep' });
+    if (!ok) {
+      button.disabled = false;
+      window.alert(data.error);
+      return;
+    }
+    document.querySelector('.transcribe__form').remove();
+    window.location.replace(button.dataset.resetNext);
   });
 
   // A new transcript, once saved, gets its own address - so a reload opens it.
