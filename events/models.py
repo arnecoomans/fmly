@@ -35,6 +35,9 @@ class Event(MentionableSourceMixin, TimestampMixin, TokenMixin, StatusMixin, Own
             CommentableMixin, models.Model):
   class Kind(models.TextChoices):
     BIRTH = "birth", _("birth")
+    # Names itself, as a birth - its own event, not the birth's date: before
+    # the civil registry (1811) often the only record there is. GEDCOM BAPM.
+    BAPTISM = "baptism", _("baptism")
     DEATH = "death", _("death")
     # Names itself, as a marriage - but makes no partners: an engagement
     # can be broken off. GEDCOM ENGA.
@@ -47,6 +50,9 @@ class Event(MentionableSourceMixin, TimestampMixin, TokenMixin, StatusMixin, Own
     # population register; the source in the description). GEDCOM RESI.
     # A person's own event like any other (issue #465).
     RESIDENCE = "residence", _("residence")
+    # School, an exam, a degree - the title says which: "Geslaagd voor
+    # Candidaatsexamen Indologie". GEDCOM EDUC (a doctorate: GRAD).
+    EDUCATION = "education", _("education")
     # A career, step by step - the title says which: "Aanstelling als
     # Beheerder bij departement Zoutaanmaak". An appointment is GEDCOM OCCU
     # (the position, dated); a discharge (ontslag, pension) RETI. Leave, a
@@ -58,7 +64,7 @@ class Event(MentionableSourceMixin, TimestampMixin, TokenMixin, StatusMixin, Own
 
   # Kinds that name themselves ("Marriage", with its people): no title -
   # the forms hide the field, clean() clears it (events/forms.py).
-  UNTITLED_KINDS = (Kind.BIRTH, Kind.DEATH, Kind.ENGAGEMENT, Kind.MARRIAGE, Kind.DIVORCE)
+  UNTITLED_KINDS = (Kind.BIRTH, Kind.BAPTISM, Kind.DEATH, Kind.ENGAGEMENT, Kind.MARRIAGE, Kind.DIVORCE)
 
   # Published from the start, like people (the site's default status is
   # concept); deleting is a status (StatusMixin): hidden from everyone,

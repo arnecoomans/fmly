@@ -69,7 +69,7 @@ EVENT_GROUPS = (
   ('deaths', _("deaths"), ('death',)),
   ('marriages', _("marriages"), ('marriage',)),
   ('history', _("history"), ('historical',)),
-  ('other', _("other events"), None),         # everything else: residence, migration, career, engagement, divorce
+  ('other', _("other events"), None),         # everything else: baptism, education, residence, migration, career, engagement, divorce
 )
 EVENT_SERIES = tuple(
   Series(key, label, colour) for (key, label, _kinds), colour in zip(EVENT_GROUPS, ('#2a78d6', '#eb6834', '#1baf7a', '#9a4fb8', '#eda100'))

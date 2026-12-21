@@ -9,6 +9,7 @@
 - cmnsd: **range filters** on a list - `?<field>__gte=` (`__gt`, `__lt`, `__lte`) on a date, timestamp, time or number field, and `@api_model(filter_fields=[...])` for a field that may be filtered on without being readable through the API. Items, people and events allow `date_created`
 
 ### New
+- **Two event kinds: baptism and education** - a baptism names itself, as a birth (GEDCOM BAPM; before 1811 often the only record); education - school, an exam, a degree - keeps its title (GEDCOM EDUC). Each with its symbol and its pill on the events list
 - **How it grew: events by kind** - a view of its own (`?by=events`): births, deaths, marriages, history and other events, in total and added per period, each number leading to that kind's events of the period; and as an image to share
 - **How it grew: the last 60 days, and photos apart from artworks** - a *last 60 days* period above the chart (by day), and photos and artworks each their own line and bar, by kind and by date
 - **Start again on the transcribe page** - removes this transcript, after an "are you sure", and opens a new one in its place: for an automatic text that's of no use (with the permission to remove and add transcripts)

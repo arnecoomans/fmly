@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FMLY\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 10:53+0100\n"
+"POT-Creation-Date: 2026-12-21 18:53+0100\n"
 "PO-Revision-Date: 2026-10-31 12:00+0100\n"
 "Last-Translator: Arne Coomans\n"
 "Language-Team: Dutch\n"
@@ -228,8 +228,8 @@ msgid "Chinese"
 msgstr "Chinees"
 
 #: content/languages.py:21 content/models/details.py:16
-#: content/models/details.py:38 events/models.py:57
-#: events/views/EventListView.py:26 people/models/Person.py:35
+#: content/models/details.py:38 events/models.py:63
+#: events/views/EventListView.py:28 people/models/Person.py:35
 #: people/models/PersonRelations.py:9
 msgid "other"
 msgstr "anders"
@@ -401,7 +401,7 @@ msgstr "groep"
 msgid "candid"
 msgstr "spontaan"
 
-#: content/models/details.py:15 events/models.py:56
+#: content/models/details.py:15 events/models.py:62
 #: events/views/EventListView.py:15
 msgid "historical"
 msgstr "historisch"
@@ -2343,12 +2343,12 @@ msgid "births"
 msgstr "geboortes"
 
 #: dashboard/growth.py:69 dashboard/growth.py:446
-#: events/views/EventListView.py:25
+#: events/views/EventListView.py:27
 msgid "deaths"
 msgstr "overlijdens"
 
 #: dashboard/growth.py:70 dashboard/growth.py:447
-#: events/views/EventListView.py:19
+#: events/views/EventListView.py:20
 msgid "marriages"
 msgstr "huwelijken"
 
@@ -3016,8 +3016,8 @@ msgid "Recordings and objects as other items."
 msgstr "Opnames en voorwerpen als andere stukken."
 
 #: dashboard/templates/dashboard/growth.html:52
-msgid "Residence, migration, career, engagement and divorce as other events."
-msgstr "Woonplaats, migratie, loopbaan, verloving en scheiding als andere gebeurtenissen."
+msgid "Baptism, education, residence, migration, career, engagement and divorce as other events."
+msgstr "Doop, opleiding, woonplaats, migratie, loopbaan, verloving en scheiding als andere gebeurtenissen."
 
 #: dashboard/templates/dashboard/growth.html:52
 msgid "As you may see them; people: family only. Counted from what's in the archive today, by when it was added - something deleted since is missing from earlier periods too."
@@ -3504,75 +3504,83 @@ msgstr "Je mag hun familie niet wijzigen."
 msgid "%(name)s wasn't linked as a partner: %(reason)s"
 msgstr "%(name)s is niet als partner gekoppeld: %(reason)s"
 
-#: events/models.py:37 events/models.py:345
+#: events/models.py:37 events/models.py:351
 #: people/templates/person/blocks/birth.html:18
 msgid "birth"
 msgstr "geboorte"
 
-#: events/models.py:38 events/models.py:345
+#: events/models.py:40
+msgid "baptism"
+msgstr "doop"
+
+#: events/models.py:41 events/models.py:351
 #: people/templates/person/blocks/death.html:20
 msgid "death"
 msgstr "overlijden"
 
-#: events/models.py:41
+#: events/models.py:44
 msgid "engagement"
 msgstr "verloving"
 
-#: events/models.py:42
+#: events/models.py:45
 msgid "marriage"
 msgstr "huwelijk"
 
-#: events/models.py:43
+#: events/models.py:46
 msgid "divorce"
 msgstr "scheiding"
 
-#: events/models.py:44
+#: events/models.py:47
 msgid "migration"
 msgstr "migratie"
 
-#: events/models.py:49
+#: events/models.py:52
 msgid "residence"
 msgstr "woonplaats"
 
-#: events/models.py:54
+#: events/models.py:55 events/views/EventListView.py:24
+msgid "education"
+msgstr "opleiding"
+
+#: events/models.py:60
 msgid "appointment"
 msgstr "aanstelling"
 
-#: events/models.py:55
+#: events/models.py:61
 msgid "discharge"
 msgstr "ontslag"
 
-#: events/models.py:105
+#: events/models.py:111
 msgid "Events this one is background for: what made them possible, or explains them"
 msgstr "Gebeurtenissen waar deze de achtergrond van is: wat ze mogelijk maakte, of verklaart"
 
-#: events/models.py:149
+#: events/models.py:155
 msgid "An event can't be background for itself."
 msgstr "Een gebeurtenis kan geen achtergrond van zichzelf zijn."
 
-#: events/models.py:151
+#: events/models.py:157
 msgid "Background is for the people in an event - add them first."
 msgstr "Achtergrond is voor de personen bij een gebeurtenis - voeg die eerst toe."
 
-#: events/models.py:286
+#: events/models.py:292
 msgid "That page isn't part of this item."
 msgstr "Die pagina hoort niet bij dit stuk."
 
-#: events/models.py:291
+#: events/models.py:297
 #, python-format
 msgid "Documented by “%(item)s” now."
 msgstr "Nu bewezen door “%(item)s”."
 
-#: events/models.py:302
+#: events/models.py:308
 msgid "Say what it was - required for kind 'other'."
 msgstr "Zeg wat het was - verplicht bij de soort 'anders'."
 
-#: events/models.py:347
+#: events/models.py:353
 #, python-format
 msgid "A %(kind)s is one person's - make one for each (twins too)."
 msgstr "Een %(kind)s hoort bij één persoon - maak er een per persoon (ook bij een tweeling)."
 
-#: events/models.py:353
+#: events/models.py:359
 #, python-format
 msgid "%(name)s already has a %(kind)s - change that one, or delete it first."
 msgstr "%(name)s heeft al een %(kind)s - wijzig die, of verwijder die eerst."
@@ -3712,26 +3720,30 @@ msgid "add"
 msgstr "toevoegen"
 
 #: events/views/EventListView.py:18
+msgid "baptisms"
+msgstr "dopen"
+
+#: events/views/EventListView.py:19
 msgid "engagements"
 msgstr "verlovingen"
 
-#: events/views/EventListView.py:20
+#: events/views/EventListView.py:21
 msgid "divorces"
 msgstr "scheidingen"
 
-#: events/views/EventListView.py:21
+#: events/views/EventListView.py:22
 msgid "migrations"
 msgstr "migraties"
 
-#: events/views/EventListView.py:22
+#: events/views/EventListView.py:23
 msgid "residences"
 msgstr "woonplaatsen"
 
-#: events/views/EventListView.py:23
+#: events/views/EventListView.py:25
 msgid "appointments"
 msgstr "aanstellingen"
 
-#: events/views/EventListView.py:24
+#: events/views/EventListView.py:26
 msgid "discharges"
 msgstr "ontslagen"
 

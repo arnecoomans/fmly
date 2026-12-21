@@ -558,6 +558,25 @@ class CareerAndEngagementKindTests(TestCase):
       self.assertEqual(event.title, 'Aanstelling als Beheerder')
 
 
+class BaptismAndEducationKindTests(TestCase):
+  """A baptism names itself, as a birth; education keeps its title - the
+  exam or school is in it."""
+
+  def setUp(self):
+    self.user = get_user_model().objects.create(username='kinds')
+
+  def test_baptism_names_itself(self):
+    event = Event(kind=Event.Kind.BAPTISM, title='Gedoopt', user=self.user)
+    event.clean()
+    self.assertEqual(event.title, '')
+    self.assertEqual(event.label(), 'Baptism')
+
+  def test_education_keeps_its_title(self):
+    event = Event(kind=Event.Kind.EDUCATION, title='Geslaagd voor Candidaatsexamen', user=self.user)
+    event.clean()
+    self.assertEqual(event.title, 'Geslaagd voor Candidaatsexamen')
+
+
 class EventProofTests(TestCase):
   """Proof shown: thumbnail cards on the event's page; on a timeline folded
   to icons and a count, open the thumbnails."""
