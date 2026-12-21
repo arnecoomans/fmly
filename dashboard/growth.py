@@ -45,19 +45,19 @@ MONTH, WEEK, DAY = 'month', 'week', 'day'
 # Transcripts have no list of their own: no link.
 LISTS = {'content': ('content:list', {}), 'people': ('people:person_list', {}), 'events': ('events:list', {'kind': 'all'})}
 
-# The view by kind of item (?by=kind): four groups - the site's own
-# "pictures" together, the rare kinds as one, so a new kind can't add a
-# fifth line. Kind came with FMLY 3.0 but was filled in for every older
+# The view by kind of item (?by=kind): five groups - photos and artworks
+# apart, the rare kinds as one, so a new kind can't add a sixth line. Kind came with FMLY 3.0 but was filled in for every older
 # item: the same timeline as the archive.
 KIND = 'kind'
 KIND_GROUPS = (
   ('documents', _("documents"), ('document',)),
-  ('pictures', _("photos & artworks"), ('photo', 'artwork')),
+  ('photos', _("photos"), ('photo',)),
+  ('artworks', _("artworks"), ('artwork',)),
   ('books', _("books"), ('book',)),
   ('other', _("other items"), None),          # everything else: recordings, objects, unknown
 )
 KIND_SERIES = tuple(
-  Series(key, label, colour) for (key, label, _kinds), colour in zip(KIND_GROUPS, ('#2a78d6', '#eb6834', '#1baf7a', '#eda100'))
+  Series(key, label, colour) for (key, label, _kinds), colour in zip(KIND_GROUPS, ('#2a78d6', '#eb6834', '#9a4fb8', '#1baf7a', '#eda100'))
 )
 
 
@@ -208,7 +208,8 @@ def presets(first, today=None):
   as in the address; '' for everything."""
   today = today or timezone.localdate()
   year_ago = period_start(today - timedelta(days=365), MONTH)
-  offered = [(_("everything"), '', ''), (_("last 12 months"), year_ago.strftime('%Y-%m'), '')]
+  recent = today - timedelta(days=59)                                       # 60 days, today included: by day
+  offered = [(_("everything"), '', ''), (_("last 12 months"), year_ago.strftime('%Y-%m'), ''), (_("last 60 days"), recent.isoformat(), '')]
   if first and first < LAUNCH <= today:
     offered.append((_("since FMLY 3.0"), LAUNCH.isoformat(), ''))
   return offered
@@ -407,10 +408,11 @@ def chart(data, zoom_url=None, layout=WIDE):
 DATE = 'date'
 DATED_ITEMS = (
   Series('documents', _("documents"), '#2a78d6'),
-  Series('pictures', _("photos & artworks"), '#eb6834'),
+  Series('photos', _("photos"), '#eb6834'),
+  Series('artworks', _("artworks"), '#9a4fb8'),
   Series('other', _("other items"), '#eda100'),
 )
-DATED_ITEM_KINDS = {'documents': ('document',), 'pictures': ('photo', 'artwork')}
+DATED_ITEM_KINDS = {'documents': ('document',), 'photos': ('photo',), 'artworks': ('artwork',)}
 DATED_EVENTS = (
   Series('births', _("births"), '#2a78d6'),
   Series('deaths', _("deaths"), '#eb6834'),

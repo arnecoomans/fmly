@@ -998,6 +998,16 @@ class AddedFilterTests(GrowthTests):
     self.assertNotIn('/people/?date_created', html)                         # none added: no link
 
 
+class GrowthPresetTests(TestCase):
+  """The stretches above the chart (growth.presets)."""
+
+  def test_last_60_days_by_day(self):
+    from .growth import DAY, parse_bound, presets, step_for
+    offered = {str(label): f for label, f, _t in presets(date(2026, 1, 1), today=date(2026, 12, 21))}
+    self.assertEqual(offered['last 60 days'], '2026-10-23')               # today included
+    self.assertEqual(step_for(parse_bound(offered['last 60 days']), date(2026, 12, 21)), DAY)
+
+
 class GrowthByKindTests(GrowthTests):
   """?by=kind: the items by kind group, over the same timeline."""
 
@@ -1009,8 +1019,8 @@ class GrowthByKindTests(GrowthTests):
     self.item('Plaat', date(2026, 10, 22), kind='recording')
     data = growth(self.request(self.editor), today=date(2026, 12, 1), by='kind')
     self.assertEqual(data['start'], date(2024, 1, 1))                     # from the first item, by month
-    self.assertEqual([s.key for s in data['series']], ['documents', 'pictures', 'books', 'other'])
-    self.assertEqual(data['periods'][-1].totals, {'documents': 1, 'pictures': 2, 'books': 0, 'other': 1})
+    self.assertEqual([s.key for s in data['series']], ['documents', 'photos', 'artworks', 'books', 'other'])
+    self.assertEqual(data['periods'][-1].totals, {'documents': 1, 'photos': 1, 'artworks': 1, 'books': 0, 'other': 1})
 
   def test_the_page(self):
     self.item('Oud', date(2024, 1, 10), kind='photo')
@@ -1095,7 +1105,7 @@ class GrowthByDateTests(GrowthTests):
     self.assertEqual(data['decades'][0].start, 1650)          # the table: everything
     self.assertEqual([d.start for d in data['shown']], [1910, 1920, 1930])
     self.assertEqual(data['earlier'], {'events': 1, 'from': 1650})
-    self.assertEqual(data['shown'][0].items, {'documents': 1, 'pictures': 1, 'other': 0})
+    self.assertEqual(data['shown'][0].items, {'documents': 1, 'photos': 1, 'artworks': 0, 'other': 0})
     self.assertEqual(data['shown'][2].events, {'births': 0, 'deaths': 0, 'marriages': 1, 'other': 1})
     self.assertEqual(data['undated']['items'], 1)
     self.assertEqual(data['books'], 1)

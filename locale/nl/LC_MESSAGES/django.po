@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FMLY\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 09:30+0100\n"
+"POT-Creation-Date: 2026-12-21 09:56+0100\n"
 "PO-Revision-Date: 2026-10-31 12:00+0100\n"
 "Last-Translator: Arne Coomans\n"
 "Language-Team: Dutch\n"
@@ -2317,56 +2317,64 @@ msgstr "kleine impact"
 msgid "items"
 msgstr "stukken"
 
-#: dashboard/growth.py:54 dashboard/growth.py:409
+#: dashboard/growth.py:53 dashboard/growth.py:410
 msgid "documents"
 msgstr "documenten"
 
-#: dashboard/growth.py:55 dashboard/growth.py:410
-msgid "photos & artworks"
-msgstr "foto's & kunstwerken"
+#: dashboard/growth.py:54 dashboard/growth.py:411
+msgid "photos"
+msgstr "foto's"
+
+#: dashboard/growth.py:55 dashboard/growth.py:412
+msgid "artworks"
+msgstr "kunstwerken"
 
 #: dashboard/growth.py:56
 msgid "books"
 msgstr "boeken"
 
-#: dashboard/growth.py:57 dashboard/growth.py:411
+#: dashboard/growth.py:57 dashboard/growth.py:413
 msgid "other items"
 msgstr "andere stukken"
 
-#: dashboard/growth.py:211
+#: dashboard/growth.py:212
 msgid "everything"
 msgstr "alles"
 
-#: dashboard/growth.py:211
+#: dashboard/growth.py:212
 msgid "last 12 months"
 msgstr "laatste 12 maanden"
 
-#: dashboard/growth.py:213
+#: dashboard/growth.py:212
+msgid "last 60 days"
+msgstr "laatste 60 dagen"
+
+#: dashboard/growth.py:214
 msgid "since FMLY 3.0"
 msgstr "sinds FMLY 3.0"
 
-#: dashboard/growth.py:279
+#: dashboard/growth.py:280
 #, python-format
 msgid "week of %(day)s"
 msgstr "week van %(day)s"
 
-#: dashboard/growth.py:415 events/views/EventListView.py:17
+#: dashboard/growth.py:417 events/views/EventListView.py:17
 msgid "births"
 msgstr "geboortes"
 
-#: dashboard/growth.py:416 events/views/EventListView.py:25
+#: dashboard/growth.py:418 events/views/EventListView.py:25
 msgid "deaths"
 msgstr "overlijdens"
 
-#: dashboard/growth.py:417 events/views/EventListView.py:19
+#: dashboard/growth.py:419 events/views/EventListView.py:19
 msgid "marriages"
 msgstr "huwelijken"
 
-#: dashboard/growth.py:418
+#: dashboard/growth.py:420
 msgid "other events"
 msgstr "andere gebeurtenissen"
 
-#: dashboard/growth.py:422
+#: dashboard/growth.py:424
 #: dashboard/templates/dashboard/_growth_by_date.html:29 dashboard/views.py:105
 msgid "family members alive"
 msgstr "familieleden in leven"
@@ -4792,6 +4800,9 @@ msgstr "uitloggen"
 #: templates/navigation.html:31
 msgid "more"
 msgstr "meer"
+
+#~ msgid "photos & artworks"
+#~ msgstr "foto's & kunstwerken"
 
 #~ msgid "need to have"
 #~ msgstr "nodig"
