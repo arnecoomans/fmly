@@ -12,6 +12,7 @@ from cmnsd.forms.widgets import PickerInput, MentionTextarea
 from cmnsd.models.access import filter_accessible
 from content.models import Portrait
 from core.forms import StatusActionsForm
+from core.sections import SectionForm
 from events.models import Event
 from places.models import Place
 
@@ -41,6 +42,16 @@ class PersonBiographyForm(forms.ModelForm):
     labels = {'biography': _("biography")}
     help_texts = {'biography': _("Markdown: *italic*, **bold**, [link](https://...).")}
     widgets = {'biography': MentionTextarea(attrs={'rows': 10})}
+
+
+class PersonBiographySectionForm(SectionForm):
+  """One section of the biography (core/sections.py) - a heading and what
+  follows, up to the next: a long biography edited a piece at a time."""
+  section_field = 'biography'
+
+  class Meta:
+    model = Person
+    fields = []
 
 
 class LifeEventForm(forms.ModelForm):

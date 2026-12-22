@@ -1,9 +1,21 @@
+{% load sections %}
 {% comment %}
   The biography (Markdown, folded when long) - an editable block (form:
-  PersonBiographyForm), shown even when empty in edit mode.
+  PersonBiographyForm), shown even when empty in edit mode. In edit mode,
+  a biography with headings shows per section, unfolded
+  (core/_text_sections.html, PersonBiographySectionForm), as a note's text.
 {% endcomment %}
 {% if person.biography %}
-  {% include 'person/fields/biography.html' with person=person %}
+  {% with sections=person.biography|markdown_sections %}
+    {% if edit_mode and sections|length > 1 %}
+      <section class="person-biography">
+        <h2 class="section-title">{% translate "biography"|capfirst %}</h2>
+        {% include 'core/_text_sections.html' with model='person' obj=person form='biography_section' %}
+      </section>
+    {% else %}
+      {% include 'person/fields/biography.html' with person=person %}
+    {% endif %}
+  {% endwith %}
 {% elif edit_mode %}
   <section class="person-biography">
     <h2 class="section-title">{% translate "biography"|capfirst %}</h2>

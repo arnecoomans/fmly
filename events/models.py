@@ -26,6 +26,13 @@ class EventQuerySet(models.QuerySet):
     event is gone for everyone."""
     return self.exclude(status=StatusMixin.Status.DELETED)
 
+  def for_list(self):
+    """Hook for cmnsd.api.filtering.build_list() (the picker, /search/):
+    an event's name holds its people and places (display_for), and a
+    search ranks every hit by it - a common word in descriptions matches
+    hundreds. Two queries, not two per event."""
+    return self.prefetch_related('people', 'places')
+
 
 # In the API for the event picker (edit mode); visibility derived from the
 # people (filter_visibility below), search via api_search_q. Not the

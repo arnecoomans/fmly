@@ -9,6 +9,7 @@
 - cmnsd: **range filters** on a list - `?<field>__gte=` (`__gt`, `__lt`, `__lte`) on a date, timestamp, time or number field, and `@api_model(filter_fields=[...])` for a field that may be filtered on without being readable through the API. Items, people and events allow `date_created`
 
 ### New
+- **A biography in sections** - in edit mode, a biography with headings shows per section, each with its own pencil, and *+ section* after them - as a note's text (one shared template: `core/_text_sections.html`)
 - **Two event kinds: baptism and education** - a baptism names itself, as a birth (GEDCOM BAPM; before 1811 often the only record); education - school, an exam, a degree - keeps its title (GEDCOM EDUC). Each with its symbol and its pill on the events list
 - **How it grew: events by kind** - a view of its own (`?by=events`): births, deaths, marriages, history and other events, in total and added per period, each number leading to that kind's events of the period; and as an image to share
 - **How it grew: the last 60 days, and photos apart from artworks** - a *last 60 days* period above the chart (by day), and photos and artworks each their own line and bar, by kind and by date
@@ -45,6 +46,7 @@
 - **A source reads as its site** - a web address shows as the name of its site (*Delpher*, *CBG Verzamelingen*, *Stadsarchief Rotterdam*), the address on hover and in edit mode; a site not on the list shows its address without www. (#511)
 
 ### Fixes
+- **Search with a common word slow** - initials like *A.* match hundreds of event descriptions, and every event found was named with two queries of its own (its people, its places) to rank it - now all at once (`EventQuerySet.for_list`): 700 queries down to 20. And a search of several words - *w. a. van den wall* - slow: each word joined an event's people and places again, multiplied into each other; now each word is a subquery of its own (cmnsd): 711 ms down to 35
 - **An email address registered twice** - registering with an address that already had an account made a second account. Now there's no second account: the address is told it has one - username, signing in, a new password, or that it's still waiting for approval - at most once an hour, and the visitor gets the usual answer, so the form doesn't reveal who has an account. *Profile* refuses an address another account uses (cmnsd)
 - **An apostrophe in the site's name** showed as `&#x27;` in mail subjects (approved, login link) - subjects are no longer escaped as HTML (cmnsd)
 - **Registration mails that didn't arrive left no trace** - the mail about a new registration failed silently, and a failing approval mail only told staff on the page: both are now logged with the reason (cmnsd), a sent approval mail too. Accounts needing approval without `REGISTRATION_NOTIFY_EMAIL` set: a warning in `manage.py check` (`cmnsd.auth.W003`) - shown after each update

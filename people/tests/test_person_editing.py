@@ -44,6 +44,35 @@ class PersonEditTestCase(TestCase):
     return self.client.post(f'/api/person/{person.token}/form/{block}/', data)
 
 
+class BiographySectionTests(PersonEditTestCase):
+  """Edit mode, a biography with headings: a pencil per section
+  (PersonBiographySectionForm, core/sections.py), as a note's text."""
+
+  BIO = "Inleiding.\n\n## Jeugd\nIn Soerabaja.\n\n## Later\nIn Utrecht.\n"
+
+  def setUp(self):
+    super().setUp()
+    self.son.biography = self.BIO
+    self.son.save()
+    self.url = f'/api/person/{self.son.token}/form/biography_section/'
+
+  def test_a_pencil_per_section_in_edit_mode_only(self):
+    html = self.client.get(self.son.get_absolute_url()).content.decode().replace('"', '')
+    for index in range(4):                                                         # three, and + section
+      self.assertIn(f'{self.url}?section={index}', html)
+    self.assertNotIn(self.url, self.client_for(self.editor).get(self.son.get_absolute_url()).content.decode())
+
+  def test_saved_into_its_place(self):
+    response = self.save(self.son, 'biography_section', section=1, text="## Jeugd\nIn Soerabaja en Malang.")
+    self.assertTrue(response.json()['reload'])
+    self.assertEqual(Person.objects.get(pk=self.son.pk).biography, "Inleiding.\n\n## Jeugd\nIn Soerabaja en Malang.\n\n## Later\nIn Utrecht.\n")
+
+  def test_without_headings_one_block(self):
+    self.son.biography = "Alleen tekst."
+    self.son.save()
+    self.assertNotIn(self.url, self.client.get(self.son.get_absolute_url()).content.decode())
+
+
 class PersonBlocksTests(PersonEditTestCase):
   """Edit blocks (Person.api_edit_forms) on the person's page."""
 

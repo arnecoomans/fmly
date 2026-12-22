@@ -81,6 +81,7 @@ class Person(MentionableSourceMixin, TimestampMixin, TokenMixin, SlugMixin, Stat
     'names': 'people.forms.PersonNamesForm',
     'portrait': 'people.forms.PersonPortraitForm',
     'biography': 'people.forms.PersonBiographyForm',
+    'biography_section': 'people.forms.PersonBiographySectionForm',   # one section (?section=<n>, core/sections.py)
     'birth': 'people.forms.PersonBirthForm',
     'death': 'people.forms.PersonDeathForm',
     'gender': 'people.forms.PersonGenderForm',

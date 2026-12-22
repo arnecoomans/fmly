@@ -1,0 +1,24 @@
+{% load markdown %}
+{% comment %}
+  A Markdown text in edit mode, per section (core/sections.py): each with
+  its own pencil - the model's section form, ?section=<n> - and
+  "+ section" after them; the block's own pencil (below, then, after "Edit
+  the whole text:") edits the whole text. For a text with headings only -
+  the caller checks sections|length > 1. Context: sections (the text|
+  markdown_sections), model (API name), obj, form (the section form's
+  block name; default 'section').
+{% endcomment %}
+{% with block=form|default:'section' %}{% url 'cmnsd_api:object_form' model obj.token block as section_url %}
+<div class="text-sections">
+  {% for index, text in sections %}
+    <div class="edit-block edit-block--editable text-section" data-cmnsd-edit-block data-cmnsd-edit-name="{{ block }}-{{ index }}" id="edit-block-{{ model }}-{{ block }}-{{ index }}">
+      <div class="reading-copy">{{ text|markdown:request }}</div>
+      <button type="button" class="edit-block__open" data-cmnsd-edit-open data-cmnsd-edit-url="{{ section_url }}?section={{ index }}" title="{% translate 'edit this section'|capfirst %}" aria-label="{% translate 'edit this section'|capfirst %}"><i class="bi bi-pencil"></i></button>
+    </div>
+  {% endfor %}
+  <div class="edit-block text-section text-section--new" data-cmnsd-edit-block data-cmnsd-edit-name="{{ block }}-new" id="edit-block-{{ model }}-{{ block }}-new">
+    <button type="button" class="text-section__add" data-cmnsd-edit-open data-cmnsd-edit-url="{{ section_url }}?section={{ sections|length }}"><i class="bi bi-plus-lg"></i> {% translate "section" %}</button>
+    <span class="edit-form__hint">{% translate "Edit the whole text:" %}</span>
+  </div>
+</div>
+{% endwith %}

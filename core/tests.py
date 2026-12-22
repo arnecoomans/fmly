@@ -232,6 +232,40 @@ class SearchTests(TestCase):
     self.assertIn('veilig aangekomen in', html)
     self.assertNotIn('Verborgen', html)                            # not theirs to see
 
+  def test_many_event_hits_dont_add_queries(self):
+    # Every hit is ranked by its name - its people and places: fetched for
+    # all at once (EventQuerySet.for_list), not per event.
+    from django.db import connection
+    from django.test.utils import CaptureQueriesContext
+    from events.models import Event
+    def add(n):
+      for _ in range(n):
+        Event.objects.create(kind='other', title='Vendutie', description='Volgens A. de Vries', year=1900, user=self.user).people.add(self.person)
+    def queries():
+      with CaptureQueriesContext(connection) as captured:
+        self.get('vendutie')
+      return len(captured)
+    add(3)
+    few = queries()
+    add(12)
+    self.assertEqual(queries(), few)
+
+  def test_several_words_across_people_and_places(self):
+    # Each word in its own subquery (cmnsd filter_queryset): one may match a
+    # person, the next a place - and an event with two matching people is
+    # still one hit.
+    from events.models import Event
+    from people.models import Person
+    from places.models import Place
+    event = Event.objects.create(kind='migration', title='Overtocht', year=1946, user=self.user)
+    sister = Person.objects.create(given_name='Anna', last_name='Coomans', user=self.user, status='p', visibility='c')
+    event.people.add(self.person, sister)
+    event.places.add(Place.objects.create(name='Medan', user=self.user))
+    html = self.get('coomans medan 1946', kind='event')
+    self.assertEqual(html.count('class=search-hit-row '), 1)
+    self.assertIn('Overtocht', html)
+    self.assertEqual(self.get('coomans padang', kind='event').count('class=search-hit-row '), 0)
+
   def test_a_hidden_part_doesnt_reveal_its_book(self):
     from content.models import Content, Transcript
     page = Content.objects.create(name='Pagina', kind='document', parent=self.letter, user=self.other, status='c', visibility='c')
