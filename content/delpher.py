@@ -1,5 +1,6 @@
 """The newspaper a Delpher source comes from - for the delpher_sources
-command, which tags newspaper items with it (a tag under "Krant").
+command, which tags newspaper items with it (a tag under "Krant") - and
+its date, for delpher_dates.
 
 Delpher (delpher.nl, the KB's digitised newspapers) has no open metadata
 for the older newspapers (its OAI service wants an API key), but the page
@@ -43,6 +44,26 @@ def paper_name(title):
   name = title.split(' » ', 1)[0]
   name = re.split(r'\s+:\s+|\s*;\s*', name, maxsplit=1)[0].strip()
   return name or None
+
+
+# Delpher's months, as its titles write them: "10 sep 1891", "03 maa 1930".
+MONTHS = {
+  'jan': 1, 'feb': 2, 'maa': 3, 'mrt': 3, 'mar': 3, 'apr': 4, 'mei': 5, 'may': 5, 'jun': 6,
+  'jul': 7, 'aug': 8, 'sep': 9, 'okt': 10, 'oct': 10, 'nov': 11, 'dec': 12,
+}
+
+
+def paper_date(title):
+  """'Trouw » 24 nov 1994 - Art. 173 | Delpher' -> date(1994, 11, 24); None
+  for a title without one, or a day that can't be."""
+  import datetime
+  match = re.search(r' » (\d{1,2}) ([a-z]{3})[a-z]* (\d{4})\b', title or '', re.IGNORECASE)
+  if not match or match.group(2).lower() not in MONTHS:
+    return None
+  try:
+    return datetime.date(int(match.group(3)), MONTHS[match.group(2).lower()], int(match.group(1)))
+  except ValueError:
+    return None
 
 
 def normalised(name):

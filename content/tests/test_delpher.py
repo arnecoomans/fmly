@@ -3,7 +3,9 @@ from unittest import mock
 
 from django.core.management import call_command
 
-from content.delpher import is_newspaper_url, normalised, paper_name
+from datetime import date
+
+from content.delpher import is_newspaper_url, normalised, paper_date, paper_name
 from content.models import Content
 from core.models import Tag
 
@@ -22,6 +24,14 @@ class PaperNameTests(ContentTestCase):
     self.assertEqual(paper_name('De Tĳd : godsdienstig-staatkundig dagblad » 03 jun 1930 - Art. 124 | Delpher'), 'De Tĳd')
     self.assertIsNone(paper_name('Niet gevonden | Delpher'))
     self.assertIsNone(paper_name(None))
+
+  def test_the_date(self):
+    self.assertEqual(paper_date('Trouw » 24 nov 1994 - Art. 173 | Delpher'), date(1994, 11, 24))
+    self.assertEqual(paper_date('De Tĳd : godsdienstig-staatkundig dagblad » 03 maa 1930 - Art. 124 | Delpher'), date(1930, 3, 3))
+    self.assertEqual(paper_date('Het nieuws van den dag » 10 mei 1921 - Art. 2 | Delpher'), date(1921, 5, 10))
+    self.assertIsNone(paper_date('Trouw » 31 feb 1994 - Art. 1 | Delpher'))   # no such day
+    self.assertIsNone(paper_date('Niet gevonden | Delpher'))
+    self.assertIsNone(paper_date(None))
 
   def test_only_newspapers(self):
     self.assertTrue(is_newspaper_url(ARTICLE))
@@ -53,7 +63,7 @@ class DelpherSourcesTests(ContentTestCase):
     delpher_sources_check command."""
     command = 'delpher_sources_check' if '--check' in args else 'delpher_sources'
     out = StringIO()
-    with mock.patch('content.management.commands.delpher_sources.fetch_title', side_effect=titles):
+    with mock.patch('content.management.commands._delpher.fetch_title', side_effect=titles):
       call_command(command, '--delay=0', *[arg for arg in args if arg != '--check'], stdout=out)
     return out.getvalue()
 
@@ -162,4 +172,51 @@ class DelpherSourcesTests(ContentTestCase):
 
   def test_pending_is_silent_with_nothing_to_do(self):
     self.item('Gedaan').tags.add(self.paper('Trouw'))
+    self.assertEqual(self.run_command([], '--pending'), '')
+
+
+class DelpherDatesTests(ContentTestCase):
+  """manage.py delpher_dates: items with a Delpher newspaper source and no
+  year get the paper's date from the page title."""
+  TITLE = 'Trouw » 24 nov 1994 - Art. 173 | Delpher'
+
+  def setUp(self):
+    super().setUp()
+    self.user.save()
+
+  def item(self, name, source=ARTICLE, **fields):
+    return self.make(name=name, kind=Content.Kind.DOCUMENT, status='p', visibility='c', source=source, **fields)
+
+  def run_command(self, titles, *args):
+    out = StringIO()
+    with mock.patch('content.management.commands._delpher.fetch_title', side_effect=titles):
+      call_command('delpher_dates', '--delay=0', *args, stdout=out)
+    return out.getvalue()
+
+  def test_dates_the_undated_only(self):
+    undated = self.item('Bericht')
+    dated = self.item('Gedateerd', year=1990)
+    self.item('Elders', source='https://example.org/artikel')
+    out = self.run_command([self.TITLE])
+    undated.refresh_from_db()
+    self.assertEqual((undated.year, undated.month, undated.day), (1994, 11, 24))
+    self.assertEqual(Content.objects.get(pk=dated.pk).year, 1990)
+    self.assertIn('1 newspaper item(s): 1 dated', out)
+
+  def test_dry_run_and_unrecognised(self):
+    item = self.item('Bericht')
+    self.assertIn('Dry run', self.run_command([self.TITLE], '--dry-run'))
+    self.assertIsNone(Content.objects.get(pk=item.pk).year)
+    self.assertIn('no date in the page title', self.run_command(['Niet gevonden | Delpher']))
+
+  def test_a_token_with_another_date_is_reported(self):
+    item = self.item('Bericht', year=1994, month=11, day=23)
+    out = self.run_command([self.TITLE], f'--token={item.token}')
+    self.assertIn('dated 1994-11-23, Delpher says 1994-11-24 - not changed', out)
+    self.assertEqual(Content.objects.get(pk=item.pk).day, 23)
+
+  def test_pending(self):
+    self.item('Bericht'), self.item('Gedateerd', year=1990)
+    self.assertEqual(self.run_command([], '--pending').strip(), '1 Delpher newspaper item(s) without a date - run: python manage.py delpher_dates')
+    Content.objects.update(year=1990)
     self.assertEqual(self.run_command([], '--pending'), '')

@@ -3,6 +3,8 @@ from .delpher_sources import Command as DelpherSources
 
 class Command(DelpherSources):
   tagged_only = True
+  pending_text = 'to check'
+  command_name = 'delpher_sources_check'
   help = (
     "Check the items with a Delpher newspaper source that have a paper's tag "
     "(under 'Krant') against the Delpher page: one with another paper's tag "

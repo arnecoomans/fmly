@@ -27,6 +27,8 @@ python manage.py login_links_cleanup
 # Delpher newspaper items without their paper's tag: a hint only - counts,
 # fetches nothing (the run itself reads Delpher, 15 pages at a time: by hand).
 python manage.py delpher_sources --pending
+# ... and those without a date (delpher_dates: from the same page title).
+python manage.py delpher_dates --pending
 
 # Warnings worth seeing after an update, e.g. a missing OCR language.
 python manage.py check
