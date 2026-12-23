@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FMLY\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 18:53+0100\n"
+"POT-Creation-Date: 2026-12-23 16:57+0100\n"
 "PO-Revision-Date: 2026-10-31 12:00+0100\n"
 "Last-Translator: Arne Coomans\n"
 "Language-Team: Dutch\n"
@@ -66,21 +66,21 @@ msgstr "beschrijving"
 msgid "What you see - Markdown: *italic*, **bold**, [link](https://...)."
 msgstr "Wat je ziet - Markdown: *cursief*, **vet**, [link](https://...)."
 
-#: content/forms.py:42 events/forms.py:20 notes/forms.py:51 people/forms.py:70
+#: content/forms.py:42 events/forms.py:20 notes/forms.py:51 people/forms.py:81
 msgid "how sure"
 msgstr "hoe zeker"
 
-#: content/forms.py:42 events/forms.py:20 notes/forms.py:51 people/forms.py:70
+#: content/forms.py:42 events/forms.py:20 notes/forms.py:51 people/forms.py:81
 msgid "day"
 msgstr "dag"
 
 #: content/forms.py:42 events/forms.py:20
 #: events/templates/event/event_calendar.html:26 notes/forms.py:51
-#: people/forms.py:70
+#: people/forms.py:81
 msgid "month"
 msgstr "maand"
 
-#: content/forms.py:42 events/forms.py:20 notes/forms.py:51 people/forms.py:70
+#: content/forms.py:42 events/forms.py:20 notes/forms.py:51 people/forms.py:81
 msgid "year"
 msgstr "jaar"
 
@@ -99,7 +99,7 @@ msgstr "Miniatuur"
 #: content/forms.py:142 core/forms.py:139
 #: core/templates/comment/comment.html:36
 #: core/templates/comment/comment.html:40 core/templates/comment/thread.html:26
-#: notes/forms.py:97 people/forms.py:269 people/forms.py:294
+#: notes/forms.py:97 people/forms.py:280 people/forms.py:305
 msgid "visible to"
 msgstr "zichtbaar voor"
 
@@ -174,12 +174,12 @@ msgstr "hoe het gemaakt is"
 msgid "transcription incomplete"
 msgstr "transcriptie onvolledig"
 
-#: content/forms.py:256 content/templates/content/transcribe.html:107
+#: content/forms.py:256 content/templates/content/transcribe.html:112
 #: notes/forms.py:30
 msgid "text"
 msgstr "tekst"
 
-#: content/forms.py:258 content/templates/content/transcribe.html:107
+#: content/forms.py:258 content/templates/content/transcribe.html:112
 msgid "@ mention"
 msgstr "@ noemen"
 
@@ -228,7 +228,7 @@ msgid "Chinese"
 msgstr "Chinees"
 
 #: content/languages.py:21 content/models/details.py:16
-#: content/models/details.py:38 events/models.py:63
+#: content/models/details.py:38 events/models.py:70
 #: events/views/EventListView.py:28 people/models/Person.py:35
 #: people/models/PersonRelations.py:9
 msgid "other"
@@ -239,12 +239,12 @@ msgstr "anders"
 #: content/templates/content/blocks/publication.html:7
 #: content/templates/content/blocks/source.html:10 events/forms.py:156
 #: events/templates/event/blocks/date.html:7
-#: notes/templates/note/blocks/date.html:8 people/forms.py:62
+#: notes/templates/note/blocks/date.html:8 people/forms.py:73
 #: people/models/Person.py:36 people/ordering.py:84
 msgid "unknown"
 msgstr "onbekend"
 
-#: content/models/Content.py:88 people/forms.py:187
+#: content/models/Content.py:88 people/forms.py:198
 #: people/templates/person/forms/portrait.html:20
 msgid "photo"
 msgstr "foto"
@@ -351,13 +351,13 @@ msgstr "eigenaar"
 msgid "mentioned"
 msgstr "genoemd"
 
-#: content/models/Transcript.py:25 content/templates/content/transcribe.html:62
+#: content/models/Transcript.py:25 content/templates/content/transcribe.html:63
 msgid "original"
 msgstr "origineel"
 
 #: content/models/Transcript.py:26
 #: content/templates/content/content_detail.html:119
-#: content/templates/content/transcribe.html:29
+#: content/templates/content/transcribe.html:30
 msgid "translation"
 msgstr "vertaling"
 
@@ -401,7 +401,7 @@ msgstr "groep"
 msgid "candid"
 msgstr "spontaan"
 
-#: content/models/details.py:15 events/models.py:62
+#: content/models/details.py:15 events/models.py:69
 #: events/views/EventListView.py:15
 msgid "historical"
 msgstr "historisch"
@@ -762,8 +762,8 @@ msgstr "transcriptie"
 #: content/templates/content/_transcript_badge.html:10
 #: content/templates/content/children/transcripts.html:12
 #: content/templates/content/content_detail.html:130
-#: content/templates/content/transcribe.html:29
-#: content/templates/content/transcribe.html:62
+#: content/templates/content/transcribe.html:30
+#: content/templates/content/transcribe.html:63
 #: dashboard/templates/dashboard/loose_end.html:43
 msgid "incomplete"
 msgstr "onvolledig"
@@ -905,7 +905,7 @@ msgstr "kader van %(name)s verwijderen"
 
 #: content/templates/content/_who_is_where.html:46 core/forms.py:50
 #: events/forms.py:156 events/forms.py:165 events/forms.py:176
-#: people/forms.py:62 places/forms.py:52
+#: people/forms.py:73 places/forms.py:52
 msgid "remove"
 msgstr "verwijderen"
 
@@ -952,7 +952,7 @@ msgid "view larger"
 msgstr "groter bekijken"
 
 #: content/templates/content/content_detail.html:42
-#: content/templates/content/transcribe.html:89
+#: content/templates/content/transcribe.html:94
 msgid "close"
 msgstr "sluiten"
 
@@ -977,14 +977,14 @@ msgstr "volgende"
 
 #: content/templates/content/content_detail.html:44
 #: content/templates/content/forms/thumbnail.html:21
-#: content/templates/content/transcribe.html:69
+#: content/templates/content/transcribe.html:70
 #: people/templates/person/forms/portrait.html:37
 msgid "zoom in"
 msgstr "inzoomen"
 
 #: content/templates/content/content_detail.html:44
 #: content/templates/content/forms/thumbnail.html:22
-#: content/templates/content/transcribe.html:70
+#: content/templates/content/transcribe.html:71
 #: people/templates/person/forms/portrait.html:38
 msgid "zoom out"
 msgstr "uitzoomen"
@@ -1010,7 +1010,7 @@ msgstr "downloaden"
 
 #: content/templates/content/content_detail.html:103
 #: content/templates/content/content_detail.html:114
-#: content/templates/content/transcribe.html:16
+#: content/templates/content/transcribe.html:17
 msgid "transcribe"
 msgstr "transcriberen"
 
@@ -1352,109 +1352,117 @@ msgstr[1] "%(counter)s concepten"
 msgid "the oldest %(when)s ago"
 msgstr "het oudste %(when)s geleden"
 
-#: content/templates/content/transcribe.html:27 dashboard/growth.py:38
+#: content/templates/content/transcribe.html:28 dashboard/growth.py:38
 msgid "transcripts"
 msgstr "transcripties"
 
-#: content/templates/content/transcribe.html:31
+#: content/templates/content/transcribe.html:32
 msgid "new"
 msgstr "nieuw"
 
-#: content/templates/content/transcribe.html:34
+#: content/templates/content/transcribe.html:35
 msgid "show on the left"
 msgstr "links tonen"
 
-#: content/templates/content/transcribe.html:35
+#: content/templates/content/transcribe.html:36
 msgid "image"
 msgstr "afbeelding"
 
-#: content/templates/content/transcribe.html:36
+#: content/templates/content/transcribe.html:37
 msgid "original text"
 msgstr "oorspronkelijke tekst"
 
-#: content/templates/content/transcribe.html:37
+#: content/templates/content/transcribe.html:38
 msgid "Delpher text"
 msgstr "Delpher-tekst"
 
-#: content/templates/content/transcribe.html:41
+#: content/templates/content/transcribe.html:42
 #: core/templates/comment/comment_overview.html:41
 msgid "pages"
 msgstr "pagina's"
 
-#: content/templates/content/transcribe.html:42
+#: content/templates/content/transcribe.html:43
 msgid "previous page"
 msgstr "vorige pagina"
 
-#: content/templates/content/transcribe.html:43
+#: content/templates/content/transcribe.html:44
 #, python-format
 msgid "page %(number)s of %(count)s"
 msgstr "pagina %(number)s van %(count)s"
 
-#: content/templates/content/transcribe.html:44
+#: content/templates/content/transcribe.html:45
 msgid "next page"
 msgstr "volgende pagina"
 
-#: content/templates/content/transcribe.html:53
+#: content/templates/content/transcribe.html:54
 msgid "Delpher - the article's text"
 msgstr "Delpher - de tekst van het artikel"
 
-#: content/templates/content/transcribe.html:71
+#: content/templates/content/transcribe.html:72
 msgid "fit"
 msgstr "passend"
 
-#: content/templates/content/transcribe.html:72
+#: content/templates/content/transcribe.html:73
 msgid "rotate"
 msgstr "draaien"
 
-#: content/templates/content/transcribe.html:77
+#: content/templates/content/transcribe.html:78
 msgid "This item has no image to show here."
 msgstr "Dit stuk heeft geen afbeelding om hier te tonen."
 
-#: content/templates/content/transcribe.html:77
+#: content/templates/content/transcribe.html:78
 msgid "open the original"
 msgstr "het origineel openen"
 
-#: content/templates/content/transcribe.html:88
+#: content/templates/content/transcribe.html:84
+msgid "divide the space - arrow keys, or drag"
+msgstr "ruimte verdelen - pijltjestoetsen, of slepen"
+
+#: content/templates/content/transcribe.html:84
+msgid "drag to divide the space - double-click: half and half"
+msgstr "sleep om de ruimte te verdelen - dubbelklik: half om half"
+
+#: content/templates/content/transcribe.html:93
 msgid "remove this transcript and start again"
 msgstr "deze transcriptie verwijderen en opnieuw beginnen"
 
-#: content/templates/content/transcribe.html:88
+#: content/templates/content/transcribe.html:93
 msgid "start again"
 msgstr "opnieuw beginnen"
 
-#: content/templates/content/transcribe.html:91
+#: content/templates/content/transcribe.html:96
 msgid "saving…"
 msgstr "opslaan…"
 
-#: content/templates/content/transcribe.html:91
+#: content/templates/content/transcribe.html:96
 msgid "saved"
 msgstr "opgeslagen"
 
-#: content/templates/content/transcribe.html:92
+#: content/templates/content/transcribe.html:97
 msgid "not saved yet"
 msgstr "nog niet opgeslagen"
 
-#: content/templates/content/transcribe.html:92
+#: content/templates/content/transcribe.html:97
 msgid "not saved"
 msgstr "niet opgeslagen"
 
-#: content/templates/content/transcribe.html:107
+#: content/templates/content/transcribe.html:112
 msgid "Type what is written - a ? where you can’t read it."
 msgstr "Typ wat er staat - een ? waar je het niet kunt lezen."
 
-#: content/templates/content/transcribe.html:109
+#: content/templates/content/transcribe.html:114
 msgid "Saves itself · Ctrl+S saves now · Alt + arrows / plus / minus moves the image"
 msgstr "Slaat zichzelf op · Ctrl+S slaat nu op · Alt + pijlen / plus / min verplaatst de afbeelding"
 
-#: content/templates/content/transcribe.html:124
+#: content/templates/content/transcribe.html:129
 msgid "Replace your text with this?"
 msgstr "Je tekst hierdoor vervangen?"
 
-#: content/templates/content/transcribe.html:126
+#: content/templates/content/transcribe.html:131
 msgid "Fetching…"
 msgstr "Ophalen…"
 
-#: content/templates/content/transcribe.html:148
+#: content/templates/content/transcribe.html:153
 msgid "Remove this transcript and start again? Its text is gone."
 msgstr "Deze transcriptie verwijderen en opnieuw beginnen? De tekst is dan weg."
 
@@ -1632,7 +1640,7 @@ msgid "“%(whole)s” now has %(count)s parts."
 msgstr "“%(whole)s” heeft nu %(count)s delen."
 
 #: core/admin.py:68 core/templates/comment/_target.html:27
-#: people/models/Person.py:208 people/models/Person.py:240
+#: people/models/Person.py:209 people/models/Person.py:241
 #: people/templates/person/functions/get_full_name.html:60
 msgid "person"
 msgstr "persoon"
@@ -1642,7 +1650,7 @@ msgid "Who this account is in the family tree. Only living people without an acc
 msgstr "Wie dit account is in de stamboom. Alleen levende personen die nog geen account hebben."
 
 #: core/admin.py:99 core/forms.py:283 dashboard/housekeeping.py:263
-#: people/forms.py:260 people/forms.py:294 people/models/Person.py:45
+#: people/forms.py:271 people/forms.py:305 people/models/Person.py:45
 #: people/views/PersonListView.py:37
 msgid "family"
 msgstr "familie"
@@ -1907,7 +1915,7 @@ msgstr "notities"
 msgid "tags"
 msgstr "tags"
 
-#: core/sections.py:72 notes/templates/note/blocks/body.html:21
+#: core/sections.py:72 core/templates/core/_text_sections.html:20
 msgid "section"
 msgstr "sectie"
 
@@ -2029,6 +2037,14 @@ msgstr "opmerking plaatsen"
 #: core/templates/core/_filter_chip.html:11
 msgid "show all"
 msgstr "alles tonen"
+
+#: core/templates/core/_text_sections.html:16
+msgid "edit this section"
+msgstr "deze sectie bewerken"
+
+#: core/templates/core/_text_sections.html:21
+msgid "Edit the whole text:"
+msgstr "De hele tekst bewerken:"
 
 #: core/templates/favorite/_badge.html:6
 #, python-format
@@ -3448,15 +3464,15 @@ msgstr "personen op het stuk"
 msgid "places of the item"
 msgstr "plaatsen van het stuk"
 
-#: events/forms.py:153 people/forms.py:59
+#: events/forms.py:153 people/forms.py:70
 msgid "place"
 msgstr "plaats"
 
-#: events/forms.py:156 people/forms.py:62 places/forms.py:52
+#: events/forms.py:156 people/forms.py:73 places/forms.py:52
 msgid "search a place"
 msgstr "zoek een plaats"
 
-#: events/forms.py:157 people/forms.py:63 places/forms.py:53
+#: events/forms.py:157 people/forms.py:74 places/forms.py:53
 msgid "+ new place"
 msgstr "+ nieuwe plaats"
 
@@ -3504,83 +3520,83 @@ msgstr "Je mag hun familie niet wijzigen."
 msgid "%(name)s wasn't linked as a partner: %(reason)s"
 msgstr "%(name)s is niet als partner gekoppeld: %(reason)s"
 
-#: events/models.py:37 events/models.py:351
+#: events/models.py:44 events/models.py:358
 #: people/templates/person/blocks/birth.html:18
 msgid "birth"
 msgstr "geboorte"
 
-#: events/models.py:40
+#: events/models.py:47
 msgid "baptism"
 msgstr "doop"
 
-#: events/models.py:41 events/models.py:351
+#: events/models.py:48 events/models.py:358
 #: people/templates/person/blocks/death.html:20
 msgid "death"
 msgstr "overlijden"
 
-#: events/models.py:44
+#: events/models.py:51
 msgid "engagement"
 msgstr "verloving"
 
-#: events/models.py:45
+#: events/models.py:52
 msgid "marriage"
 msgstr "huwelijk"
 
-#: events/models.py:46
+#: events/models.py:53
 msgid "divorce"
 msgstr "scheiding"
 
-#: events/models.py:47
+#: events/models.py:54
 msgid "migration"
 msgstr "migratie"
 
-#: events/models.py:52
+#: events/models.py:59
 msgid "residence"
 msgstr "woonplaats"
 
-#: events/models.py:55 events/views/EventListView.py:24
+#: events/models.py:62 events/views/EventListView.py:24
 msgid "education"
 msgstr "opleiding"
 
-#: events/models.py:60
+#: events/models.py:67
 msgid "appointment"
 msgstr "aanstelling"
 
-#: events/models.py:61
+#: events/models.py:68
 msgid "discharge"
 msgstr "ontslag"
 
-#: events/models.py:111
+#: events/models.py:118
 msgid "Events this one is background for: what made them possible, or explains them"
 msgstr "Gebeurtenissen waar deze de achtergrond van is: wat ze mogelijk maakte, of verklaart"
 
-#: events/models.py:155
+#: events/models.py:162
 msgid "An event can't be background for itself."
 msgstr "Een gebeurtenis kan geen achtergrond van zichzelf zijn."
 
-#: events/models.py:157
+#: events/models.py:164
 msgid "Background is for the people in an event - add them first."
 msgstr "Achtergrond is voor de personen bij een gebeurtenis - voeg die eerst toe."
 
-#: events/models.py:292
+#: events/models.py:299
 msgid "That page isn't part of this item."
 msgstr "Die pagina hoort niet bij dit stuk."
 
-#: events/models.py:297
+#: events/models.py:304
 #, python-format
 msgid "Documented by “%(item)s” now."
 msgstr "Nu bewezen door “%(item)s”."
 
-#: events/models.py:308
+#: events/models.py:315
 msgid "Say what it was - required for kind 'other'."
 msgstr "Zeg wat het was - verplicht bij de soort 'anders'."
 
-#: events/models.py:353
+#: events/models.py:360
 #, python-format
 msgid "A %(kind)s is one person's - make one for each (twins too)."
 msgstr "Een %(kind)s hoort bij één persoon - maak er een per persoon (ook bij een tweeling)."
 
-#: events/models.py:359
+#: events/models.py:366
 #, python-format
 msgid "%(name)s already has a %(kind)s - change that one, or delete it first."
 msgstr "%(name)s heeft al een %(kind)s - wijzig die, of verwijder die eerst."
@@ -3836,15 +3852,7 @@ msgstr "alleen jij"
 msgid "changed"
 msgstr "gewijzigd"
 
-#: notes/templates/note/blocks/body.html:17
-msgid "edit this section"
-msgstr "deze sectie bewerken"
-
-#: notes/templates/note/blocks/body.html:22
-msgid "Edit the whole text:"
-msgstr "De hele tekst bewerken:"
-
-#: notes/templates/note/blocks/body.html:30
+#: notes/templates/note/blocks/body.html:18
 msgid "No text yet - the pencil opens it."
 msgstr "Nog geen tekst - het potlood opent haar."
 
@@ -3915,88 +3923,89 @@ msgid_plural "%(count)s notes"
 msgstr[0] "%(count)s notitie"
 msgstr[1] "%(count)s notities"
 
-#: people/forms.py:22
+#: people/forms.py:23
 msgid "given names"
 msgstr "voornamen"
 
-#: people/forms.py:22
+#: people/forms.py:23
 msgid "called"
 msgstr "roepnaam"
 
-#: people/forms.py:22
+#: people/forms.py:23
 msgid "last name at birth"
 msgstr "achternaam bij geboorte"
 
-#: people/forms.py:23
+#: people/forms.py:24
 msgid "married name"
 msgstr "getrouwde naam"
 
-#: people/forms.py:23
+#: people/forms.py:24
 msgid "nickname"
 msgstr "bijnaam"
 
-#: people/forms.py:41 people/templates/person/blocks/biography.html:9
+#: people/forms.py:42 people/templates/person/blocks/biography.html:12
+#: people/templates/person/blocks/biography.html:21
 #: people/templates/person/fields/biography.html:3
 msgid "biography"
 msgstr "levensverhaal"
 
-#: people/forms.py:42
+#: people/forms.py:43
 msgid "Markdown: *italic*, **bold**, [link](https://...)."
 msgstr "Markdown: *cursief*, **vet**, [link](https://...)."
 
-#: people/forms.py:127
+#: people/forms.py:138
 msgid "Died, details unknown"
 msgstr "Overleden, gegevens onbekend"
 
-#: people/forms.py:141
+#: people/forms.py:152
 msgid "Portrait"
 msgstr "Portret"
 
-#: people/forms.py:153
+#: people/forms.py:164
 msgid "crop left"
 msgstr "uitsnede links"
 
-#: people/forms.py:153
+#: people/forms.py:164
 msgid "crop top"
 msgstr "uitsnede boven"
 
-#: people/forms.py:153
+#: people/forms.py:164
 msgid "crop width"
 msgstr "uitsnede breedte"
 
-#: people/forms.py:153
+#: people/forms.py:164
 msgid "crop height"
 msgstr "uitsnede hoogte"
 
-#: people/forms.py:154
+#: people/forms.py:165
 msgid "rotation"
 msgstr "draaiing"
 
-#: people/forms.py:251 people/forms.py:294
+#: people/forms.py:262 people/forms.py:305
 msgid "gender"
 msgstr "geslacht"
 
-#: people/forms.py:274
+#: people/forms.py:285
 msgid "Delete this person? They will be hidden from everyone - it can be recovered in the admin."
 msgstr "Deze persoon verwijderen? Die wordt voor iedereen verborgen - het kan in de beheeromgeving worden hersteld."
 
-#: people/forms.py:275
+#: people/forms.py:286
 msgid "Revoke this person? Only staff will see them until restored."
 msgstr "Deze persoon intrekken? Alleen beheerders zien die tot het hersteld is."
 
-#: people/forms.py:335
+#: people/forms.py:346
 msgid "Check the birth or death below."
 msgstr "Controleer de geboorte of het overlijden hieronder."
 
-#: people/forms.py:362
+#: people/forms.py:373
 msgid "other parent"
 msgstr "andere ouder"
 
-#: people/forms.py:406
+#: people/forms.py:417
 msgid "Choose one other parent at most."
 msgstr "Kies hooguit één andere ouder."
 
-#: people/forms.py:430
+#: people/forms.py:441
 msgid "The other parent wasn't linked: you may not change them."
 msgstr "De andere ouder is niet gekoppeld: je mag die niet wijzigen."
 
@@ -4048,24 +4057,24 @@ msgstr "Het gebruikersaccount dat bij deze persoon hoort, als dat er is"
 msgid "Tags for categorizing or labeling this person"
 msgstr "Tags om deze persoon in te delen of te labelen"
 
-#: people/models/Person.py:108
+#: people/models/Person.py:109
 msgid "Person"
 msgstr "Persoon"
 
-#: people/models/Person.py:109
+#: people/models/Person.py:110
 msgid "People"
 msgstr "Personen"
 
-#: people/models/Person.py:147
+#: people/models/Person.py:148
 msgid "private"
 msgstr "privé"
 
-#: people/models/Person.py:217
+#: people/models/Person.py:218
 #: people/templates/person/functions/get_full_name.html:52
 msgid "née"
 msgstr "geb."
 
-#: people/models/Person.py:359
+#: people/models/Person.py:360
 msgid "A person needs at least one of given names, last name, married name, called name or nickname."
 msgstr "Een persoon heeft minstens een voornaam, achternaam, getrouwde naam, roepnaam of bijnaam nodig."
 
@@ -4471,7 +4480,7 @@ msgstr "partner van de bekende ouder"
 msgid "other parent of a sibling"
 msgstr "andere ouder van een broer of zus"
 
-#: people/templates/person/blocks/biography.html:10
+#: people/templates/person/blocks/biography.html:22
 msgid "No biography yet."
 msgstr "Nog geen levensverhaal."
 

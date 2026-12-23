@@ -149,6 +149,9 @@ class TranscribePageTests(TestCase):
     self.assertEqual(data['child']['edit'], f'{self.base()}{created.pk}/')
     self.assertEqual(data['modified'], created.date_modified.isoformat())
 
+  def test_a_divider_between_the_sides(self):
+    self.assertIn('class=transcribe__divider role=separator', self.html())
+
   def test_start_again(self):
     html = self.html('?left=image')
     self.assertIn(f'data-reset-url=/api/content/{self.item.token}/children/transcripts/{self.original.pk}/delete/', html)

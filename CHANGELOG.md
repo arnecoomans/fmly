@@ -9,6 +9,7 @@
 - cmnsd: **range filters** on a list - `?<field>__gte=` (`__gt`, `__lt`, `__lte`) on a date, timestamp, time or number field, and `@api_model(filter_fields=[...])` for a field that may be filtered on without being readable through the API. Items, people and events allow `date_created`
 
 ### New
+- **Transcribe: move the divider** - drag the bar between the image and the text (or arrow keys on it) to give either side more room, 20 to 80 percent; double-click for half and half. Remembered in the browser; the image keeps its zoom. On a narrow text side the Delpher and OCR buttons sit side by side, their explanation in the tooltip
 - **Dates from Delpher** - `delpher_dates` gives an item with a Delpher newspaper source and no year the day the paper came out, from the same page title as its paper (15 a run, `--limit`, `--start`, `--token`, `--dry-run`); `delpher_dates --pending` in `.post_update.sh` says when there are any. The three Delpher commands share one base (`content/management/commands/_delpher.py`)
 - **A biography in sections** - in edit mode, a biography with headings shows per section, each with its own pencil, and *+ section* after them - as a note's text (one shared template: `core/_text_sections.html`)
 - **Two event kinds: baptism and education** - a baptism names itself, as a birth (GEDCOM BAPM; before 1811 often the only record); education - school, an exam, a degree - keeps its title (GEDCOM EDUC). Each with its symbol and its pill on the events list

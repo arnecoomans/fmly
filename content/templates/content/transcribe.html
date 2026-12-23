@@ -10,7 +10,8 @@
   after asking, and open a new one) and Close - usable only once
   everything is saved (autosave.js). The left side shows the image or - to
   translate - the original's text (?left=image|original; a translation
-  opens on the original).
+  opens on the original). The divider between them moves (drag or arrow
+  keys), remembered in the browser.
 {% endcomment %}
 
 {% block title %}{% translate "transcribe"|capfirst %}: {{ content }}{% endblock %}
@@ -78,6 +79,10 @@
       </div>
     {% endif %}
 
+    {# Drag (or arrow keys) to give either side more room; double-click: half and half. Remembered in this browser. #}
+    <div class="transcribe__divider" role="separator" aria-orientation="vertical" tabindex="0" aria-valuemin="20" aria-valuemax="80" aria-valuenow="50"
+         aria-label="{% translate 'divide the space - arrow keys, or drag' %}" title="{% translate 'drag to divide the space - double-click: half and half' %}"></div>
+
     <form class="transcribe__form" id="transcribe-form" data-cmnsd-autosave="{% if not transcript %}new{% endif %}" action="{{ form_action }}" method="post">
       <input type="hidden" name="_modified" value="{{ modified }}">
       <div class="transcribe__fields">
@@ -95,7 +100,7 @@
         {# A first version of the text, from a named source - one button each, no hidden default (content/transcription). Only while the text is empty. #}
         <div class="transcribe__guess" data-guess-url="{% url 'content:transcribe_guess' content.token %}">
           {% for option in guess_options %}
-            <div class="transcribe__source{% if not option.enabled %} is-unavailable{% endif %}">
+            <div class="transcribe__source{% if not option.enabled %} is-unavailable{% endif %}" title="{% if option.enabled %}{{ option.explanation }}{% else %}{{ option.reason|capfirst }}.{% endif %}">
               <button type="button" class="btn btn--secondary btn--sm" data-guess="{{ option.name }}"{% if not option.enabled %} disabled{% endif %}><i class="bi bi-{{ option.icon }}"></i> {{ option.label }}</button>
               <small>{% if option.enabled %}{{ option.explanation }}{% else %}{{ option.reason|capfirst }}.{% endif %}</small>
             </div>
@@ -155,6 +160,44 @@
     }
     document.querySelector('.transcribe__form').remove();
     window.location.replace(button.dataset.resetNext);
+  });
+
+  // The divider between the two sides: dragged, or arrow keys - the left
+  // side's share, 20 to 80 percent; double-click back to half and half.
+  // Remembered in this browser. The image keeps its zoom (viewer.js refits
+  // only when the window changes).
+  const panes = document.querySelector('.transcribe__panes');
+  const divider = document.querySelector('.transcribe__divider');
+  const SPLIT_KEY = 'fmly.transcribe.split';
+  const setSplit = (percent, keep = true) => {
+    const value = Math.round(Math.min(80, Math.max(20, percent)));
+    panes.style.setProperty('--transcribe-left', `${value}%`);
+    divider.setAttribute('aria-valuenow', value);
+    if (keep) { try { localStorage.setItem(SPLIT_KEY, value); } catch (err) { /* storage unavailable */ } }
+  };
+  let stored = null;
+  try { stored = localStorage.getItem(SPLIT_KEY); } catch (err) { /* storage unavailable */ }
+  if (stored) setSplit(Number(stored), false);
+  divider?.addEventListener('pointerdown', (event) => {
+    event.preventDefault();
+    divider.setPointerCapture(event.pointerId);
+    divider.classList.add('is-dragging');
+    const box = panes.getBoundingClientRect();
+    const move = (e) => setSplit(((e.clientX - box.left) / box.width) * 100, false);
+    const stop = (e) => {
+      divider.removeEventListener('pointermove', move);
+      divider.classList.remove('is-dragging');
+      setSplit(((e.clientX - box.left) / box.width) * 100);
+    };
+    divider.addEventListener('pointermove', move);
+    divider.addEventListener('pointerup', stop, { once: true });
+  });
+  divider?.addEventListener('dblclick', () => setSplit(50));
+  divider?.addEventListener('keydown', (event) => {
+    const step = { ArrowLeft: -5, ArrowRight: 5 }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    setSplit(Number(divider.getAttribute('aria-valuenow')) + step);
   });
 
   // A new transcript, once saved, gets its own address - so a reload opens it.

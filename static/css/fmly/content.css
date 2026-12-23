@@ -295,7 +295,10 @@ a.content-kind-pill:focus-visible { text-decoration: underline; }
 .transcribe__tab.is-active { background: var(--color-accent-soft); color: var(--color-accent-hover); border-color: var(--color-accent); }
 .transcribe__pages { display: flex; align-items: center; gap: 8px; margin-left: auto; font-size: var(--text-sm); color: var(--color-ink-2); }
 .transcribe__pages a { color: var(--color-ink); padding: 2px 6px; }
-.transcribe__panes { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; }
+.transcribe__panes { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, var(--transcribe-left, 50%)) 7px minmax(0, 1fr); }
+/* Between the two sides: drag or arrow keys (transcribe.html). */
+.transcribe__divider { cursor: col-resize; touch-action: none; background: var(--color-border); border-left: 3px solid var(--color-surface); border-right: 3px solid var(--color-surface); }
+.transcribe__divider:hover, .transcribe__divider:focus-visible, .transcribe__divider.is-dragging { background: var(--color-accent); outline: none; }
 .transcribe__image { position: relative; overflow: hidden; background: #2b2723; cursor: grab; touch-action: none; }
 .transcribe__image.is-dragging { cursor: grabbing; }
 .transcribe__image--none { display: flex; align-items: center; justify-content: center; padding: 24px; color: #e8e2da; cursor: default; }
@@ -303,7 +306,7 @@ a.content-kind-pill:focus-visible { text-decoration: underline; }
 .transcribe__viewer-tools { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 4px; z-index: 2; }
 .transcribe__viewer-tools button { width: 34px; height: 34px; border: 0; border-radius: var(--radius-md); background: rgba(255, 255, 255, 0.88); color: var(--color-ink); cursor: pointer; }
 .transcribe__viewer-tools button:hover { background: #fff; }
-.transcribe__form { display: flex; flex-direction: column; min-height: 0; padding: 12px 16px; gap: 8px; border-left: 1px solid var(--color-border); }
+.transcribe__form { display: flex; flex-direction: column; min-height: 0; padding: 12px 16px; gap: 8px; }
 .transcribe__fields { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 12px; }
 .transcribe__field { display: flex; flex-direction: column; gap: 3px; font-size: var(--text-2xs); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-ink-3); }
 .transcribe__field select { font: inherit; font-size: var(--text-sm); text-transform: none; letter-spacing: 0; color: var(--color-ink); padding: 4px 8px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
@@ -330,7 +333,8 @@ a.content-kind-pill:focus-visible { text-decoration: underline; }
 .transcribe__hint { margin: 0; font-size: var(--text-2xs); color: var(--color-ink-3); }
 @media (max-width: 800px) {
   .transcribe__panes { grid-template-columns: 1fr; grid-template-rows: 45vh 1fr; }
-  .transcribe__form { border-left: 0; border-top: 1px solid var(--color-border); overflow-y: auto; }
+  .transcribe__form { border-top: 1px solid var(--color-border); overflow-y: auto; }
+  .transcribe__divider { display: none; }
   /* Stacked under the image: the text first, the details below it. The
      text keeps a usable height - the pane scrolls rather than squeeze it. */
   .transcribe__text { order: -2; flex: none; min-height: 30vh; }
@@ -349,6 +353,14 @@ a.content-kind-pill:focus-visible { text-decoration: underline; }
 .transcribe__source { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .transcribe__source small { font-size: var(--text-xs); color: var(--color-ink-3); }
 .transcribe__source.is-unavailable .btn { opacity: 0.5; }
+/* A narrow text side (a small screen, or the divider moved): the buttons
+   side by side, their explanation in the tooltip only. */
+.transcribe__form { container-type: inline-size; }
+@container (max-width: 600px) {
+  .transcribe__guess { flex-direction: row; flex-wrap: wrap; align-items: center; padding: 6px 8px; }
+  .transcribe__source small { display: none; }
+  .transcribe__guess-note { flex-basis: 100%; }
+}
 .transcribe__guess-note { margin: 0; font-size: var(--text-xs); color: var(--color-draft-text); }
 .transcribe__guess-note:empty { display: none; }
 
