@@ -324,3 +324,24 @@ class MentionWarningTests(TestCase):
     self.corry.biography = f'woonde in [Rengat](place:{place.token})'
     self.corry.save()
     self.assertNotIn(place, unused_places())
+
+
+class TagMentionTests(TestCase):
+  """A tag may be mentioned (CMNSD_MENTION_MODELS): a link for who may see
+  it, and "mentioned in" on its page."""
+
+  def test_a_tag_mentioned(self):
+    from core.models import Tag
+    from cmnsd.markdown.mentions import mention_field_attrs
+    me = get_user_model().objects.create(username='ik')
+    me.save()
+    tag = Tag.objects.create(name='Repatriant', user=me, status='p', visibility='c')
+    person = Person.objects.create(given_name='Corry', biography=f'Kwam terug als [repatriant](tag:{tag.token}).', user=me, status='p', visibility='c')
+    self.assertIn('tag:', mention_field_attrs()['data-cmnsd-mentions'])
+    client = Client()
+    client.force_login(me)
+    html = client.get(person.get_absolute_url()).content.decode().replace('"', '')
+    self.assertIn(f'href={tag.get_absolute_url()}', html)
+    page = client.get(tag.get_absolute_url()).content.decode()
+    self.assertIn('Mentioned in', page)
+    self.assertIn('Corry', page.split('Mentioned in')[-1])

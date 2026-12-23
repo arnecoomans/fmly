@@ -194,7 +194,7 @@ SENDFILE_BACKEND = env('SENDFILE_BACKEND', default='django_sendfile.backends.sim
 # content/thumbnail_engine.py (and content/apps.py for the pixel limit).
 # What can be mentioned in text - [Eric](person:<token>) - by API name
 # (cmnsd/markdown/mentions.py, issue #468). Links only for who may see it.
-CMNSD_MENTION_MODELS = ['person', 'content', 'event', 'place', 'note']
+CMNSD_MENTION_MODELS = ['person', 'content', 'event', 'place', 'note', 'tag']
 
 THUMBNAIL_ENGINE = 'content.thumbnail_engine.Engine'
 THUMBNAIL_KVSTORE = 'content.thumbnail_kvstore.KVStore'  # safe when sizes of a new picture are asked for at once

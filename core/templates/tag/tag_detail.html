@@ -66,6 +66,8 @@
     </section>
   {% endif %}
 
+  {% include 'mention/_section.html' with obj=tag key='tag.mentions' %}
+
   {% if items %}
     <section class="tag-page__section" data-cmnsd-via-links="tag:{{ tag.token }}">
       <h2 class="section-title">{% translate "content"|capfirst %}</h2>
