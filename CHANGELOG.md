@@ -51,6 +51,7 @@
 - **A source reads as its site** - a web address shows as the name of its site (*Delpher*, *CBG Verzamelingen*, *Stadsarchief Rotterdam*), the address on hover and in edit mode; a site not on the list shows its address without www. (#511)
 
 ### Fixes
+- **"View larger" over a name in *who is where*** - the photo's title showed while the names are on it, where a click doesn't open it larger: set aside while the frames show, back with *the photo only* (cmnsd regions.js)
 - **Search with a common word slow** - initials like *A.* match hundreds of event descriptions, and every event found was named with two queries of its own (its people, its places) to rank it - now all at once (`EventQuerySet.for_list`): 700 queries down to 20. And a search of several words - *w. a. van den wall* - slow: each word joined an event's people and places again, multiplied into each other; now each word is a subquery of its own (cmnsd): 711 ms down to 35
 - **An email address registered twice** - registering with an address that already had an account made a second account. Now there's no second account: the address is told it has one - username, signing in, a new password, or that it's still waiting for approval - at most once an hour, and the visitor gets the usual answer, so the form doesn't reveal who has an account. *Profile* refuses an address another account uses (cmnsd)
 - **An apostrophe in the site's name** showed as `&#x27;` in mail subjects (approved, login link) - subjects are no longer escaped as HTML (cmnsd)
