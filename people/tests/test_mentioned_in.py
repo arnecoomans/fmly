@@ -338,6 +338,7 @@ class TagMentionTests(TestCase):
     tag = Tag.objects.create(name='Repatriant', user=me, status='p', visibility='c')
     person = Person.objects.create(given_name='Corry', biography=f'Kwam terug als [repatriant](tag:{tag.token}).', user=me, status='p', visibility='c')
     self.assertIn('tag:', mention_field_attrs()['data-cmnsd-mentions'])
+    self.assertEqual(mention_field_attrs()['data-cmnsd-mentions-hash'], 'tag')   # "#indie" searches the tags
     client = Client()
     client.force_login(me)
     html = client.get(person.get_absolute_url()).content.decode().replace('"', '')
