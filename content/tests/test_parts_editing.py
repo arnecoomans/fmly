@@ -188,3 +188,9 @@ class PublishGroupTests(TestCase):
     html = self.client.get('/content/inbox/').content.decode()
     self.assertIn('+ 2 draft pages', html)
     self.assertIn('Publish with its pages (2)', html)
+
+  def test_one_thumbnail_on_the_dashboard(self):
+    from dashboard.blocks import latest_draft_groups
+    from content.views.upload import inbox_items
+    shown = latest_draft_groups(inbox_items(self.editor))
+    self.assertEqual([(item.pk, item.draft_pages) for item in shown], [(self.whole.pk, 2)])

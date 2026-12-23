@@ -98,7 +98,7 @@ def your_work(request):
   if user.has_perm('content.add_content'):
     from content.views.upload import inbox_total
     drafts = inbox_items(user)
-    work['inbox'] = {'count': inbox_total(user), 'latest': list(drafts.order_by('-date_created', '-pk')[:5])}
+    work['inbox'] = {'count': inbox_total(user), 'latest': latest_draft_groups(drafts)}
   if user.has_perm('notes.add_note'):
     work['notes'] = list(Note.objects.visible_to(request).filter(user=user, kind__in=(Note.Kind.TODO, Note.Kind.QUESTION)).in_order()[:5])
   return work or None
@@ -171,6 +171,25 @@ def marked_loose_ends(request):
 
 
 DISMISSABLE = lambda name: name in LOOSE_ENDS and name != 'marked'   # marked: remove the tag instead
+
+
+def latest_draft_groups(drafts, limit=5):
+  """The newest drafts, one per item: a draft page shows as its whole - as
+  in the inbox (content.views.upload.inbox_rows), where they're published
+  together. Each with `draft_pages`: how many of its pages are drafts."""
+  shown, pages = [], {}
+  for item in drafts.select_related('parent').order_by('-date_created', '-pk'):
+    whole = item.parent if item.parent_id else item
+    if whole.pk not in pages:
+      if len(shown) == limit:
+        continue
+      pages[whole.pk] = 0
+      shown.append(whole)
+    if item.parent_id:
+      pages[whole.pk] += 1
+  for whole in shown:
+    whole.draft_pages = pages[whole.pk]
+  return shown
 
 
 def family_names_first(people):

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FMLY\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 19:52+0100\n"
+"POT-Creation-Date: 2026-12-23 20:34+0100\n"
 "PO-Revision-Date: 2026-10-31 12:00+0100\n"
 "Last-Translator: Arne Coomans\n"
 "Language-Team: Dutch\n"
@@ -1342,6 +1342,7 @@ msgid "file date"
 msgstr "bestandsdatum"
 
 #: content/templates/content/inbox.html:47
+#: dashboard/templates/dashboard/dashboard.html:145
 #, python-format
 msgid "+ %(counter)s draft page"
 msgid_plural "+ %(counter)s draft pages"
@@ -2341,11 +2342,11 @@ msgstr "losse plaatsen (nergens onder, niets eronder)"
 msgid "images in low resolution"
 msgstr "afbeeldingen in lage resolutie"
 
-#: dashboard/blocks.py:498
+#: dashboard/blocks.py:517
 msgid "high impact"
 msgstr "grote impact"
 
-#: dashboard/blocks.py:498
+#: dashboard/blocks.py:517
 msgid "low impact"
 msgstr "kleine impact"
 

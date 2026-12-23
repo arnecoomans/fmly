@@ -1917,6 +1917,9 @@ dl .edit-block.is-editing { grid-column: 1 / -1; }
 .dashboard__drafts { display: flex; gap: 6px; margin-bottom: var(--space-2); }
 .dashboard__drafts a { width: 44px; height: 44px; border-radius: var(--radius-sm); overflow: hidden; background: var(--color-surface-alt); display: flex; align-items: center; justify-content: center; color: var(--color-ink-3); }
 .dashboard__drafts img { width: 100%; height: 100%; object-fit: cover; }
+/* An item with draft pages: one thumbnail, its pages counted in the corner. */
+.dashboard__draft-group { position: relative; }
+.dashboard__draft-group::after { content: attr(data-pages); position: absolute; right: 2px; bottom: 2px; padding: 0 4px; border-radius: 999px; background: rgba(0, 0, 0, 0.65); color: #fff; font-size: 10px; line-height: 15px; font-weight: 600; }
 .dropzone--compact { padding: var(--space-3); gap: 0; }
 .dropzone--compact .dropzone__text { font-size: var(--text-sm); }
 .dropzone--compact .dropzone__choose { color: var(--color-accent); font-weight: 600; text-decoration: underline; }
