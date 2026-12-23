@@ -47,10 +47,11 @@ def content_upload(request):
   Optional `whole` (a token - the dropzone under an item's parts, issue
   #485): the new item becomes the last part of that item (content/parts.py
   add_part - the uploads come one by one, in name order, so they land in
-  order). It takes over what's certain to be the same as its whole: its
-  visibility, and for a document or a book the kind document (a page) -
-  not its date, people or places: a page of another year, or with other
-  people on it, says its own. A file in the archive already: a loose item
+  order). It takes over what's the same as its whole (content/parts.py
+  take_over): its visibility and kind - a page of a document or a book is
+  a document - and the type and language - not its date, people or
+  places: a page of another year, or with other people on it, says its
+  own. A file in the archive already: a loose item
   (no part, no parts) this user may change becomes the part - answered as
   `duplicate` with `linked`; one that's a part here already, or elsewhere,
   or has parts of its own, is only reported. The whole must be one: an
@@ -122,13 +123,9 @@ def content_upload(request):
     content.people.add(person)
     log_change(request, content, f"Uploaded, with {person}")
   elif whole is not None:
-    # Certain to be the same as its whole: who may see it; a page of a document or book is a document.
-    content.visibility = whole.visibility
-    if whole.kind in (Content.Kind.DOCUMENT, Content.Kind.BOOK):
-      content.kind = Content.Kind.DOCUMENT
-    content.save()
+    from ..parts import add_part, take_over
+    take_over(whole, content, new=True)
     log_change(request, content, f"Uploaded, as a part of {whole}")
-    from ..parts import add_part
     add_part(whole, content, request, announce=False)
   elif event is not None:
     content.events.add(event)
@@ -207,6 +204,32 @@ def inbox_order(items):
   ))
 
 
+def inbox_rows(items, user):
+  """The inbox's rows: a draft page under its whole - as it's published
+  in the end, together. Each row an item with `pages` (its draft parts, in
+  order) and `publish_count` (content/parts.py group_drafts: the whole and
+  its pages, when it has draft pages). A whole that isn't a draft itself
+  (pages uploaded into a published item) gets a row too, `not_draft`.
+  In the order of each group's first draft."""
+  from ..parts import group_drafts
+  rows, by_whole = [], {}
+  for item in items:
+    whole = item.parent if item.parent_id else item
+    row = by_whole.get(whole.pk)
+    if row is None:
+      row = by_whole[whole.pk] = whole
+      row.pages, row.not_draft = [], whole.status != Content.Status.CONCEPT
+      rows.append(row)
+    if item.parent_id:
+      row.pages.append(item)
+  for row in rows:
+    row.pages.sort(key=lambda page: (page.position, page.pk))
+    row.publish_count = len(group_drafts(row, user)) if row.pages else 0
+    if row.not_draft:
+      row.file_date = None
+  return rows
+
+
 class InboxView(PermissionRequiredMixin, TemplateView):
   """content/inbox/ - your drafts: content, oldest first (and people and
   events you added that aren't published yet, below): open one to describe it
@@ -226,7 +249,7 @@ class InboxView(PermissionRequiredMixin, TemplateView):
     items = inbox_order(inbox_items(self.request.user).select_related('parent'))
     for item in items:
       item.file_date = file_date(item)
-    context['items'] = items
+    context['items'] = inbox_rows(items, self.request.user)
     context['people'] = list(draft_people(self.request.user))
     context['events'] = list(draft_events(self.request.user).prefetch_related('people', 'places__parent'))
     context['total'] = len(items) + len(context['people']) + len(context['events'])
@@ -238,7 +261,7 @@ class InboxView(PermissionRequiredMixin, TemplateView):
 def inbox_group(request):
   """POST content/inbox/group/ (tokens=...) - the selected drafts become
   one item: the first the whole, the others its parts, in the inbox's
-  order. Only the user's own drafts. Back to the inbox, with a message."""
+  order - taking over its kind, type and language (take_over). Only the user's own drafts. Back to the inbox, with a message."""
   if not (request.user.is_authenticated and request.user.has_perm('content.change_content')):
     raise Http404
   tokens = request.POST.getlist('tokens')
@@ -253,6 +276,10 @@ def inbox_group(request):
   except ValidationError as error:
     messages.error(request, ' '.join(error.messages))
     return redirect('content:inbox')
+  # Drafts: the parts take the whole's kind, type and language (content/parts.py).
+  from ..parts import take_over
+  for part in parts:
+    take_over(whole, part, new=True)
   log_change(request, whole, f"Made one item with {len(parts)} part(s) (inbox)")
   messages.success(request, _("“%(whole)s” now has %(count)s parts.") % {'whole': whole, 'count': len(parts)})
   return redirect('content:inbox')

@@ -1,0 +1,10 @@
+{% comment %}
+  An item in parts with drafts in it: publish the whole and its draft pages
+  at once (Content.publish_group, content/parts.py) - draft to published
+  only. On the item's page by its status, and in the inbox per group.
+  Context: item (the whole), count (its drafts, the whole included).
+{% endcomment %}
+<button type="button" class="btn btn--primary btn--sm publish-group" data-cmnsd-action="publish_group" data-model="content" data-object-token="{{ item.token }}" data-cmnsd-insert="reload"
+        data-cmnsd-confirm="{% blocktranslate with whole=item count count=count %}Publish “{{ whole }}” with its pages - {{ count }} draft?{% plural %}Publish “{{ whole }}” with its pages - {{ count }} drafts?{% endblocktranslate %}">
+  <i class="bi bi-check2-all"></i> {% blocktranslate %}Publish with its pages ({{ count }}){% endblocktranslate %}
+</button>

@@ -150,3 +150,41 @@ class PartsEditingTests(TestCase):
     self.assertNotIn('content.parts', self.page(self.loose, edit=False))   # no parts: nothing shown
     self.assertIn('content.parts', self.page(self.book, edit=False))       # with parts: shown
     self.assertIn('content.parts', self.page(self.loose))                  # edit mode: there, to add parts
+
+
+class PublishGroupTests(TestCase):
+  """An item in parts with drafts in it: published at once - the whole and
+  its draft pages, draft to published only; one row in the inbox."""
+
+  def setUp(self):
+    self.editor = get_user_model().objects.create(username='redacteur', is_staff=False)
+    for perm in ('change_content', 'add_content'):
+      self.editor.user_permissions.add(Permission.objects.get(codename=perm))
+    self.editor.save()
+    self.client = Client()
+    self.client.force_login(self.editor)
+    make = lambda name, status='c': Content.objects.create(name=name, kind='document', user=self.editor, status=status, visibility='c')
+    self.whole = make('Brief')
+    self.pages = [make('Blad 2'), make('Blad 3'), make('Blad 4', status='x')]   # the last deleted: stays so
+    self.whole.make_parts_of(self.pages)
+
+  def test_publishes_the_drafts_only(self):
+    response = self.client.post(f'/api/content/{self.whole.token}/publish_group/', '{}', content_type='application/json')
+    self.assertEqual(response.status_code, 200)
+    statuses = dict(Content.objects.filter(pk__in=[self.whole.pk, *[p.pk for p in self.pages]]).values_list('name', 'status'))
+    self.assertEqual(statuses, {'Brief': 'p', 'Blad 2': 'p', 'Blad 3': 'p', 'Blad 4': 'x'})
+
+  def test_the_button_on_the_whole_in_edit_mode(self):
+    self.client.post('/ui/edit/', {'on': '1', 'next': '/'})
+    html = self.client.get(self.whole.get_absolute_url()).content.decode().replace('"', '')
+    self.assertIn('data-cmnsd-action=publish_group', html)
+    self.assertIn('Publish with its pages (3)', html)
+
+  def test_one_row_in_the_inbox(self):
+    html = self.client.get('/content/inbox/').content.decode()
+    self.assertEqual(html.count('class="inbox__row') + html.count('class=inbox__row'), 1)
+    self.assertIn('+ 2 draft pages', html)
+    Content.objects.filter(pk=self.whole.pk).update(status='p')                  # pages added to a published item
+    html = self.client.get('/content/inbox/').content.decode()
+    self.assertIn('+ 2 draft pages', html)
+    self.assertIn('Publish with its pages (2)', html)

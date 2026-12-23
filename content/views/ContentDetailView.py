@@ -131,6 +131,9 @@ class ContentDetailView(VisibilityViewMixin, DetailView):
     # The date and places of the events it documents, to copy with a click
     # while it has none (content/event_details.py - never set by itself).
     if context['edit_relations']:
+      # An item in parts with drafts in it: "publish all" by the status.
+      from ..parts import group_drafts
+      context['group_drafts'] = len(group_drafts(content, self.request.user))
       from ..event_details import event_offers
       context['event_offers'] = event_offers(content, context['events'])
     # "+ new event" starts on this item's date (a clipping: when it was

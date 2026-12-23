@@ -5,7 +5,9 @@
   then people and events you added that aren't published yet. Open
   one to describe it (its page, in edit mode; "next in inbox" goes on) and
   publish it to take it out. Select several and "make these one item": the
-  first becomes the whole, the others its parts in this order. The date in
+  first becomes the whole, the others its parts in this order. A draft page
+  shows under its whole - one row, published together ("publish with its
+  pages"). The date in
   a file is shown as a hint only - for a scan it's when the copy was made.
 {% endcomment %}
 
@@ -27,19 +29,27 @@
       {% csrf_token %}
       <ol class="inbox__list">
         {% for item in items %}
-          <li class="inbox__row">
-            <label class="inbox__select" title="{% translate 'select' %}"><input type="checkbox" name="tokens" value="{{ item.token }}"></label>
+          <li class="inbox__row{% if item.pages %} inbox__row--group{% endif %}">
+            {% if item.not_draft %}<span class="inbox__select"></span>{% else %}<label class="inbox__select" title="{% translate 'select' %}"><input type="checkbox" name="tokens" value="{{ item.token }}"></label>{% endif %}
             <a class="inbox__thumb" href="{{ item.get_absolute_url }}">
               {% if item.has_thumbnail %}<img src="{{ item|thumb_url:'avatar' }}" alt="" loading="lazy">{% else %}<i class="bi bi-{{ item|kind_icon }}"></i>{% endif %}
             </a>
             <span class="inbox__body">
               <a class="inbox__name" href="{{ item.get_absolute_url }}">{{ item }}</a>
               <span class="inbox__meta">
-                {{ item.get_kind_display|capfirst }}{% if item.parent %} · {% translate "part of" %} {{ item.parent }}{% endif %}
+                {{ item.get_kind_display|capfirst }}{% if item.not_draft %} · {% translate "published" %}{% endif %}
                 · {% translate "added" %} {{ item.date_created|date:"j M Y" }}
                 {% if item.file_date %} · <span title="{% translate 'The date stored in the file - for a scan, when the copy was made.' %}">{% translate "file date" %} {{ item.file_date }}</span>{% endif %}
               </span>
+              {% if item.pages %}
+                {# Its draft pages - published with it (content/_publish_group.html). #}
+                <details class="inbox__pages">
+                  <summary>{% blocktranslate count counter=item.pages|length %}+ {{ counter }} draft page{% plural %}+ {{ counter }} draft pages{% endblocktranslate %}</summary>
+                  <span class="dashboard__drafts">{% for page in item.pages %}<a href="{{ page.get_absolute_url }}" title="{{ page }}">{% if page.has_thumbnail %}<img src="{{ page|thumb_url:'avatar' }}" alt="{{ page }}" loading="lazy">{% else %}<i class="bi bi-{{ page|kind_icon }}"></i>{% endif %}</a>{% endfor %}</span>
+                </details>
+              {% endif %}
             </span>
+            {% if item.publish_count %}{% include 'content/_publish_group.html' with count=item.publish_count %}{% endif %}
           </li>
         {% endfor %}
       </ol>

@@ -66,6 +66,66 @@ def _whole_of(part, request):
   return whole
 
 
+def take_over(whole, part, new=False):
+  """What a part shares with its whole, so it needn't be set again on
+  every page: the whole's kind - a page of a document or a book is a
+  document - and its detail's type and language (a document's kind and
+  language, a photo's kind). `new` - a fresh upload or inbox draft (its
+  kind only guessed from the file): kind and visibility taken over as
+  they are. Else - an item that existed on its own - only what it has
+  nothing of yet: kind unknown, type 'other', no language. Not the date,
+  people or places: a page of another year, or with other people on it,
+  says its own. Returns whether anything changed (saved)."""
+  from .models import Content
+  kind = Content.Kind.DOCUMENT if whole.kind in (Content.Kind.DOCUMENT, Content.Kind.BOOK) else whole.kind
+  changed = False
+  if part.kind != kind and (new or part.kind == Content.Kind.UNKNOWN):
+    part.kind, changed = kind, True
+  if new and part.visibility != whole.visibility:
+    part.visibility, changed = whole.visibility, True
+  if changed:
+    part.save()
+  ours, theirs = part.get_detail(), whole.get_detail()
+  if ours is None or theirs is None or type(ours) is not type(theirs):
+    return changed
+  detail_changed = False
+  for field, empty in (('document_kind', 'other'), ('photo_kind', 'other'), ('language', '')):
+    if hasattr(ours, field) and getattr(ours, field) == empty and getattr(theirs, field) != empty:
+      setattr(ours, field, getattr(theirs, field))
+      detail_changed = True
+  if detail_changed:
+    ours.save()
+  return changed or detail_changed
+
+
+def group_drafts(whole, user):
+  """The drafts of an item in parts that `user` may publish: the whole
+  itself if it's one, and its parts that are - only when there's a draft
+  part (a whole on its own publishes as ever)."""
+  from cmnsd.edit.mode import can_edit
+  from .models import Content
+  if whole.parent_id:
+    return []
+  parts = [part for part in whole.parts.filter(status=Content.Status.CONCEPT).order_by('position', 'pk') if can_edit(part, user)]
+  if not parts:
+    return []
+  return ([whole] if whole.status == Content.Status.CONCEPT and can_edit(whole, user) else []) + parts
+
+
+def publish_group(whole, request):
+  """Publish the whole and its parts at once - draft to published only:
+  a part revoked or deleted stays so. Each logged. Returns how many."""
+  from .models import Content
+  require_can_edit(whole, request)
+  drafts = group_drafts(whole, request.user)
+  for item in drafts:
+    _set(item, status=Content.Status.PUBLISHED)
+    log_change(request, item, "Published" + ("" if item.pk == whole.pk else f", with {whole}"))
+  if drafts:
+    messages.success(request, _("%(count)s published: “%(whole)s” and its pages.") % {'count': len(drafts), 'whole': whole})
+  return len(drafts)
+
+
 def add_part(whole, part, request, announce=True):
   """Make `part` the last part of `whole` (the next number). `announce`:
   its message - not for each file of an upload (issue #485)."""

@@ -186,6 +186,7 @@
           {% endif %}
           {% include 'cmnsd/edit/block.html' with model='content' obj=content block='visibility' choice=True %}
           {% include 'cmnsd/edit/block.html' with model='content' obj=content block='status' choice=True %}
+          {% if group_drafts %}{% include 'content/_publish_group.html' with item=content count=group_drafts %}{% endif %}
         </div>
       {% endif %}
       {% if parent %}

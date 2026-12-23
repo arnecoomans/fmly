@@ -491,9 +491,19 @@ class Content(MentionableSourceMixin, TimestampMixin, TokenMixin, SlugMixin, Sta
 
   @api_action()
   def add_part(self, request, data):
-    """data: {token} - make that item the last part of this one."""
-    from ..parts import add_part
-    add_part(self, self._content_from(request, data), request)
+    """data: {token} - make that item the last part of this one; it takes
+    over what it has nothing of yet (content/parts.py take_over)."""
+    from ..parts import add_part, take_over
+    part = self._content_from(request, data)
+    add_part(self, part, request)
+    take_over(self, part)
+    return {}
+
+  @api_action()
+  def publish_group(self, request, data):
+    """Publish this item and its draft pages at once (content/parts.py)."""
+    from ..parts import publish_group
+    publish_group(self, request)
     return {}
 
   @api_action()

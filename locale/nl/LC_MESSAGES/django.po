@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FMLY\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 16:57+0100\n"
+"POT-Creation-Date: 2026-12-23 19:52+0100\n"
 "PO-Revision-Date: 2026-10-31 12:00+0100\n"
 "Last-Translator: Arne Coomans\n"
 "Language-Team: Dutch\n"
@@ -158,7 +158,7 @@ msgid "kind of document"
 msgstr "soort document"
 
 #: content/forms.py:236 content/forms.py:255
-#: content/templates/content/content_detail.html:209 core/forms.py:283
+#: content/templates/content/content_detail.html:210 core/forms.py:283
 msgid "language"
 msgstr "taal"
 
@@ -283,7 +283,7 @@ msgstr "Waar dit vandaan komt: een persoon, archief of webadres"
 
 #: content/models/Content.py:223 content/models/Content.py:224
 #: content/templates/content/favorites.html:18
-#: content/templates/content/inbox.html:18
+#: content/templates/content/inbox.html:20
 #: content/templates/content/upload.html:15 core/search.py:50
 #: core/templates/tag/tag_detail.html:71 dashboard/housekeeping.py:288
 #: dashboard/housekeeping.py:306
@@ -302,7 +302,7 @@ msgstr "Vul alle vier de uitsnedewaarden in, of geen."
 msgid "The crop must lie within the image."
 msgstr "De uitsnede moet binnen de afbeelding liggen."
 
-#: content/models/Content.py:398 content/parts.py:75
+#: content/models/Content.py:398 content/parts.py:135
 msgid "An item can't be a part of itself."
 msgstr "Een stuk kan geen deel van zichzelf zijn."
 
@@ -319,7 +319,7 @@ msgstr "Dit stuk heeft zelf delen, dus het kan geen deel worden."
 msgid "%(item)s is itself a part - choose its whole instead."
 msgstr "%(item)s is zelf een deel - kies het geheel."
 
-#: content/models/Content.py:428 content/views/upload.py:81
+#: content/models/Content.py:428 content/views/upload.py:82
 msgid "That item wasn't found."
 msgstr "Dat stuk is niet gevonden."
 
@@ -450,73 +450,78 @@ msgstr "onderzoek"
 msgid "This item isn't a part of anything."
 msgstr "Dit stuk is geen deel van iets."
 
-#: content/parts.py:77 content/views/upload.py:83
+#: content/parts.py:125
+#, python-format
+msgid "%(count)s published: “%(whole)s” and its pages."
+msgstr "%(count)s gepubliceerd: “%(whole)s” en zijn pagina's."
+
+#: content/parts.py:137 content/views/upload.py:84
 #, python-format
 msgid "%(item)s is itself a part - add to its whole instead."
 msgstr "%(item)s is zelf een deel - voeg het toe aan het geheel."
 
-#: content/parts.py:79
+#: content/parts.py:139
 #, python-format
 msgid "%(item)s is already a part of this item."
 msgstr "%(item)s is al een deel van dit stuk."
 
-#: content/parts.py:81
+#: content/parts.py:141
 #, python-format
 msgid "%(item)s is already a part of %(whole)s - remove it there first."
 msgstr "%(item)s is al een deel van %(whole)s - haal het daar eerst weg."
 
-#: content/parts.py:83
+#: content/parts.py:143
 #, python-format
 msgid "%(item)s has parts of its own, so it can't become a part."
 msgstr "%(item)s heeft zelf delen, dus het kan geen deel worden."
 
-#: content/parts.py:89
+#: content/parts.py:149
 #, python-format
 msgid "“%(item)s” is now part %(number)s."
 msgstr "“%(item)s” is nu deel %(number)s."
 
-#: content/parts.py:98
+#: content/parts.py:158
 msgid "Unknown direction."
 msgstr "Onbekende richting."
 
-#: content/parts.py:100
+#: content/parts.py:160
 msgid "A variant of the whole has no place in the order - make it a part first."
 msgstr "Een variant van het geheel heeft geen plaats in de volgorde - maak er eerst een deel van."
 
-#: content/parts.py:113
+#: content/parts.py:173
 #, python-format
 msgid "Part %(old)s moved to %(new)s."
 msgstr "Deel %(old)s verplaatst naar %(new)s."
 
-#: content/parts.py:129
+#: content/parts.py:189
 #, python-format
 msgid "“%(item)s” is now a variant of the whole."
 msgstr "“%(item)s” is nu een variant van het geheel."
 
-#: content/parts.py:131
+#: content/parts.py:191
 #, python-format
 msgid "“%(item)s” is a part again."
 msgstr "“%(item)s” is weer een deel."
 
-#: content/parts.py:139
+#: content/parts.py:199
 msgid "There is no previous part to join."
 msgstr "Er is geen vorig deel om bij aan te sluiten."
 
-#: content/parts.py:144
+#: content/parts.py:204
 #, python-format
 msgid "“%(item)s” now shares number %(number)s."
 msgstr "“%(item)s” deelt nu nummer %(number)s."
 
-#: content/parts.py:152
+#: content/parts.py:212
 msgid "This part doesn't share its number."
 msgstr "Dit deel deelt zijn nummer niet."
 
-#: content/parts.py:157
+#: content/parts.py:217
 #, python-format
 msgid "“%(item)s” has its own number again."
 msgstr "“%(item)s” heeft weer een eigen nummer."
 
-#: content/parts.py:167
+#: content/parts.py:227
 #, python-format
 msgid "“%(item)s” is a separate item again."
 msgstr "“%(item)s” is weer een los stuk."
@@ -525,7 +530,7 @@ msgstr "“%(item)s” is weer een los stuk."
 msgid "Only a photo can be a portrait."
 msgstr "Alleen een foto kan een portret zijn."
 
-#: content/portraits.py:35 content/views/upload.py:76 people/relatives.py:36
+#: content/portraits.py:35 content/views/upload.py:77 people/relatives.py:36
 msgid "That person wasn't found."
 msgstr "Die persoon is niet gevonden."
 
@@ -745,6 +750,18 @@ msgstr "geen rol"
 msgid "suggested"
 msgstr "voorgesteld"
 
+#: content/templates/content/_publish_group.html:8
+#, python-format
+msgid "Publish “%(whole)s” with its pages - %(count)s draft?"
+msgid_plural "Publish “%(whole)s” with its pages - %(count)s drafts?"
+msgstr[0] "“%(whole)s” met zijn pagina's publiceren - %(count)s concept?"
+msgstr[1] "“%(whole)s” met zijn pagina's publiceren - %(count)s concepten?"
+
+#: content/templates/content/_publish_group.html:9
+#, python-format
+msgid "Publish with its pages (%(count)s)"
+msgstr "Publiceren met zijn pagina's (%(count)s)"
+
 #: content/templates/content/_transcript_badge.html:9
 #, python-format
 msgid "transcribed on %(counter)s page"
@@ -910,6 +927,7 @@ msgid "remove"
 msgstr "verwijderen"
 
 #: content/templates/content/blocks/date.html:9
+#: content/templates/content/inbox.html:40
 msgid "published"
 msgstr "gepubliceerd"
 
@@ -934,7 +952,7 @@ msgstr[0] "nog %(counter)s uit deze bron"
 msgstr[1] "nog %(counter)s uit deze bron"
 
 #: content/templates/content/blocks/thumbnail.html:7
-#: content/templates/content/content_detail.html:250
+#: content/templates/content/content_detail.html:251
 msgid "thumbnail"
 msgstr "miniatuur"
 
@@ -957,20 +975,20 @@ msgid "close"
 msgstr "sluiten"
 
 #: content/templates/content/content_detail.html:42
-#: content/templates/content/content_detail.html:275
+#: content/templates/content/content_detail.html:276
 msgid "open original"
 msgstr "origineel openen"
 
 #: content/templates/content/content_detail.html:43
 #: content/templates/content/content_detail.html:54
-#: content/templates/content/content_detail.html:196
+#: content/templates/content/content_detail.html:197
 #: events/templates/event/_item.html:26
 msgid "previous"
 msgstr "vorige"
 
 #: content/templates/content/content_detail.html:43
 #: content/templates/content/content_detail.html:60
-#: content/templates/content/content_detail.html:197
+#: content/templates/content/content_detail.html:198
 #: events/templates/event/_item.html:28
 msgid "next"
 msgstr "volgende"
@@ -1052,8 +1070,8 @@ msgid "A draft in your inbox - publish it when it's described."
 msgstr "Een concept in je inbox - publiceer het als het beschreven is."
 
 #: content/templates/content/content_detail.html:172
-#: content/templates/content/inbox.html:12
-#: content/templates/content/inbox.html:19
+#: content/templates/content/inbox.html:14
+#: content/templates/content/inbox.html:21
 #: content/templates/content/upload.html:19 templates/navigation.html:46
 msgid "inbox"
 msgstr "inbox"
@@ -1062,28 +1080,27 @@ msgstr "inbox"
 msgid "next in inbox"
 msgstr "volgende in inbox"
 
-#: content/templates/content/content_detail.html:193
+#: content/templates/content/content_detail.html:194
 #, python-format
 msgid "Part %(index)s of %(count)s"
 msgstr "Deel %(index)s van %(count)s"
 
-#: content/templates/content/content_detail.html:193
-#: content/templates/content/inbox.html:38
+#: content/templates/content/content_detail.html:194
 msgid "part of"
 msgstr "deel van"
 
-#: content/templates/content/content_detail.html:217
-#: content/templates/content/content_detail.html:225
+#: content/templates/content/content_detail.html:218
+#: content/templates/content/content_detail.html:226
 #: content/templatetags/content_tags.py:271
 msgid "author"
 msgstr "auteur"
 
-#: content/templates/content/content_detail.html:219
+#: content/templates/content/content_detail.html:220
 msgid "link an author"
 msgstr "auteur koppelen"
 
-#: content/templates/content/content_detail.html:220
-#: content/templates/content/content_detail.html:298
+#: content/templates/content/content_detail.html:221
+#: content/templates/content/content_detail.html:299
 #: events/templates/event/event_detail.html:37
 #: notes/templates/note/_links.html:8
 #: people/templates/people/person_create.html:8
@@ -1092,7 +1109,7 @@ msgstr "auteur koppelen"
 msgid "new person"
 msgstr "nieuwe persoon"
 
-#: content/templates/content/content_detail.html:234 core/search.py:53
+#: content/templates/content/content_detail.html:235 core/search.py:53
 #: dashboard/housekeeping.py:275 dashboard/housekeeping.py:289
 #: dashboard/templates/dashboard/dashboard.html:208
 #: events/templates/event/event_detail.html:46
@@ -1103,30 +1120,30 @@ msgstr "nieuwe persoon"
 msgid "places"
 msgstr "plaatsen"
 
-#: content/templates/content/content_detail.html:238
+#: content/templates/content/content_detail.html:239
 #: events/templates/event/event_detail.html:49
 #: notes/templates/note/_links.html:14
 msgid "add a place"
 msgstr "plaats toevoegen"
 
-#: content/templates/content/content_detail.html:256
-#: content/templates/content/inbox.html:39
+#: content/templates/content/content_detail.html:257
+#: content/templates/content/inbox.html:41
 msgid "added"
 msgstr "toegevoegd"
 
-#: content/templates/content/content_detail.html:268
+#: content/templates/content/content_detail.html:269
 #: events/templates/event/event_detail.html:63
 #: notes/templates/note/_links.html:16
 #: people/templates/person/functions/get_tags.html:15
 msgid "add a tag"
 msgstr "tag toevoegen"
 
-#: content/templates/content/content_detail.html:283
+#: content/templates/content/content_detail.html:284
 msgid "parts"
 msgstr "delen"
 
-#: content/templates/content/content_detail.html:291
-#: content/templates/content/inbox.html:55 core/search.py:49
+#: content/templates/content/content_detail.html:292
+#: content/templates/content/inbox.html:65 core/search.py:49
 #: core/templates/tag/tag_detail.html:53 dashboard/growth.py:36
 #: dashboard/housekeeping.py:274 dashboard/housekeeping.py:286
 #: dashboard/housekeeping.py:307
@@ -1141,14 +1158,14 @@ msgstr "delen"
 msgid "people"
 msgstr "personen"
 
-#: content/templates/content/content_detail.html:297
+#: content/templates/content/content_detail.html:298
 #: events/templates/event/event_detail.html:37
 #: notes/templates/note/_links.html:8
 msgid "add a person"
 msgstr "persoon toevoegen"
 
-#: content/templates/content/content_detail.html:313
-#: content/templates/content/inbox.html:62 core/search.py:51
+#: content/templates/content/content_detail.html:314
+#: content/templates/content/inbox.html:72 core/search.py:51
 #: core/templates/tag/tag_detail.html:64 dashboard/growth.py:37
 #: dashboard/housekeeping.py:287 dashboard/housekeeping.py:308
 #: dashboard/templates/dashboard/_growth_by_date.html:14
@@ -1164,20 +1181,20 @@ msgstr "persoon toevoegen"
 msgid "events"
 msgstr "gebeurtenissen"
 
-#: content/templates/content/content_detail.html:319
+#: content/templates/content/content_detail.html:320
 #: notes/templates/note/_links.html:12
 #: people/templates/person/functions/get_visible_events.html:34
 msgid "add an event"
 msgstr "gebeurtenis toevoegen"
 
-#: content/templates/content/content_detail.html:320
+#: content/templates/content/content_detail.html:321
 #: events/templates/event/event_overview.html:22
 #: notes/templates/note/_links.html:12
 #: people/templates/person/functions/get_visible_events.html:34
 msgid "new event"
 msgstr "nieuwe gebeurtenis"
 
-#: content/templates/content/content_detail.html:326
+#: content/templates/content/content_detail.html:327
 msgid "make an event from this item"
 msgstr "maak een gebeurtenis van dit stuk"
 
@@ -1221,7 +1238,7 @@ msgid "photos & documents"
 msgstr "foto's & documenten"
 
 #: content/templates/content/content_list_page.html:20
-#: content/templates/content/inbox.html:22
+#: content/templates/content/inbox.html:24
 #: content/templates/content/upload.html:9
 #: content/templates/content/upload.html:16
 #: events/templates/event/event_detail.html:119
@@ -1305,49 +1322,56 @@ msgstr "vierkant"
 msgid "Drag or scroll to move, pinch or Ctrl + scroll to zoom. The frame is the card on a computer; keep what matters inside the phone band and the square too."
 msgstr "Sleep of scroll om te verplaatsen, knijp of Ctrl + scroll om te zoomen. Het kader is de kaart op een computer; houd wat ertoe doet ook binnen de telefoonband en het vierkant."
 
-#: content/templates/content/inbox.html:20
+#: content/templates/content/inbox.html:22
 #, python-format
 msgid "%(counter)s draft, visible only to you until published."
 msgid_plural "%(counter)s drafts, visible only to you until published."
 msgstr[0] "%(counter)s concept, alleen voor jou zichtbaar tot het gepubliceerd is."
 msgstr[1] "%(counter)s concepten, alleen voor jou zichtbaar tot ze gepubliceerd zijn."
 
-#: content/templates/content/inbox.html:31
+#: content/templates/content/inbox.html:33
 msgid "select"
 msgstr "selecteren"
 
-#: content/templates/content/inbox.html:40
+#: content/templates/content/inbox.html:42
 msgid "The date stored in the file - for a scan, when the copy was made."
 msgstr "De datum in het bestand - bij een scan: wanneer de kopie gemaakt is."
 
-#: content/templates/content/inbox.html:40
+#: content/templates/content/inbox.html:42
 msgid "file date"
 msgstr "bestandsdatum"
 
 #: content/templates/content/inbox.html:47
+#, python-format
+msgid "+ %(counter)s draft page"
+msgid_plural "+ %(counter)s draft pages"
+msgstr[0] "+ %(counter)s conceptpagina"
+msgstr[1] "+ %(counter)s conceptpagina's"
+
+#: content/templates/content/inbox.html:57
 msgid "make these one item"
 msgstr "maak hier één stuk van"
 
-#: content/templates/content/inbox.html:48
+#: content/templates/content/inbox.html:58
 msgid "The first selected becomes the whole, the others its pages, in this order."
 msgstr "De eerste die je selecteert wordt het geheel, de andere de pagina's, in deze volgorde."
 
-#: content/templates/content/inbox.html:70
+#: content/templates/content/inbox.html:80
 msgid "your inbox is empty"
 msgstr "je inbox is leeg"
 
-#: content/templates/content/inbox.html:76
+#: content/templates/content/inbox.html:86
 msgid "other people's drafts"
 msgstr "concepten van anderen"
 
-#: content/templates/content/inbox.html:80
+#: content/templates/content/inbox.html:90
 #, python-format
 msgid "%(counter)s draft"
 msgid_plural "%(counter)s drafts"
 msgstr[0] "%(counter)s concept"
 msgstr[1] "%(counter)s concepten"
 
-#: content/templates/content/inbox.html:80
+#: content/templates/content/inbox.html:90
 #, python-format
 msgid "the oldest %(when)s ago"
 msgstr "het oudste %(when)s geleden"
@@ -1610,31 +1634,31 @@ msgstr "Je mag niet transcriberen."
 msgid "Choose where the text should come from."
 msgstr "Kies waar de tekst vandaan moet komen."
 
-#: content/views/upload.py:67
+#: content/views/upload.py:68
 msgid "You may not add content."
 msgstr "Je mag geen stukken toevoegen."
 
-#: content/views/upload.py:70
+#: content/views/upload.py:71
 msgid "No file sent."
 msgstr "Geen bestand verstuurd."
 
-#: content/views/upload.py:85
+#: content/views/upload.py:86
 msgid "You may not change this item."
 msgstr "Je mag dit stuk niet wijzigen."
 
-#: content/views/upload.py:91
+#: content/views/upload.py:92
 msgid "That event wasn't found."
 msgstr "Die gebeurtenis is niet gevonden."
 
-#: content/views/upload.py:93
+#: content/views/upload.py:94
 msgid "You may not change this event."
 msgstr "Je mag deze gebeurtenis niet wijzigen."
 
-#: content/views/upload.py:248
+#: content/views/upload.py:271
 msgid "Choose at least two to make one item."
 msgstr "Kies er minstens twee om er één stuk van te maken."
 
-#: content/views/upload.py:257
+#: content/views/upload.py:284
 #, python-format
 msgid "“%(whole)s” now has %(count)s parts."
 msgstr "“%(whole)s” heeft nu %(count)s delen."

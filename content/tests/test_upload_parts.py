@@ -55,6 +55,36 @@ class UploadPartsTests(TestCase):
       (3, 'document', 'f', None, 'c'),
     ])
 
+  def test_the_type_and_language_too(self):
+    detail = self.almanac.get_detail()
+    detail.document_kind, detail.language = 'publication_excerpt', 'nl'
+    detail.save()
+    self.upload(self.almanac.token, 'scan_003.jpg', 'red')
+    page = self.almanac.parts.get(position=2).get_detail()
+    self.assertEqual((page.document_kind, page.language), ('publication_excerpt', 'nl'))
+
+  def test_grouped_in_the_inbox_the_same(self):
+    detail = self.almanac.get_detail()
+    detail.document_kind = 'civil_record'
+    detail.save()
+    from content.parts import take_over
+    draft = Content.objects.create(name='Blad', kind='photo', user=self.user, status='c', visibility='c')
+    take_over(self.almanac, draft, new=True)
+    draft.refresh_from_db()
+    self.assertEqual((draft.kind, draft.visibility, draft.get_detail().document_kind), ('document', 'f', 'civil_record'))
+
+  def test_an_existing_item_keeps_its_own(self):
+    from content.parts import take_over
+    detail = self.almanac.get_detail()
+    detail.document_kind, detail.language = 'civil_record', 'nl'
+    detail.save()
+    letter = Content.objects.create(name='Brief', kind='document', user=self.user, status='p', visibility='c')
+    letter.get_detail().document_kind = 'correspondence'
+    letter.get_detail().save()
+    take_over(self.almanac, letter)
+    letter = Content.objects.get(pk=letter.pk)
+    self.assertEqual((letter.visibility, letter.get_detail().document_kind, letter.get_detail().language), ('c', 'correspondence', 'nl'))   # only the empty language
+
   def test_a_loose_item_with_the_file_becomes_the_part(self):
     loose = Content.objects.create(name='Losse pagina', kind='document', user=self.user, status='p', visibility='c')
     self.upload(self.almanac.token, 'losse.jpg', 'green')                       # the file of a part - then make it loose again
