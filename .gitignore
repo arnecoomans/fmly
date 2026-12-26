@@ -29,8 +29,10 @@ __pycache__
 
 # Keep scripts outside repo
 /*.sh
-# ...except the site's own steps after an update (run by update.sh)
+# ...except the site's own steps after an update (run by update.sh) and
+# after pulling production data (run by pato.sh)
 !/.post_update.sh
+!/.post_pato.sh
 
 # allow for custom css's
 custom_*.css
