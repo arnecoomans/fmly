@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FMLY\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 20:34+0100\n"
+"POT-Creation-Date: 2026-12-26 12:02+0100\n"
 "PO-Revision-Date: 2026-10-31 12:00+0100\n"
 "Last-Translator: Arne Coomans\n"
 "Language-Team: Dutch\n"
@@ -285,7 +285,7 @@ msgstr "Waar dit vandaan komt: een persoon, archief of webadres"
 #: content/templates/content/favorites.html:18
 #: content/templates/content/inbox.html:20
 #: content/templates/content/upload.html:15 core/search.py:50
-#: core/templates/tag/tag_detail.html:71 dashboard/housekeeping.py:288
+#: core/templates/tag/tag_detail.html:73 dashboard/housekeeping.py:288
 #: dashboard/housekeeping.py:306
 #: dashboard/templates/dashboard/loose_end.html:32
 #: notes/templates/note/_links.html:11
@@ -592,7 +592,7 @@ msgstr "Wijs aan waar ze op de foto staan."
 msgid "%(name)s is pointed out."
 msgstr "%(name)s is aangewezen."
 
-#: content/templates/content/_content_card.html:56
+#: content/templates/content/_content_card.html:60
 msgid "file not available yet"
 msgstr "bestand nog niet beschikbaar"
 
@@ -1091,7 +1091,7 @@ msgstr "deel van"
 
 #: content/templates/content/content_detail.html:218
 #: content/templates/content/content_detail.html:226
-#: content/templatetags/content_tags.py:271
+#: content/templatetags/content_tags.py:308
 msgid "author"
 msgstr "auteur"
 
@@ -1512,12 +1512,16 @@ msgstr "Sleep bestanden hierheen, of"
 msgid "to your inbox"
 msgstr "naar je inbox"
 
-#: content/templatetags/content_tags.py:274
+#: content/templatetags/content_tags.py:201
+msgid "other event"
+msgstr "andere gebeurtenis"
+
+#: content/templatetags/content_tags.py:311
 #, python-format
 msgid "via %(events)s"
 msgstr "via %(events)s"
 
-#: content/templatetags/content_tags.py:310
+#: content/templatetags/content_tags.py:347
 #, python-format
 msgid "from %(source)s"
 msgstr "uit %(source)s"
@@ -2236,7 +2240,7 @@ msgid_plural "%(counter)s tags under it are visible to more people than this (%(
 msgstr[0] "%(counter)s tag eronder is voor meer mensen zichtbaar dan deze (%(level)s) - voor hen is het een tag op zichzelf."
 msgstr[1] "%(counter)s tags eronder zijn voor meer mensen zichtbaar dan deze (%(level)s) - voor hen zijn het tags op zichzelf."
 
-#: core/templates/tag/tag_detail.html:79
+#: core/templates/tag/tag_detail.html:81
 msgid "nothing with this tag yet"
 msgstr "nog niets met deze tag"
 
@@ -3788,7 +3792,7 @@ msgstr "aanstellingen"
 msgid "discharges"
 msgstr "ontslagen"
 
-#: fmly/settings.py:264
+#: fmly/settings.py:265
 msgid "Who are you - how are you related to the family, or who told you about this site?"
 msgstr "Wie ben je - hoe hoor je bij de familie, of wie heeft je over deze site verteld?"
 

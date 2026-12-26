@@ -130,7 +130,9 @@ def mark_wholes(items, request):
   - item.transcript: None, or {languages, pages, incomplete} - its own
     transcripts' languages, how many of its (visible) parts have one, and
     whether any is marked incomplete - the transcript badge;
-  - item.favorite_count / item.is_favorite: the heart (core/favorites.py)."""
+  - item.favorite_count / item.is_favorite: the heart (core/favorites.py);
+  - item.event_marks / item.event_kind: the events it documents, after its
+    type: "civil record · birth", or a symbol - see event_marks."""
   from collections import defaultdict
   from content.models import Content, Transcript
   from content.languages import Language
@@ -154,8 +156,10 @@ def mark_wholes(items, request):
     if is_incomplete:
       incomplete.add(item_id)
 
+  events = event_marks(ids, request)
   labels = dict(Language.choices)
   for item in items:
+    item.event_marks, item.event_kind = events.get(item.pk, ([], ''))
     count = len(parts.get(item.pk, ()))
     item.has_parts = bool(count)
     item.group_size = count + 1 if count else 0
@@ -169,6 +173,39 @@ def mark_wholes(items, request):
       item.transcript = None
   from core.favorites import attach
   return attach(items, request)
+
+
+# Event kinds a card shows by their symbol, not the word: "other"
+# says nothing, "historical" adds little to an item that is about history
+# anyway, and "residence" little to an address record or a letter.
+CARD_SYMBOL_ONLY_EVENT_KINDS = {'other', 'historical', 'residence'}
+
+
+def event_marks(ids, request):
+  """{content id: (marks, word)} - the events each item documents, for its
+  card, in one query, only from the events this viewer may see. word: the
+  label, for one kind that isn't one of CARD_SYMBOL_ONLY_EVENT_KINDS -
+  the card writes "death". Otherwise marks, one {kind, label} per kind in
+  Event.Kind's order: the card shows each one's symbol
+  (event/_symbol.html), the label on hover - the house for a residence,
+  "✱ †" for a birth and a death. Every card with an event gets one or the
+  other: a card without either means no event."""
+  from collections import defaultdict
+  from django.utils.translation import gettext
+  from events.models import Event
+  kinds = defaultdict(set)
+  rows = Event.filter_visibility(Event.objects.filter(content__in=ids), request).order_by().values_list('content', 'kind')
+  for content_id, kind in rows:
+    kinds[content_id].add(kind)
+  labels = dict(Event.Kind.choices)
+  labels[Event.Kind.OTHER] = gettext("other event")
+  order = list(labels)
+  result = {}
+  for content_id, found in kinds.items():
+    marks = [{'kind': kind, 'label': str(labels[kind])} for kind in sorted(found, key=order.index)]
+    word = marks[0]['label'] if len(marks) == 1 and marks[0]['kind'] not in CARD_SYMBOL_ONLY_EVENT_KINDS else ''
+    result[content_id] = (marks, word)
+  return result
 
 
 @register.filter

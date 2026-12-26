@@ -90,7 +90,7 @@ class FavoriteTests(TestCase):
     Favorite.objects.create(user=self.ann, target=self.item)
     items = favorites.attach([self.item, other], self.request_for(self.ann))
     self.assertEqual([(i.favorite_count, i.is_favorite) for i in items], [(2, True), (0, False)])
-    with self.assertNumQueries(3):   # parts, transcripts, favorites
+    with self.assertNumQueries(4):   # parts, transcripts, favorites, event kinds
       mark_wholes([self.item, other], self.request_for(self.ann))
 
   # --- the lists ---

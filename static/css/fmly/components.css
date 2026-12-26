@@ -544,10 +544,17 @@ details.person-line:not([open]) { gap: 0; }
 .content-card__subtitle {
   font-size: var(--text-sm);
   color: var(--color-ink-2);
-  white-space: nowrap;
+  /* Two lines at most: date · type · event kind doesn't fit one on a
+     narrow card ("30 Mar 1909 · advertisement · death"). */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
+/* The events (content/_event_marks.html) wrap as a whole, their dot with them. */
+.content-card__event-kind { white-space: nowrap; }
+.content-card__event-symbol + .content-card__event-symbol { margin-left: 0.3em; }
 
 /* -- icon-forward: document, book -- */
 /* -- an item with parts: carries the count badge below. -- */

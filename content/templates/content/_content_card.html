@@ -24,6 +24,10 @@
   a count badge - .content-card--has-parts: the whole plus its parts
   (item.group_size), as on the item's page.
 
+  item.event_marks / item.event_kind (mark_wholes): the events it
+  documents, after its type - the word for one specific kind, else a
+  symbol per kind: "civil record · birth", "· ✱ †" (content/_event_marks.html).
+
   Context: `item` (Content). `item.by_this_person` (set by
   Person.get_visible_content): the person whose page this is wrote it -
   shown as "author"; else `item.person_role`, their role on it (issue
@@ -41,7 +45,7 @@
     </span>
     <span class="content-card__body">
       <span class="content-card__title">{% if item.needs_attention %}<span class="badge-status badge-status--draft content-card__status">{{ item.get_status_display }}</span> {% endif %}{{ item }}</span>
-      {% with role=item|card_role %}{% if date or sub or role %}<span class="content-card__subtitle">{% if role %}<span class="content-card__role">{{ role }}</span>{% if date or sub %} · {% endif %}{% endif %}{{ date }}{% if date and sub %} · {% endif %}{{ sub }}</span>{% endif %}{% endwith %}
+      {% with role=item|card_role %}{% if date or sub or role or item.event_marks %}<span class="content-card__subtitle">{% if role %}<span class="content-card__role">{{ role }}</span>{% if date or sub or item.event_marks %} · {% endif %}{% endif %}{{ date }}{% if date and sub %} · {% endif %}{{ sub }}{% if item.event_marks %} {% include 'content/_event_marks.html' with dot=date|default:sub %}{% endif %}</span>{% endif %}{% endwith %}
     </span>
   </a>
 {% else %}
@@ -51,7 +55,7 @@
     <span class="content-card__body">
       <span class="content-card__icon-chip"><i class="bi bi-{{ item|kind_icon }}"></i></span>
       <span class="content-card__text">
-        <span class="content-card__kind-label">{{ item.get_kind_display }}{% if sub %} · {{ sub }}{% endif %}{% with role=item|card_role %}{% if role %} · <span class="content-card__role">{{ role }}</span>{% endif %}{% endwith %}{% if item.favorite_count %} · <span class="content-card__favorites-inline{% if item.is_favorite %} is-mine{% endif %}"><i class="bi bi-heart{% if item.is_favorite %}-fill{% endif %}"></i> {{ item.favorite_count }}</span>{% endif %}</span>
+        <span class="content-card__kind-label">{{ item.get_kind_display }}{% if sub %} · {{ sub }}{% endif %}{% if item.event_marks %} {% include 'content/_event_marks.html' with dot=True %}{% endif %}{% with role=item|card_role %}{% if role %} · <span class="content-card__role">{{ role }}</span>{% endif %}{% endwith %}{% if item.favorite_count %} · <span class="content-card__favorites-inline{% if item.is_favorite %} is-mine{% endif %}"><i class="bi bi-heart{% if item.is_favorite %}-fill{% endif %}"></i> {{ item.favorite_count }}</span>{% endif %}</span>
         <span class="content-card__title">{% if item.needs_attention %}<span class="badge-status badge-status--draft content-card__status">{{ item.get_status_display }}</span> {% endif %}{{ item }}</span>
         {% if date %}<span class="content-card__subtitle">{{ date }}</span>{% elif not item.file %}<span class="content-card__subtitle">{% translate "file not available yet" %}</span>{% endif %}
       </span>

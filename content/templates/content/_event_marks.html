@@ -1,0 +1,9 @@
+{% comment %}
+  A content card's events (_content_card.html): the word for one specific
+  kind ("death"), else a symbol per kind, as the timelines show them
+  (event/_symbol.html) - a calendar for "other", where the timelines' dot
+  would vanish after the "·" - each with its label on hover
+  (content_tags.event_marks). Never both: the symbol would only repeat the
+  word, and push the subtitle onto a second line.
+  Kept together on wrapping. Context: item; dot: lead with "· ".
+{% endcomment %}<span class="content-card__event-kind">{% if dot %}· {% endif %}{% if item.event_kind %}{{ item.event_kind }}{% else %}{% for mark in item.event_marks %}<span class="content-card__event-symbol" role="img" title="{{ mark.label|capfirst }}" aria-label="{{ mark.label }}">{% if mark.kind == 'other' %}<i class="bi bi-calendar-event"></i>{% else %}{% include 'event/_symbol.html' with event=mark %}{% endif %}</span>{% endfor %}{% endif %}</span>

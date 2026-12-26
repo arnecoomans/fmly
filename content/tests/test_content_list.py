@@ -136,12 +136,86 @@ class TranscriptBadgeTests(TestCase):
     self.assertIn('content-card__transcript is-incomplete', card)
     self.assertIn('(incomplete)', card)
 
-  def test_three_queries_for_the_whole_list(self):
+  def test_four_queries_for_the_whole_list(self):
     from django.test import RequestFactory
     from content.templatetags.content_tags import mark_wholes
     request = RequestFactory().get('/')
     request.user = self.user
     items = list(Content.objects.filter(parent__isnull=True))
-    # Parts, transcripts - and favorites (the heart, core/favorites.py).
-    with self.assertNumQueries(3):
+    # Parts, transcripts, favorites (the heart, core/favorites.py) - and
+    # the kinds of the events they document.
+    with self.assertNumQueries(4):
       mark_wholes(items, request)
+
+
+class EventKindOnCardTests(TestCase):
+  """The kind of event an item documents, after its type on the card
+  (the grid's mark_wholes): "civil record · birth"."""
+
+  def setUp(self):
+    from content.models import DocumentContent
+    from people.models import Person
+    self.user = get_user_model().objects.create(username='member')
+    self.other = get_user_model().objects.create(username='other')
+    self.client.force_login(self.user)
+    self.item = Content.objects.create(name='Akte', kind='document', user=self.user, status='p', visibility='c')
+    DocumentContent.objects.update_or_create(content=self.item, defaults={'document_kind': 'civil_record'})
+    self.person = Person.objects.create(given_name='Anna', last_name='Jansen', user=self.user, status='p', visibility='c')
+    self.hidden = Person.objects.create(given_name='Verborgen', last_name='Jansen', user=self.other, status='p', visibility='q')
+
+  def event(self, kind, person=None):
+    from events.models import Event
+    event = Event.objects.create(kind=kind, title='' if kind != 'other' else 'Iets', user=self.user)
+    event.people.add(person or self.person)
+    self.item.events.add(event)
+    return event
+
+  def card(self):
+    import re
+    html = self.client.get('/content/').content.decode().replace('"', '')
+    return re.search(r'<a class=content-card.*?</a>', html, re.S).group(0)
+
+  def marks(self):
+    """The card's event marks: ([labels], word) - None without any."""
+    import re
+    html = self.client.get('/content/').content.decode()
+    span = re.search(r'class="?content-card__event-kind"?>(.*?)</span>(?=</span>)', html, re.S)
+    if not span:
+      return None
+    labels = [a or b for a, b in re.findall(r'aria-label=(?:"([^"]*)"|([^\s>"]+))', span.group(1))]
+    rest = re.sub(r'<span[^>]*content-card__event-symbol.*?(?:</span>|$)', '', span.group(1), flags=re.S)
+    return labels, ' '.join(re.sub(r'<[^>]+>', '', rest).replace('·', '').split())
+
+  def test_type_then_symbol_and_word(self):
+    self.event('birth')
+    self.assertIn('civil record <span class=content-card__event-kind>· ', self.card())
+    self.assertNotIn('✱', self.card())                            # the word, not the symbol too
+    self.assertEqual(self.marks(), ([], 'birth'))
+
+  def test_no_event_no_mark(self):
+    self.assertNotIn('content-card__event-kind', self.card())
+
+  def test_same_kind_twice_shows_once(self):
+    self.event('death')
+    self.event('death')
+    self.assertEqual(self.marks(), ([], 'death'))
+
+  def test_different_kinds_symbols_without_word(self):
+    self.event('death')
+    self.event('birth')
+    self.assertEqual(self.marks(), (['birth', 'death'], ''))   # in Event.Kind's order
+
+  def test_other_historical_residence_symbol_only(self):
+    from events.models import Event
+    for kind, label in [('other', 'other event'), ('historical', 'historical'), ('residence', 'residence')]:
+      with self.subTest(kind=kind):
+        Event.objects.filter(content=self.item).delete()
+        self.event(kind)
+        self.assertEqual(self.marks(), ([label], ''))
+        if kind == 'other':
+          self.assertIn('bi-calendar-event', self.card())   # not the timelines' dot
+
+  def test_hidden_event_doesnt_count(self):
+    self.event('birth')
+    self.event('death', person=self.hidden)     # not visible to this viewer
+    self.assertEqual(self.marks(), ([], 'birth'))
