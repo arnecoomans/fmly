@@ -20,7 +20,8 @@ class PersonListView(ListView):
   Without one, the first of family, possibly family, outsiders with
   someone this viewer may see (signed out, perhaps only possibly family);
   family when none has. A group without anyone to see loses its link -
-  not "all", not the group asked for (connection_counts).
+  not "all", not the group asked for (connection_counts) - and so does a
+  family pill (settings.FAMILIES) without anyone to see, not the one shown.
 
   ?family_name=Bake: everyone born or married with that name (Person.
   api_filter_q, issue #504) - a chip with ×; then everyone by default,
@@ -88,11 +89,18 @@ class PersonListView(ListView):
     from ..ordering import order_of
     context['active_order'] = order_of(self.request.GET.get('order', ''))
     # The archive's families (settings.FAMILIES): a pill each - the one
-    # shown marked, its pill then the way back.
+    # shown marked, its pill then the way back. A family without anyone
+    # this viewer may see loses its pill, as a group does - not the one shown.
     from django.conf import settings
+    from cmnsd.api.filtering import visible_queryset
+    from cmnsd.api.registry import API_REGISTRY
+    visible = visible_queryset(Person, API_REGISTRY[Person], self.request)
     context['families'] = [
-      (name, name.casefold() == self.family_name.casefold())
-      for name in getattr(settings, 'FAMILIES', []) if name.strip()
+      (name, active) for name, active in (
+        (name, name.casefold() == self.family_name.casefold())
+        for name in getattr(settings, 'FAMILIES', []) if name.strip()
+      )
+      if active or visible.filter(Person.api_filter_q('family_name', name)).exists()
     ]
     if self.family_name:
       # The chip's ×: the list without the name - search and connection kept.
@@ -102,10 +110,6 @@ class PersonListView(ListView):
       context['family_name_chip'] = {'clear_url': context['family_name_clear']}   # core/_filter_chip.html
       # Names that hold it (de Menthon Bake), suggested - as far as this
       # viewer may see those people; then a free-text search for the name.
-      from cmnsd.api.filtering import visible_queryset
-      from cmnsd.api.registry import API_REGISTRY
       from ..names import related_family_names
-      context['related_names'], context['related_more'] = related_family_names(
-        self.family_name, visible_queryset(Person, API_REGISTRY[Person], self.request),
-      )
+      context['related_names'], context['related_more'] = related_family_names(self.family_name, visible)
     return context

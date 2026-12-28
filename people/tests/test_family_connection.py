@@ -114,3 +114,14 @@ class EmptyGroupTests(TestCase):
     self.client.force_login(self.user)
     self.make('Cornelis', 'possibly_family', visibility='c')
     self.assertEqual(self.page()[0], 'possibly_family')
+
+  def test_a_family_without_anyone_to_see_loses_its_pill(self):
+    from django.test import override_settings
+    Person.objects.create(given_name='Arij', last_name='Coomans', user=self.user, status='p', visibility='p', family_connection='possibly_family')
+    Person.objects.create(given_name='Verborgen', last_name='Bake', user=self.user, status='p', visibility='c')
+    with override_settings(FAMILIES=['Coomans', 'Bake']):
+      families = lambda query='': [name for name, active in self.client.get('/people/' + query).context['families']]
+      self.assertEqual(families(), ['Coomans'])                              # no Bake to see, signed out
+      self.assertEqual(families('?family_name=Bake'), ['Coomans', 'Bake'])   # the one shown keeps its pill
+      self.client.force_login(self.user)
+      self.assertEqual(families(), ['Coomans', 'Bake'])
