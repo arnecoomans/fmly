@@ -94,6 +94,31 @@ video.content-detail__player { max-height: 80vh; border-radius: var(--radius-lg)
 }
 .content-transcript__meta { display: flex; align-items: center; gap: var(--space-2); margin: 0 0 var(--space-2); font-size: var(--text-xs); color: var(--color-ink-3); }
 .content-transcript__text { font-family: var(--font-serif); font-size: var(--text-base); line-height: 1.6; white-space: normal; }
+/* A table in a transcript (a register entry: 8 columns) is wider than the
+   column: it scrolls sideways itself, so all of it can be read - the text
+   around it stays put, and the read-more clamp (overflow: hidden) doesn't
+   cut it off. Compact and sans, so it scrolls as little as possible. Also
+   in the transcribe view's original. */
+.content-transcript__text table,
+.transcribe__original-text table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: var(--space-3) 0;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+.content-transcript__text :is(th, td),
+.transcribe__original-text :is(th, td) {
+  padding: 4px 10px 4px 0;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+.content-transcript__text th,
+.transcribe__original-text th { white-space: nowrap; }
 
 /* The flexible column: sections spaced like .person-detail__main. */
 .content-detail__main {
