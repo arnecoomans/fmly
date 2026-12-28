@@ -1990,6 +1990,11 @@ dl .edit-block.is-editing { grid-column: 1 / -1; }
 .dashboard__guest p { margin: 0 0 var(--space-3); color: var(--color-ink-2); }
 .dashboard__guest-actions { display: flex; gap: var(--space-2); flex-wrap: wrap; }
 .dashboard__guest-note { font-size: var(--text-xs); color: var(--color-ink-3) !important; margin: 0 !important; }
+/* Signed out, when part of the archive is public (blocks.open_to_everyone):
+   how much, and the newest items as cards - no wider than four. */
+.dashboard__open { margin-top: var(--space-6); max-width: 960px; }
+.dashboard__open-lead { margin: 0 0 var(--space-4); color: var(--color-ink-2); }
+.dashboard__open-lead a { white-space: nowrap; }
 /* A draft (or revoked) item in a grid: only its creator and staff see it -
    a dashed frame, a little faded, its status as a badge. */
 .content-card--draft { outline: 2px dashed var(--color-draft-text); outline-offset: -2px; opacity: 0.85; }

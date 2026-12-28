@@ -23,8 +23,9 @@ class DashboardView(TemplateView):
   item from the archive, the archive in numbers, and your own record. For
   someone who edits also their work - the inbox (with a dropzone), open
   notes - and the loose ends. Each block only what this viewer may see
-  (dashboard/blocks.py). Signed out: only a welcome, sign in and
-  request an account - nothing advertised."""
+  (dashboard/blocks.py). Signed out: a welcome, sign in and request an
+  account - and, when part of the archive is public, what is: how many
+  people and items, the newest as cards (blocks.open_to_everyone)."""
   template_name = 'dashboard/dashboard.html'
 
   def get(self, request, *args, **kwargs):
@@ -43,6 +44,7 @@ class DashboardView(TemplateView):
       # Signed out: a welcome and a way in, nothing else.
       from django.conf import settings
       context['approval'] = getattr(settings, 'CMNSD_REGISTRATION_REQUIRES_APPROVAL', False)
+      context['open'] = blocks.open_to_everyone(request)
       return context
     today, coming_week = blocks.on_this_day(request)
     context.update({

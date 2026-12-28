@@ -19,7 +19,7 @@
   </header>
 
   {% if not request.user.is_authenticated %}
-    {# Signed out: nothing advertised - a way in. #}
+    {# Signed out: a way in - and below, what's public, if anything is. #}
     <section class="dashboard__guest">
       <p>{% translate "Photos, documents and the stories of the family - for family members." %}</p>
       <p class="dashboard__guest-actions">
@@ -28,6 +28,20 @@
       </p>
       {% if approval %}<p class="dashboard__guest-note">{% translate "A new account is checked before it can be used." %}</p>{% endif %}
     </section>
+    {% if open %}
+      {# Part of the archive is public (blocks.open_to_everyone): what, and the newest items. #}
+      <section class="dashboard__open">
+        <p class="dashboard__open-lead">{% translate "Part of the archive is open to everyone:" %}
+          {% if open.people %}<a href="{% url 'people:person_list' %}">{% blocktranslate count counter=open.people %}{{ counter }} person{% plural %}{{ counter }} people{% endblocktranslate %} →</a>{% endif %}{% if open.people and open.content %} · {% endif %}{% if open.content %}<a href="{% url 'content:list' %}">{% blocktranslate count counter=open.content %}{{ counter }} photo or document{% plural %}{{ counter }} photos and documents{% endblocktranslate %} →</a>{% endif %}
+        </p>
+        {% if open.items %}
+          {# Just the cards - the grid's kind pills and sort switch are too much for four. #}
+          <div class="content-grid dashboard__open-grid">
+            {% for item in open.items|mark_wholes:request %}{% include 'content/_content_card.html' with item=item %}{% endfor %}
+          </div>
+        {% endif %}
+      </section>
+    {% endif %}
   {% else %}
 
   <div class="dashboard__columns">

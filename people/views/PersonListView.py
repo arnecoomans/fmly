@@ -17,6 +17,10 @@ class PersonListView(ListView):
 
   ?family_connection= family (the default when absent) / possibly_family
   / outsider, or empty for everyone - the filter links above the list.
+  Without one, the first of family, possibly family, outsiders with
+  someone this viewer may see (signed out, perhaps only possibly family);
+  family when none has. A group without anyone to see loses its link -
+  not "all", not the group asked for (connection_counts).
 
   ?family_name=Bake: everyone born or married with that name (Person.
   api_filter_q, issue #504) - a chip with ×; then everyone by default,
@@ -43,10 +47,31 @@ class PersonListView(ListView):
     self.family_name = params.get('family_name', '').strip()
     # A family name or who added them (?added_by=, issue #512) doesn't say
     # family or not: then everyone by default.
-    params.setdefault('family_connection', '' if self.family_name or params.get('added_by') else Person.FamilyConnection.FAMILY)
+    self.counts = self.connection_counts(request)
+    params.setdefault('family_connection', '' if self.family_name or params.get('added_by') else self.first_with_people())
     self.connection = params['family_connection']
     self.result = build_list(Person, request, params=params)
     return super().get(request, *args, **kwargs)
+
+  GROUPS = (Person.FamilyConnection.FAMILY, Person.FamilyConnection.POSSIBLY_FAMILY, Person.FamilyConnection.OUTSIDER)
+
+  def connection_counts(self, request):
+    """{family_connection: how many people this viewer may see} - one
+    query, before any search or name filter: the links don't change while
+    you type."""
+    from django.db.models import Count
+    from cmnsd.api.filtering import visible_queryset
+    from cmnsd.api.registry import API_REGISTRY
+    rows = visible_queryset(Person, API_REGISTRY[Person], request).order_by().values('family_connection').annotate(n=Count('pk', distinct=True))
+    counts = dict.fromkeys(self.GROUPS, 0)
+    counts.update({row['family_connection']: row['n'] for row in rows})
+    return counts
+
+  def first_with_people(self):
+    """The group /people/ opens on: family, or the next with someone to
+    see - so a list that only has possibly family (or, later, outsiders)
+    doesn't open empty. Family when no group has anyone."""
+    return next((group for group in self.GROUPS if self.counts.get(group)), Person.FamilyConnection.FAMILY)
 
   def get_queryset(self):
     return self.result['objects']
@@ -54,7 +79,10 @@ class PersonListView(ListView):
   def get_context_data(self, **kwargs):
     context = super().get_context_data(**kwargs)
     context.update(list_context(Person, self.result, self.request))
-    context['connection_filters'] = self.CONNECTION_FILTERS
+    context['connection_filters'] = [
+      (value, label) for value, label in self.CONNECTION_FILTERS
+      if not value or value == self.connection or self.counts.get(value)
+    ]
     context['active_connection'] = self.connection
     context['family_name'] = self.family_name
     from ..ordering import order_of

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FMLY\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 12:02+0100\n"
+"POT-Creation-Date: 2026-12-28 10:26+0100\n"
 "PO-Revision-Date: 2026-10-31 12:00+0100\n"
 "Last-Translator: Arne Coomans\n"
 "Language-Team: Dutch\n"
@@ -599,9 +599,9 @@ msgstr "bestand nog niet beschikbaar"
 #: content/templates/content/_content_grid.html:21
 #: content/templates/content/_content_grid.html:28 core/views.py:28
 #: dashboard/templates/dashboard/_growth_share.html:10
-#: dashboard/templates/dashboard/dashboard.html:185 dashboard/views.py:245
+#: dashboard/templates/dashboard/dashboard.html:199 dashboard/views.py:247
 #: events/views/EventListView.py:16 notes/templates/note/note_overview.html:26
-#: people/views/PersonListView.py:38
+#: people/views/PersonListView.py:42
 msgid "all"
 msgstr "alle"
 
@@ -610,7 +610,7 @@ msgid "any role"
 msgstr "elke rol"
 
 #: content/templates/content/_content_grid.html:46
-#: dashboard/templates/dashboard/dashboard.html:75 people/ordering.py:28
+#: dashboard/templates/dashboard/dashboard.html:89 people/ordering.py:28
 msgid "recently added"
 msgstr "onlangs toegevoegd"
 
@@ -791,7 +791,7 @@ msgstr "heeft een transcriptie"
 
 #: content/templates/content/_upload_for.html:22
 #: content/templates/content/upload.html:23
-#: dashboard/templates/dashboard/dashboard.html:147
+#: dashboard/templates/dashboard/dashboard.html:161
 msgid "Sending…"
 msgstr "Versturen…"
 
@@ -801,7 +801,7 @@ msgstr "Openen"
 
 #: content/templates/content/_upload_for.html:23
 #: content/templates/content/upload.html:24
-#: dashboard/templates/dashboard/dashboard.html:148
+#: dashboard/templates/dashboard/dashboard.html:162
 msgid "Already in the archive:"
 msgstr "Al in het archief:"
 
@@ -818,19 +818,19 @@ msgid "Already in the archive - linked:"
 msgstr "Al in het archief - gekoppeld:"
 
 #: content/templates/content/_upload_for.html:25
-#: dashboard/templates/dashboard/dashboard.html:149
+#: dashboard/templates/dashboard/dashboard.html:163
 msgid "Already in the archive (deleted)."
 msgstr "Al in het archief (verwijderd)."
 
 #: content/templates/content/_upload_for.html:26
 #: content/templates/content/upload.html:26
-#: dashboard/templates/dashboard/dashboard.html:150
+#: dashboard/templates/dashboard/dashboard.html:164
 msgid "Too large for the server."
 msgstr "Te groot voor de server."
 
 #: content/templates/content/_upload_for.html:26
 #: content/templates/content/upload.html:26
-#: dashboard/templates/dashboard/dashboard.html:150
+#: dashboard/templates/dashboard/dashboard.html:164
 msgid "Not added"
 msgstr "Niet toegevoegd"
 
@@ -850,7 +850,7 @@ msgstr "Stukken toevoegen voor %(name)s: sleep bestanden hierheen, of"
 
 #: content/templates/content/_upload_for.html:29
 #: content/templates/content/upload.html:30
-#: dashboard/templates/dashboard/dashboard.html:152
+#: dashboard/templates/dashboard/dashboard.html:166
 msgid "choose files"
 msgstr "kies bestanden"
 
@@ -1111,7 +1111,7 @@ msgstr "nieuwe persoon"
 
 #: content/templates/content/content_detail.html:235 core/search.py:53
 #: dashboard/housekeeping.py:275 dashboard/housekeeping.py:289
-#: dashboard/templates/dashboard/dashboard.html:208
+#: dashboard/templates/dashboard/dashboard.html:222
 #: events/templates/event/event_detail.html:46
 #: notes/templates/note/_links.html:15
 #: places/templates/place/blocks/parent.html:9
@@ -1148,7 +1148,7 @@ msgstr "delen"
 #: dashboard/housekeeping.py:274 dashboard/housekeeping.py:286
 #: dashboard/housekeeping.py:307
 #: dashboard/templates/dashboard/_growth_by_date.html:14
-#: dashboard/templates/dashboard/dashboard.html:205
+#: dashboard/templates/dashboard/dashboard.html:219
 #: dashboard/templates/dashboard/loose_end.html:31
 #: events/templates/event/event_detail.html:32
 #: notes/templates/note/_links.html:9
@@ -1169,8 +1169,8 @@ msgstr "persoon toevoegen"
 #: core/templates/tag/tag_detail.html:64 dashboard/growth.py:37
 #: dashboard/housekeeping.py:287 dashboard/housekeeping.py:308
 #: dashboard/templates/dashboard/_growth_by_date.html:14
-#: dashboard/templates/dashboard/dashboard.html:207
-#: dashboard/templates/dashboard/loose_end.html:33 dashboard/views.py:106
+#: dashboard/templates/dashboard/dashboard.html:221
+#: dashboard/templates/dashboard/loose_end.html:33 dashboard/views.py:108
 #: events/templates/event/event_calendar.html:16
 #: events/templates/event/event_detail.html:17
 #: events/templates/event/event_overview.html:10
@@ -1268,7 +1268,8 @@ msgstr "niets gevonden"
 
 #: content/templates/content/favorites.html:8
 #: content/templates/content/favorites.html:19
-#: dashboard/templates/dashboard/dashboard.html:91 templates/navigation.html:38
+#: dashboard/templates/dashboard/dashboard.html:105
+#: templates/navigation.html:38
 msgid "your favorites"
 msgstr "je favorieten"
 
@@ -1342,7 +1343,7 @@ msgid "file date"
 msgstr "bestandsdatum"
 
 #: content/templates/content/inbox.html:47
-#: dashboard/templates/dashboard/dashboard.html:145
+#: dashboard/templates/dashboard/dashboard.html:159
 #, python-format
 msgid "+ %(counter)s draft page"
 msgid_plural "+ %(counter)s draft pages"
@@ -1504,7 +1505,7 @@ msgid "Already in the archive (deleted - it can be restored in the admin)."
 msgstr "Al in het archief (verwijderd - het kan in de beheeromgeving worden hersteld)."
 
 #: content/templates/content/upload.html:28
-#: dashboard/templates/dashboard/dashboard.html:151
+#: dashboard/templates/dashboard/dashboard.html:165
 msgid "Drop files here, or"
 msgstr "Sleep bestanden hierheen, of"
 
@@ -1680,16 +1681,16 @@ msgstr "Wie dit account is in de stamboom. Alleen levende personen die nog geen 
 
 #: core/admin.py:99 core/forms.py:283 dashboard/housekeeping.py:263
 #: people/forms.py:271 people/forms.py:305 people/models/Person.py:45
-#: people/views/PersonListView.py:37
+#: people/views/PersonListView.py:41
 msgid "family"
 msgstr "familie"
 
 #: core/admin.py:100 people/models/Person.py:46
-#: people/views/PersonListView.py:37
+#: people/views/PersonListView.py:41
 msgid "possibly family"
 msgstr "mogelijk familie"
 
-#: core/admin.py:101 people/views/PersonListView.py:38
+#: core/admin.py:101 people/views/PersonListView.py:42
 #: templates/navigation.html:40
 msgid "outsiders"
 msgstr "buitenstaanders"
@@ -1922,8 +1923,8 @@ msgstr "Gebruikers die als familie gelden voor stukken die zichtbaar zijn voor '
 msgid "Show star signs on people's pages"
 msgstr "Sterrenbeelden tonen op de pagina's van personen"
 
-#: core/search.py:52 dashboard/templates/dashboard/dashboard.html:121
-#: dashboard/templates/dashboard/dashboard.html:210
+#: core/search.py:52 dashboard/templates/dashboard/dashboard.html:135
+#: dashboard/templates/dashboard/dashboard.html:224
 #: dashboard/templates/dashboard/loose_end.html:34 notes/apps.py:7
 #: notes/models.py:118 notes/templates/note/_notes_section.html:11
 #: notes/templates/note/note_detail.html:17
@@ -1935,7 +1936,7 @@ msgstr "notities"
 #: core/search.py:54 core/templates/tag/blocks/parent.html:9
 #: core/templates/tag/tag_overview.html:10
 #: core/templates/tag/tag_overview.html:16
-#: dashboard/templates/dashboard/dashboard.html:211
+#: dashboard/templates/dashboard/dashboard.html:225
 #: events/templates/event/event_detail.html:58
 #: notes/templates/note/_links.html:17
 #: people/templates/person/functions/get_tags.html:11
@@ -2029,7 +2030,7 @@ msgstr "verbergen"
 #: core/templates/comment/comment_overview.html:12
 #: core/templates/comment/comment_overview.html:17
 #: core/templates/comment/comments.html:11
-#: dashboard/templates/dashboard/dashboard.html:209
+#: dashboard/templates/dashboard/dashboard.html:223
 #: people/templates/people/person_detail.html:125 templates/navigation.html:34
 msgid "comments"
 msgstr "opmerkingen"
@@ -2202,6 +2203,7 @@ msgid "search everything"
 msgstr "alles doorzoeken"
 
 #: core/templates/tag/_count.html:6 core/templates/tag/tag_detail.html:39
+#: dashboard/templates/dashboard/dashboard.html:35
 #: people/templates/person/person_list.html:38
 #, python-format
 msgid "%(counter)s person"
@@ -2282,83 +2284,83 @@ msgstr "Voorkeuren opgeslagen."
 msgid "Link removed - the words stay."
 msgstr "Link weggehaald - de woorden blijven."
 
-#: dashboard/blocks.py:114
+#: dashboard/blocks.py:130
 msgid "comments wider than their item"
 msgstr "opmerkingen zichtbaarder dan hun stuk"
 
-#: dashboard/blocks.py:115
+#: dashboard/blocks.py:131
 msgid "marked as a loose end"
 msgstr "gemarkeerd als los eindje"
 
-#: dashboard/blocks.py:116
+#: dashboard/blocks.py:132
 msgid "events of kind 'other' - does a kind fit?"
 msgstr "gebeurtenissen van de soort 'anders' - past een soort?"
 
-#: dashboard/blocks.py:117
+#: dashboard/blocks.py:133
 msgid "people on items without a role"
 msgstr "personen bij stukken zonder rol"
 
-#: dashboard/blocks.py:118
+#: dashboard/blocks.py:134
 msgid "events without documentation"
 msgstr "gebeurtenissen zonder bewijs"
 
-#: dashboard/blocks.py:119
+#: dashboard/blocks.py:135
 msgid "events without a date"
 msgstr "gebeurtenissen zonder datum"
 
-#: dashboard/blocks.py:120
+#: dashboard/blocks.py:136
 msgid "people without a birth"
 msgstr "personen zonder geboorte"
 
-#: dashboard/blocks.py:121
+#: dashboard/blocks.py:137
 msgid "people born over 100 years ago without a death"
 msgstr "personen meer dan 100 jaar geleden geboren, zonder overlijden"
 
-#: dashboard/blocks.py:122
+#: dashboard/blocks.py:138
 msgid "pictures without people"
 msgstr "afbeeldingen zonder personen"
 
-#: dashboard/blocks.py:124
+#: dashboard/blocks.py:140
 msgid "people without parents"
 msgstr "personen zonder ouders"
 
-#: dashboard/blocks.py:125
+#: dashboard/blocks.py:141
 msgid "colonial place names after independence"
 msgstr "koloniale plaatsnamen na de onafhankelijkheid"
 
-#: dashboard/blocks.py:126
+#: dashboard/blocks.py:142
 msgid "published documents without a source"
 msgstr "gepubliceerde documenten zonder bron"
 
-#: dashboard/blocks.py:127
+#: dashboard/blocks.py:143
 msgid "documents without a transcript"
 msgstr "documenten zonder transcriptie"
 
-#: dashboard/blocks.py:128
+#: dashboard/blocks.py:144
 msgid "transcripts to finish or check"
 msgstr "transcripties om af te maken of te controleren"
 
-#: dashboard/blocks.py:129
+#: dashboard/blocks.py:145
 msgid "places on their own (no parent, nothing under them)"
 msgstr "losse plaatsen (nergens onder, niets eronder)"
 
-#: dashboard/blocks.py:130
+#: dashboard/blocks.py:146
 msgid "images in low resolution"
 msgstr "afbeeldingen in lage resolutie"
 
-#: dashboard/blocks.py:517
+#: dashboard/blocks.py:533
 msgid "high impact"
 msgstr "grote impact"
 
-#: dashboard/blocks.py:517
+#: dashboard/blocks.py:533
 msgid "low impact"
 msgstr "kleine impact"
 
 #: dashboard/growth.py:35 dashboard/templates/dashboard/_growth_by_date.html:14
-#: dashboard/templates/dashboard/dashboard.html:206
+#: dashboard/templates/dashboard/dashboard.html:220
 #: dashboard/templates/dashboard/housekeeping/source-names.html:12
 #: dashboard/templates/dashboard/housekeeping/source-names.html:21
-#: dashboard/views.py:106
+#: dashboard/views.py:108
 msgid "items"
 msgstr "stukken"
 
@@ -2427,7 +2429,7 @@ msgid "week of %(day)s"
 msgstr "week van %(day)s"
 
 #: dashboard/growth.py:452
-#: dashboard/templates/dashboard/_growth_by_date.html:29 dashboard/views.py:106
+#: dashboard/templates/dashboard/_growth_by_date.html:29 dashboard/views.py:108
 msgid "family members alive"
 msgstr "familieleden in leven"
 
@@ -2815,7 +2817,7 @@ msgstr "decennium"
 msgid "the archive over the years"
 msgstr "het archief door de jaren"
 
-#: dashboard/templates/dashboard/_growth_chart.html:26 dashboard/views.py:137
+#: dashboard/templates/dashboard/_growth_chart.html:26 dashboard/views.py:139
 msgid "in the archive"
 msgstr "in het archief"
 
@@ -2846,7 +2848,7 @@ msgstr[1] "nog %(counter)s"
 
 #: dashboard/templates/dashboard/accounts.html:11
 #: dashboard/templates/dashboard/accounts.html:18
-#: dashboard/templates/dashboard/dashboard.html:185 templates/header.html:63
+#: dashboard/templates/dashboard/dashboard.html:199 templates/header.html:63
 msgid "accounts"
 msgstr "accounts"
 
@@ -2921,104 +2923,115 @@ msgstr "account aanvragen"
 msgid "A new account is checked before it can be used."
 msgstr "Een nieuw account wordt gecontroleerd voordat je het kunt gebruiken."
 
-#: dashboard/templates/dashboard/dashboard.html:45
+#: dashboard/templates/dashboard/dashboard.html:34
+msgid "Part of the archive is open to everyone:"
+msgstr "Een deel van het archief is voor iedereen open:"
+
+#: dashboard/templates/dashboard/dashboard.html:35
+#, python-format
+msgid "%(counter)s photo or document"
+msgid_plural "%(counter)s photos and documents"
+msgstr[0] "%(counter)s foto of document"
+msgstr[1] "%(counter)s foto's en documenten"
+
+#: dashboard/templates/dashboard/dashboard.html:59
 msgid "on this day"
 msgstr "op deze dag"
 
-#: dashboard/templates/dashboard/dashboard.html:45
-#: dashboard/templates/dashboard/dashboard.html:55
+#: dashboard/templates/dashboard/dashboard.html:59
+#: dashboard/templates/dashboard/dashboard.html:69
 #: events/templates/event/event_calendar.html:10
 #: events/templates/event/event_overview.html:19
 msgid "calendar"
 msgstr "kalender"
 
-#: dashboard/templates/dashboard/dashboard.html:55
+#: dashboard/templates/dashboard/dashboard.html:69
 msgid "this coming week"
 msgstr "de komende week"
 
-#: dashboard/templates/dashboard/dashboard.html:62
+#: dashboard/templates/dashboard/dashboard.html:76
 msgid "Nothing in the coming week."
 msgstr "Niets in de komende week."
 
-#: dashboard/templates/dashboard/dashboard.html:75
+#: dashboard/templates/dashboard/dashboard.html:89
 msgid "all content"
 msgstr "alle stukken"
 
-#: dashboard/templates/dashboard/dashboard.html:91
+#: dashboard/templates/dashboard/dashboard.html:105
 msgid "family favorites"
 msgstr "favorieten van de familie"
 
-#: dashboard/templates/dashboard/dashboard.html:106
+#: dashboard/templates/dashboard/dashboard.html:120
 msgid "conversation"
 msgstr "gesprek"
 
-#: dashboard/templates/dashboard/dashboard.html:106
+#: dashboard/templates/dashboard/dashboard.html:120
 msgid "all comments"
 msgstr "alle opmerkingen"
 
-#: dashboard/templates/dashboard/dashboard.html:121
+#: dashboard/templates/dashboard/dashboard.html:135
 msgid "your open notes"
 msgstr "je open notities"
 
-#: dashboard/templates/dashboard/dashboard.html:129
+#: dashboard/templates/dashboard/dashboard.html:143
 msgid "from the archive"
 msgstr "uit het archief"
 
-#: dashboard/templates/dashboard/dashboard.html:131
+#: dashboard/templates/dashboard/dashboard.html:145
 msgid "another"
 msgstr "nog een"
 
-#: dashboard/templates/dashboard/dashboard.html:142
+#: dashboard/templates/dashboard/dashboard.html:156
 msgid "your inbox"
 msgstr "je inbox"
 
-#: dashboard/templates/dashboard/dashboard.html:142
+#: dashboard/templates/dashboard/dashboard.html:156
 msgid "open"
 msgstr "openen"
 
-#: dashboard/templates/dashboard/dashboard.html:143
+#: dashboard/templates/dashboard/dashboard.html:157
 #, python-format
 msgid "%(counter)s draft by others"
 msgid_plural "%(counter)s drafts by others"
 msgstr[0] "%(counter)s concept van anderen"
 msgstr[1] "%(counter)s concepten van anderen"
 
-#: dashboard/templates/dashboard/dashboard.html:147
+#: dashboard/templates/dashboard/dashboard.html:161
 msgid "Added"
 msgstr "Toegevoegd"
 
-#: dashboard/templates/dashboard/dashboard.html:160
+#: dashboard/templates/dashboard/dashboard.html:174
 msgid "loose ends"
 msgstr "losse eindjes"
 
-#: dashboard/templates/dashboard/dashboard.html:185
+#: dashboard/templates/dashboard/dashboard.html:199
 msgid "waiting"
 msgstr "wachtend"
 
-#: dashboard/templates/dashboard/dashboard.html:186
+#: dashboard/templates/dashboard/dashboard.html:200
 msgid "approve or decline"
 msgstr "goedkeuren of afwijzen"
 
-#: dashboard/templates/dashboard/dashboard.html:193
+#: dashboard/templates/dashboard/dashboard.html:207
 msgid "you in the archive"
 msgstr "jij in het archief"
 
-#: dashboard/templates/dashboard/dashboard.html:196
+#: dashboard/templates/dashboard/dashboard.html:210
 msgid "your record"
 msgstr "jouw gegevens"
 
-#: dashboard/templates/dashboard/dashboard.html:197
+#: dashboard/templates/dashboard/dashboard.html:211
 #, python-format
 msgid "in %(counter)s item"
 msgid_plural "in %(counter)s items"
 msgstr[0] "in %(counter)s stuk"
 msgstr[1] "in %(counter)s stukken"
 
-#: dashboard/templates/dashboard/dashboard.html:203 dashboard/views.py:88
+#: dashboard/templates/dashboard/dashboard.html:217 dashboard/views.py:90
 msgid "the archive"
 msgstr "het archief"
 
-#: dashboard/templates/dashboard/dashboard.html:203
+#: dashboard/templates/dashboard/dashboard.html:217
 msgid "how it grew"
 msgstr "hoe het groeide"
 
@@ -3355,108 +3368,108 @@ msgid_plural "%(n)s years ago"
 msgstr[0] "%(n)s jaar geleden"
 msgstr[1] "%(n)s jaar geleden"
 
-#: dashboard/views.py:89
+#: dashboard/views.py:91
 msgid "items by kind"
 msgstr "stukken per soort"
 
-#: dashboard/views.py:90
+#: dashboard/views.py:92
 msgid "events by kind"
 msgstr "gebeurtenissen per soort"
 
-#: dashboard/views.py:91
+#: dashboard/views.py:93
 msgid "by date"
 msgstr "naar datum"
 
-#: dashboard/views.py:126
+#: dashboard/views.py:128
 msgid "added per month"
 msgstr "toegevoegd per maand"
 
-#: dashboard/views.py:126
+#: dashboard/views.py:128
 msgid "added per week"
 msgstr "toegevoegd per week"
 
-#: dashboard/views.py:126
+#: dashboard/views.py:128
 msgid "added per day"
 msgstr "toegevoegd per dag"
 
-#: dashboard/views.py:147
+#: dashboard/views.py:149
 msgid "by month"
 msgstr "per maand"
 
-#: dashboard/views.py:147
+#: dashboard/views.py:149
 msgid "by week"
 msgstr "per week"
 
-#: dashboard/views.py:147
+#: dashboard/views.py:149
 msgid "by day"
 msgstr "per dag"
 
-#: dashboard/views.py:279
+#: dashboard/views.py:281
 msgid "Back on the list."
 msgstr "Terug op de lijst."
 
-#: dashboard/views.py:285
+#: dashboard/views.py:287
 msgid "Off the list - fine as it is."
 msgstr "Van de lijst - prima zo."
 
-#: dashboard/views.py:347
+#: dashboard/views.py:349
 #, python-format
 msgid "%(n)s record purged."
 msgid_plural "%(n)s records purged."
 msgstr[0] "%(n)s record definitief verwijderd."
 msgstr[1] "%(n)s records definitief verwijderd."
 
-#: dashboard/views.py:357
+#: dashboard/views.py:359
 #, python-format
 msgid "%(n)s file deleted."
 msgid_plural "%(n)s files deleted."
 msgstr[0] "%(n)s bestand verwijderd."
 msgstr[1] "%(n)s bestanden verwijderd."
 
-#: dashboard/views.py:367
+#: dashboard/views.py:369
 #, python-format
 msgid "%(n)s tag deleted."
 msgid_plural "%(n)s tags deleted."
 msgstr[0] "%(n)s tag verwijderd."
 msgstr[1] "%(n)s tags verwijderd."
 
-#: dashboard/views.py:367
+#: dashboard/views.py:369
 #, python-format
 msgid "%(n)s place deleted."
 msgid_plural "%(n)s places deleted."
 msgstr[0] "%(n)s plaats verwijderd."
 msgstr[1] "%(n)s plaatsen verwijderd."
 
-#: dashboard/views.py:371
+#: dashboard/views.py:373
 msgid "Nothing selected."
 msgstr "Niets geselecteerd."
 
-#: dashboard/views.py:441
+#: dashboard/views.py:443
 #, python-format
 msgid "%(name)s can sign in now."
 msgstr "%(name)s kan nu inloggen."
 
-#: dashboard/views.py:447
+#: dashboard/views.py:449
 #, python-format
 msgid "%(name)s has no email address - let them know yourself."
 msgstr "%(name)s heeft geen e-mailadres - laat het hen zelf weten."
 
-#: dashboard/views.py:452
+#: dashboard/views.py:454
 #, python-format
 msgid "The mail to %(name)s didn't go out - let them know yourself."
 msgstr "De mail aan %(name)s is niet verstuurd - laat het hen zelf weten."
 
-#: dashboard/views.py:454
+#: dashboard/views.py:456
 #, python-format
 msgid "%(name)s has been sent an email."
 msgstr "%(name)s heeft een e-mail gekregen."
 
-#: dashboard/views.py:459
+#: dashboard/views.py:461
 #, python-format
 msgid "%(name)s was declined and removed."
 msgstr "%(name)s is afgewezen en verwijderd."
 
-#: dashboard/views.py:461
+#: dashboard/views.py:463
 #, python-format
 msgid "%(name)s isn't waiting for approval."
 msgstr "%(name)s wacht niet op goedkeuring."

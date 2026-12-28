@@ -28,7 +28,8 @@ class DashboardTestCase(TestCase):
     return request
 
   def person(self, given, **fields):
-    return Person.objects.create(given_name=given, user=self.editor, status='p', visibility='c', **fields)
+    fields.setdefault('visibility', 'c')
+    return Person.objects.create(given_name=given, user=self.editor, status='p', **fields)
 
   def event(self, kind, people, day, year):
     event = Event.objects.create(kind=kind, year=year, month=day.month, day=day.day, user=self.editor)
@@ -96,6 +97,38 @@ class DashboardPageTests(DashboardTestCase):
     self.assertNotIn('dashboard__block', html)                              # nothing advertised
     self.assertNotIn('nav-menu', html)                                      # no "more" menu
     self.assertNotIn('/events/', html)
+
+  def test_visitor_sees_what_is_public(self):
+    from content.models import Content
+    self.person('Cornelis', visibility='p', family_connection='possibly_family')   # possibly family counts too
+    self.person('Verborgen')                                                    # family, members only
+    for name in ('Akte', 'Brief', 'Kaart', 'Foto', 'Krant'):
+      Content.objects.create(name=name, kind='document', user=self.editor, status='p', visibility='p')
+    Content.objects.create(name='Geheim', kind='document', user=self.editor, status='p', visibility='c')
+    html = Client().get('/').content.decode().replace('"', '')
+    self.assertIn('Part of the archive is open to everyone', html)
+    self.assertIn('1 person →', html)
+    self.assertIn('5 photos and documents →', html)
+    self.assertEqual(html.count('<a class=content-card'), 4)                  # the newest four
+    self.assertNotIn('Geheim', html)
+    self.assertNotIn('content-grid-pills', html)                              # just the cards
+
+  def test_visitor_sees_only_the_part_that_is_public(self):
+    self.person('Cornelis', visibility='p')
+    html = Client().get('/').content.decode().replace('"', '')
+    self.assertIn('1 person →', html)
+    self.assertNotIn('photos and documents →', html)
+    self.assertNotIn('content-card', html)
+
+  def test_nothing_public_nothing_shown(self):
+    self.person('Verborgen')
+    self.assertNotIn('dashboard__open', Client().get('/').content.decode())
+
+  def test_signed_in_no_hint(self):
+    self.person('Cornelis', visibility='p')
+    client = Client()
+    client.force_login(self.reader)
+    self.assertNotIn('dashboard__open', client.get('/').content.decode())
 
   def test_loose_ends_are_for_editors(self):
     self.person('Zonder geboorte')

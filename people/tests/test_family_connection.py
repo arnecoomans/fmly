@@ -53,3 +53,64 @@ class FamilyConnectionTests(TestCase):
     PersonRelation.objects.create(person_from=self.eric, person_to=self.cornelis, relation_type=PersonRelation.RelationType.PARENT)
     self.assertContains(self.client.get(self.cornelis.get_absolute_url()), 'Relationships')
     self.assertNotContains(self.client.get(self.author.get_absolute_url()), 'Relationships')
+
+
+class EmptyGroupTests(TestCase):
+  """/people/ without a chosen group opens on the first of family,
+  possibly family, outsiders with someone to see - and a group without
+  anyone loses its link (not "all", not the one asked for)."""
+
+  def setUp(self):
+    self.user = get_user_model().objects.create(username='member')
+
+  def make(self, name, connection, visibility='p'):
+    return Person.objects.create(given_name=name, user=self.user, status='p', visibility=visibility, family_connection=connection)
+
+  def page(self, query=''):
+    response = self.client.get('/people/' + query)
+    return (
+      response.context['active_connection'],
+      {p.given_name for p in response.context['person_list']},
+      [value for value, label in response.context['connection_filters']],
+      response.content.decode().replace('"', ''),
+    )
+
+  def test_empty_family_falls_through_to_possibly_family(self):
+    self.make('Verborgen', 'family', visibility='c')          # family, but not for a visitor
+    self.make('Cornelis', 'possibly_family')
+    self.make('Schrijver', 'outsider')
+    active, listed, links, html = self.page()
+    self.assertEqual((active, listed), ('possibly_family', {'Cornelis'}))
+    self.assertEqual(links, ['possibly_family', 'outsider', ''])   # no family link
+    self.assertIn('name=family_connection type=hidden value=possibly_family', html)   # live search stays in it
+
+  def test_then_outsiders(self):
+    self.make('Schrijver', 'outsider')
+    active, listed, links, _ = self.page()
+    self.assertEqual((active, listed, links), ('outsider', {'Schrijver'}, ['outsider', '']))
+
+  def test_family_first_when_it_has_someone(self):
+    self.make('Eric', 'family')
+    self.make('Cornelis', 'possibly_family')
+    active, listed, links, _ = self.page()
+    self.assertEqual((active, listed, links), ('family', {'Eric'}, ['family', 'possibly_family', '']))
+
+  def test_nobody_to_see_stays_as_it_was(self):
+    self.make('Verborgen', 'family', visibility='c')
+    active, listed, links, _ = self.page()
+    self.assertEqual((active, listed, links), ('family', set(), ['family', '']))   # its own link kept: where you are
+
+  def test_a_chosen_group_is_kept_even_empty(self):
+    self.make('Cornelis', 'possibly_family')
+    active, listed, links, _ = self.page('?family_connection=family')
+    self.assertEqual((active, listed, links), ('family', set(), ['family', 'possibly_family', '']))
+
+  def test_a_family_name_still_shows_everyone(self):
+    self.make('Cornelis', 'possibly_family')
+    active, _, _, _ = self.page('?family_name=Jansen')
+    self.assertEqual(active, '')
+
+  def test_signed_in_the_same_rule(self):
+    self.client.force_login(self.user)
+    self.make('Cornelis', 'possibly_family', visibility='c')
+    self.assertEqual(self.page()[0], 'possibly_family')

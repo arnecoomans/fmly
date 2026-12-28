@@ -42,6 +42,22 @@ def recently_added(request, count=10):
   )
 
 
+def open_to_everyone(request, count=4):
+  """Signed out: what of the archive is open to everyone, as a hint under
+  the welcome - how many people and items a visitor may see (the People
+  list counted over every group: what's public may be only possibly
+  family), and the newest items, as cards. None when nothing is."""
+  from cmnsd.api.filtering import visible_queryset
+  from cmnsd.api.registry import API_REGISTRY
+  from content.models import Content
+  from people.models import Person
+  people = visible_queryset(Person, API_REGISTRY[Person], request).count()
+  content = Content.objects.visible_to(request).listable().filter(status=Content.Status.PUBLISHED).count()
+  if not people and not content:
+    return None
+  return {'people': people, 'content': content, 'items': recently_added(request, count) if content else []}
+
+
 def family_favorites(request, count=10):
   """What stands out: the items with the most favorites (core/favorites.py)
   - ten, as recently added."""
