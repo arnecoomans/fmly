@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% load content_tags %}
+{% comment %}
+  The transcript list (content.views.TranscriptListView): every transcript
+  this viewer may read, newest change first - the item it's on (thumbnail
+  or kind icon, name), what it is (language, original or translation,
+  unchecked, incomplete) and the start of its text, or the passage around
+  the search hit. Language pills with counts; search in the text only. A
+  plain GET form: the language stays when searching, the search when
+  picking a language.
+{% endcomment %}
+
+{% block title %}{% translate "transcripts"|capfirst %}{% endblock %}
+
+{% block template_css %}
+<link rel="stylesheet" href="{% static 'css/fmly/content.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="comment-page transcript-page">
+  <header class="comment-page__header">
+    <h1>{% translate "transcripts"|capfirst %}</h1>
+    <form class="content-list__search transcript-page__search" method="get" action="{% url 'content:transcripts' %}" role="search">
+      <i class="bi bi-search" aria-hidden="true"></i>
+      <input type="search" name="q" value="{{ query }}" placeholder="{% translate 'search in the text'|capfirst %}" aria-label="{% translate 'search in the text'|capfirst %}" autocomplete="off">
+      {% if active_language %}<input type="hidden" name="language" value="{{ active_language }}">{% endif %}
+    </form>
+  </header>
+  {% if languages|length > 1 or active_language %}
+    <nav class="comment-page__filters transcript-page__filters" aria-label="{% translate 'filter by language'|capfirst %}">
+      <a class="comment-page__filter{% if not active_language %} is-active{% endif %}" href="?{% if query %}q={{ query|urlencode }}{% endif %}"{% if not active_language %} aria-current="page"{% endif %}>{% translate "all"|capfirst %} <span class="transcript-page__count">{{ total }}</span></a>
+      {% for code, label, n in languages %}
+        <a class="comment-page__filter{% if code == active_language %} is-active{% endif %}" href="?language={{ code }}{% if query %}&amp;q={{ query|urlencode }}{% endif %}"{% if code == active_language %} aria-current="page"{% endif %}>{{ label|capfirst }} <span class="transcript-page__count">{{ n }}</span></a>
+      {% endfor %}
+    </nav>
+  {% endif %}
+
+  {% if transcripts %}
+    <div class="transcript-feed">
+      {% for transcript in transcripts %}
+        {% with item=transcript.content %}
+        <a class="transcript-row" href="{{ item.get_absolute_url }}">
+          {% if item.has_thumbnail %}
+            <img class="comment-target__thumb" src="{{ item|thumb_url:'avatar' }}" alt="" loading="lazy">
+          {% else %}
+            <span class="comment-target__thumb comment-target__thumb--icon"><i class="bi bi-{{ item|kind_icon }}"></i></span>
+          {% endif %}
+          <span class="transcript-row__text">
+            <span class="comment-target__name">{{ item }}</span>
+            <span class="comment-target__kind">{{ transcript.get_language_display }} · {{ transcript.get_kind_display }}{% if transcript.is_unchecked %} · {{ transcript.get_method_display }}{% endif %}{% if transcript.incomplete %} · {% translate "incomplete" %}{% endif %}</span>
+            <span class="transcript-row__snippet">{% transcript_snippet transcript.text query %}</span>
+          </span>
+        </a>
+        {% endwith %}
+      {% endfor %}
+    </div>
+    {% if is_paginated %}
+      <nav class="comment-page__pagination" aria-label="{% translate 'pages'|capfirst %}">
+        {% if page_obj.has_previous %}<a class="btn" href="?{% if active_language %}language={{ active_language }}&amp;{% endif %}{% if query %}q={{ query|urlencode }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">{% translate "newer"|capfirst %}</a>{% endif %}
+        <span>{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}<a class="btn" href="?{% if active_language %}language={{ active_language }}&amp;{% endif %}{% if query %}q={{ query|urlencode }}&amp;{% endif %}page={{ page_obj.next_page_number }}">{% translate "older"|capfirst %}</a>{% endif %}
+      </nav>
+    {% endif %}
+  {% else %}
+    <div class="list-empty-state">
+      <i class="bi bi-text-paragraph list-empty-state__icon"></i>
+      <p class="list-empty-state__title">{% if query %}{% translate "no transcript with this text"|capfirst %}{% else %}{% translate "no transcripts yet"|capfirst %}{% endif %}</p>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

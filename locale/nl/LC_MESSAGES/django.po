@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FMLY\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 10:26+0100\n"
+"POT-Creation-Date: 2026-12-28 12:45+0100\n"
 "PO-Revision-Date: 2026-10-31 12:00+0100\n"
 "Last-Translator: Arne Coomans\n"
 "Language-Team: Dutch\n"
@@ -597,11 +597,12 @@ msgid "file not available yet"
 msgstr "bestand nog niet beschikbaar"
 
 #: content/templates/content/_content_grid.html:21
-#: content/templates/content/_content_grid.html:28 core/views.py:28
+#: content/templates/content/_content_grid.html:28
+#: content/templates/content/transcript_list.html:31 core/views.py:28
 #: dashboard/templates/dashboard/_growth_share.html:10
 #: dashboard/templates/dashboard/dashboard.html:199 dashboard/views.py:247
 #: events/views/EventListView.py:16 notes/templates/note/note_overview.html:26
-#: people/views/PersonListView.py:42
+#: people/views/PersonListView.py:43
 msgid "all"
 msgstr "alle"
 
@@ -781,6 +782,7 @@ msgstr "transcriptie"
 #: content/templates/content/content_detail.html:130
 #: content/templates/content/transcribe.html:30
 #: content/templates/content/transcribe.html:63
+#: content/templates/content/transcript_list.html:50
 #: dashboard/templates/dashboard/loose_end.html:43
 msgid "incomplete"
 msgstr "onvolledig"
@@ -1072,7 +1074,7 @@ msgstr "Een concept in je inbox - publiceer het als het beschreven is."
 #: content/templates/content/content_detail.html:172
 #: content/templates/content/inbox.html:14
 #: content/templates/content/inbox.html:21
-#: content/templates/content/upload.html:19 templates/navigation.html:46
+#: content/templates/content/upload.html:19 templates/navigation.html:47
 msgid "inbox"
 msgstr "inbox"
 
@@ -1116,7 +1118,7 @@ msgstr "nieuwe persoon"
 #: notes/templates/note/_links.html:15
 #: places/templates/place/blocks/parent.html:9
 #: places/templates/place/place_overview.html:11
-#: places/templates/place/place_overview.html:17 templates/navigation.html:36
+#: places/templates/place/place_overview.html:17 templates/navigation.html:37
 msgid "places"
 msgstr "plaatsen"
 
@@ -1242,7 +1244,7 @@ msgstr "foto's & documenten"
 #: content/templates/content/upload.html:9
 #: content/templates/content/upload.html:16
 #: events/templates/event/event_detail.html:119
-#: notes/templates/note/_links.html:10 templates/navigation.html:44
+#: notes/templates/note/_links.html:10 templates/navigation.html:45
 msgid "add content"
 msgstr "stukken toevoegen"
 
@@ -1269,7 +1271,7 @@ msgstr "niets gevonden"
 #: content/templates/content/favorites.html:8
 #: content/templates/content/favorites.html:19
 #: dashboard/templates/dashboard/dashboard.html:105
-#: templates/navigation.html:38
+#: templates/navigation.html:39
 msgid "your favorites"
 msgstr "je favorieten"
 
@@ -1378,7 +1380,10 @@ msgstr[1] "%(counter)s concepten"
 msgid "the oldest %(when)s ago"
 msgstr "het oudste %(when)s geleden"
 
-#: content/templates/content/transcribe.html:28 dashboard/growth.py:38
+#: content/templates/content/transcribe.html:28
+#: content/templates/content/transcript_list.html:13
+#: content/templates/content/transcript_list.html:22 dashboard/growth.py:38
+#: templates/navigation.html:35
 msgid "transcripts"
 msgstr "transcripties"
 
@@ -1403,6 +1408,7 @@ msgid "Delpher text"
 msgstr "Delpher-tekst"
 
 #: content/templates/content/transcribe.html:42
+#: content/templates/content/transcript_list.html:58
 #: core/templates/comment/comment_overview.html:41
 msgid "pages"
 msgstr "pagina's"
@@ -1491,6 +1497,32 @@ msgstr "Ophalen…"
 #: content/templates/content/transcribe.html:153
 msgid "Remove this transcript and start again? Its text is gone."
 msgstr "Deze transcriptie verwijderen en opnieuw beginnen? De tekst is dan weg."
+
+#: content/templates/content/transcript_list.html:25
+msgid "search in the text"
+msgstr "zoek in de tekst"
+
+#: content/templates/content/transcript_list.html:30
+msgid "filter by language"
+msgstr "filter op taal"
+
+#: content/templates/content/transcript_list.html:59
+#: core/templates/comment/comment_overview.html:42
+msgid "newer"
+msgstr "nieuwer"
+
+#: content/templates/content/transcript_list.html:61
+#: core/templates/comment/comment_overview.html:44
+msgid "older"
+msgstr "ouder"
+
+#: content/templates/content/transcript_list.html:67
+msgid "no transcript with this text"
+msgstr "geen transcriptie met deze tekst"
+
+#: content/templates/content/transcript_list.html:67
+msgid "no transcripts yet"
+msgstr "nog geen transcripties"
 
 #: content/templates/content/upload.html:17
 msgid "Each file becomes a draft in your inbox, visible only to you until you publish it. Describe it there - pages of one letter or album can be made one item."
@@ -1681,17 +1713,17 @@ msgstr "Wie dit account is in de stamboom. Alleen levende personen die nog geen 
 
 #: core/admin.py:99 core/forms.py:283 dashboard/housekeeping.py:263
 #: people/forms.py:271 people/forms.py:305 people/models/Person.py:45
-#: people/views/PersonListView.py:41
+#: people/views/PersonListView.py:42
 msgid "family"
 msgstr "familie"
 
 #: core/admin.py:100 people/models/Person.py:46
-#: people/views/PersonListView.py:41
+#: people/views/PersonListView.py:42
 msgid "possibly family"
 msgstr "mogelijk familie"
 
-#: core/admin.py:101 people/views/PersonListView.py:42
-#: templates/navigation.html:40
+#: core/admin.py:101 people/views/PersonListView.py:43
+#: templates/navigation.html:41
 msgid "outsiders"
 msgstr "buitenstaanders"
 
@@ -1929,7 +1961,7 @@ msgstr "Sterrenbeelden tonen op de pagina's van personen"
 #: notes/models.py:118 notes/templates/note/_notes_section.html:11
 #: notes/templates/note/note_detail.html:17
 #: notes/templates/note/note_overview.html:10
-#: notes/templates/note/note_overview.html:16 templates/navigation.html:37
+#: notes/templates/note/note_overview.html:16 templates/navigation.html:38
 msgid "notes"
 msgstr "notities"
 
@@ -1941,7 +1973,7 @@ msgstr "notities"
 #: notes/templates/note/_links.html:17
 #: people/templates/person/functions/get_tags.html:11
 #: people/templates/person/functions/get_tags.html:20
-#: templates/navigation.html:35
+#: templates/navigation.html:36
 msgid "tags"
 msgstr "tags"
 
@@ -2038,14 +2070,6 @@ msgstr "opmerkingen"
 #: core/templates/comment/comment_overview.html:18
 msgid "filter comments"
 msgstr "opmerkingen filteren"
-
-#: core/templates/comment/comment_overview.html:42
-msgid "newer"
-msgstr "nieuwer"
-
-#: core/templates/comment/comment_overview.html:44
-msgid "older"
-msgstr "ouder"
 
 #: core/templates/comment/comment_overview.html:50
 #: core/templates/comment/thread.html:16
@@ -4452,7 +4476,7 @@ msgstr "ook bekend als"
 msgid "relationships"
 msgstr "familie"
 
-#: people/templates/people/person_list.html:21 templates/navigation.html:45
+#: people/templates/people/person_list.html:21 templates/navigation.html:46
 msgid "add person"
 msgstr "persoon toevoegen"
 

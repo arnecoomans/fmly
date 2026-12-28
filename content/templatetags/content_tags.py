@@ -363,3 +363,30 @@ def source_name(source):
   (Delpher), other text as it is (content/sources.py)."""
   from content.sources import source_name as name
   return name(source)
+
+
+SNIPPET_LENGTH = 240
+
+
+@register.simple_tag
+def transcript_snippet(text, query=''):
+  """{% transcript_snippet transcript.text query %} - a transcript in a
+  list (content/transcript_list.html): its text as one plain line, without
+  Markdown's marks (bold, table bars, a mention's link - its label stays);
+  the start, or with a search the passage around the first hit, the hit
+  in <mark>. Escaped here, so it's safe to mark."""
+  import re
+  from django.utils.html import escape
+  from django.utils.safestring import mark_safe
+  plain = re.sub(r'\[([^\]]*)\]\([a-z]+:[^)]*\)', r'\1', text or '')   # [label](person:token) -> label
+  plain = re.sub(r'^\s*\|?\s*:?-{3,}.*$', ' ', plain, flags=re.M)      # a table's |---|---| row
+  plain = re.sub(r'[*_#|]+', ' ', plain)
+  plain = ' '.join(plain.split())
+  at = plain.casefold().find(query.casefold()) if query else -1
+  if at < 0:
+    cut = plain[:SNIPPET_LENGTH]
+    return mark_safe(escape(cut) + ('…' if len(plain) > SNIPPET_LENGTH else ''))
+  start = max(0, at - SNIPPET_LENGTH // 3)
+  end = min(len(plain), start + SNIPPET_LENGTH)
+  before, hit, after = plain[start:at], plain[at:at + len(query)], plain[at + len(query):end]
+  return mark_safe(('…' if start else '') + escape(before) + '<mark>' + escape(hit) + '</mark>' + escape(after) + ('…' if end < len(plain) else ''))

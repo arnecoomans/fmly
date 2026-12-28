@@ -9,6 +9,7 @@
 - cmnsd: **range filters** on a list - `?<field>__gte=` (`__gt`, `__lt`, `__lte`) on a date, timestamp, time or number field, and `@api_model(filter_fields=[...])` for a field that may be filtered on without being readable through the API. Items, people and events allow `date_created`
 
 ### New
+- **Transcripts** - a list of every transcript you may read (*More* → *Transcripts*), newest change first: the item, the language, original or translation, and the start of the text. Filter by language - only the languages there are, with counts - and search in the transcript text only; with a search, the passage around the hit shows, the hit marked.
 - **What's public, for a visitor** - signed out, the dashboard says what of the archive is open to everyone when anything is: how many people and photos and documents, each a link, and the newest four as cards. Nothing public: the welcome as before
 - **People list opens on a group with people** - without a chosen group, /people/ opens on family, or else the first of possibly family and outsiders with someone to see (signed out, perhaps only possibly family). A group without anyone to see loses its link, and so does a family (Coomans, Bake) - not "all", not the one you chose
 - **Events on content cards** - a card linked to an event says so after the type: "civil record · birth", "advertisement · death". A residence, a historical or another event gets the symbol the timelines use instead of the word, and so do mixed kinds: "✱ †" for a birth and a death - the word on hover. A card without either has no event.

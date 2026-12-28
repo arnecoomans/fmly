@@ -256,6 +256,29 @@ a.content-kind-pill:focus-visible { text-decoration: underline; }
 .content-list__search i { color: var(--color-ink-3); font-size: 14px; }
 .content-list__search input { border: none; background: transparent; flex-grow: 1; min-width: 0; font-size: var(--text-base); font-family: var(--font-sans); color: var(--color-ink); }
 .content-list__search input:focus { outline: none; }
+
+/* ===== Transcript list (content/transcript_list.html) ===== */
+/* The comment page's frame, header and pills (components.css); a row per
+   transcript: the item, what the transcript is, and a line or two of its
+   text - the hit marked when searching. */
+.transcript-page__search { flex: 1 1 260px; max-width: 360px; }
+.transcript-page__filters { flex-wrap: wrap; margin: calc(-1 * var(--space-2)) 0 var(--space-6); }
+.transcript-page__count { color: var(--color-ink-3); font-variant-numeric: tabular-nums; }
+.transcript-feed { display: flex; flex-direction: column; gap: var(--space-2); }
+.transcript-row {
+  display: flex; align-items: flex-start; gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg);
+  color: inherit; text-decoration: none;
+}
+.transcript-row:hover { border-color: var(--color-accent); }
+.transcript-row:hover .comment-target__name { color: var(--color-accent); }
+.transcript-row__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.transcript-row__snippet {
+  margin-top: var(--space-1); font-family: var(--font-serif); font-size: var(--text-sm); color: var(--color-ink-2);
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+}
+.transcript-row__snippet mark { padding: 0 1px; background: var(--color-accent-soft); color: var(--color-ink); border-radius: 2px; }
 .content-list__count { margin: 0 0 var(--space-2); font-size: var(--text-xs); color: var(--color-ink-3); }
 @media (max-width: 640px) {
   .content-list { padding: 24px 16px; }

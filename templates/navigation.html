@@ -32,6 +32,7 @@
     <div class="nav-menu__panel">
       <a class="nav-menu__item" href="{% url 'events:list' %}"><i class="bi bi-calendar-event"></i>{% translate "events"|capfirst %}</a>
       {% if user.is_authenticated %}<a class="nav-menu__item" href="{% url 'core:comment_list' %}"><i class="bi bi-chat-left-text"></i>{% translate "comments"|capfirst %}</a>{% endif %}
+      <a class="nav-menu__item" href="{% url 'content:transcripts' %}"><i class="bi bi-text-paragraph"></i>{% translate "transcripts"|capfirst %}</a>
       <a class="nav-menu__item" href="{% url 'core:tag_list' %}"><i class="bi bi-tags"></i>{% translate "tags"|capfirst %}</a>
       <a class="nav-menu__item" href="{% url 'places:list' %}"><i class="bi bi-geo-alt"></i>{% translate "places"|capfirst %}</a>
       {% if user.is_authenticated %}<a class="nav-menu__item" href="{% url 'notes:list' %}"><i class="bi bi-journal-text"></i>{% translate "notes"|capfirst %}</a>{% endif %}
