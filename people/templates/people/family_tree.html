@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% comment %}
+  The family tree (people.views.FamilyTreeView): one graph of everyone of
+  this family connection the viewer may see - people/tree.py builds it,
+  static/js/fmly/tree.js lays it out (ELK, in the browser) and draws it:
+  pan by dragging, zoom with the wheel or the buttons, find someone by
+  name, point at a person to light up their lines, click to open their
+  page. Portraits load only when zoomed in far enough to see them.
+{% endcomment %}
+
+{% block title %}{{ title|capfirst }}{% endblock %}
+
+{% block template_css %}
+<link rel="stylesheet" href="{% static 'css/fmly/tree.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="family-tree">
+  <header class="family-tree__bar">
+    <h1 class="family-tree__title">{{ title|capfirst }}</h1>
+    <nav class="comment-page__filters" aria-label="{% translate 'which tree'|capfirst %}">
+      <a class="comment-page__filter{% if connection == 'family' %} is-active{% endif %}" href="{% url 'people:family_tree' %}"{% if connection == 'family' %} aria-current="page"{% endif %}>{% translate "family"|capfirst %}</a>
+      <a class="comment-page__filter{% if connection == 'possibly_family' %} is-active{% endif %}" href="{% url 'people:family_tree_possibly' %}"{% if connection == 'possibly_family' %} aria-current="page"{% endif %}>{% translate "possibly family"|capfirst %}</a>
+    </nav>
+    {% if tree %}
+      <form class="content-list__search family-tree__search" role="search" onsubmit="return false">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <input type="search" id="family-tree-find" placeholder="{% translate 'find a person'|capfirst %}" aria-label="{% translate 'find a person'|capfirst %}" autocomplete="off">
+      </form>
+      <div class="family-tree__legend" aria-hidden="true">
+        {% for name in families %}<span class="family-tree__key family-tree__key--line-{{ forloop.counter }}">{{ name }}</span>{% endfor %}
+        <span class="family-tree__key">{% translate "other name"|capfirst %}</span>
+      </div>
+      <div class="family-tree__zoom">
+        <button type="button" class="btn btn--secondary btn--sm" data-tree-zoom="in" title="{% translate 'zoom in'|capfirst %}" aria-label="{% translate 'zoom in'|capfirst %}"><i class="bi bi-plus-lg"></i></button>
+        <button type="button" class="btn btn--secondary btn--sm" data-tree-zoom="out" title="{% translate 'zoom out'|capfirst %}" aria-label="{% translate 'zoom out'|capfirst %}"><i class="bi bi-dash-lg"></i></button>
+        <button type="button" class="btn btn--secondary btn--sm" data-tree-zoom="fit" title="{% translate 'the whole tree'|capfirst %}" aria-label="{% translate 'the whole tree'|capfirst %}"><i class="bi bi-arrows-angle-contract"></i></button>
+      </div>
+    {% endif %}
+  </header>
+
+  {% if tree %}
+    <div class="family-tree__under">
+      <p class="family-tree__help">{% blocktranslate count counter=tree.count %}{{ counter }} person{% plural %}{{ counter }} people{% endblocktranslate %} · {% translate "drag to move, scroll to zoom, point at someone to see their lines, click to open their page" %}</p>
+      {# A path between two people (tree.js): blood first, a marriage only where there's no other way - among the people in this tree only. #}
+      <form class="family-tree__path" onsubmit="return false" aria-label="{% translate 'path between two people'|capfirst %}">
+        <i class="bi bi-signpost-split" aria-hidden="true"></i>
+        <input type="text" id="family-tree-path-from" list="family-tree-names" placeholder="{% translate 'from'|capfirst %}" aria-label="{% translate 'path from'|capfirst %}" autocomplete="off">
+        <span aria-hidden="true">→</span>
+        <input type="text" id="family-tree-path-to" list="family-tree-names" placeholder="{% translate 'to'|capfirst %}" aria-label="{% translate 'path to'|capfirst %}" autocomplete="off">
+        <button type="button" class="btn btn--secondary btn--sm" id="family-tree-path-clear" title="{% translate 'clear the path'|capfirst %}" aria-label="{% translate 'clear the path'|capfirst %}" hidden><i class="bi bi-x-lg"></i></button>
+        <datalist id="family-tree-names"></datalist>
+      </form>
+    </div>
+    <p class="family-tree__path-result" id="family-tree-path-result" hidden
+       data-none="{% translate 'No path between them among the people you can see.' %}"
+       data-steps-one="{% translate '1 step' %}" data-steps="{% translate '{n} steps' %}"></p>
+    <div class="family-tree__canvas" id="family-tree" data-focus="{{ focus }}" data-me="{{ me }}"
+         data-loading="{% translate 'laying out the tree…'|capfirst %}" data-failed="{% translate 'the tree could not be drawn'|capfirst %}"
+         data-male="{% translate 'male' %}" data-female="{% translate 'female' %}">
+      <p class="family-tree__status">{% translate "laying out the tree…"|capfirst %}</p>
+    </div>
+    {{ tree|json_script:"family-tree-data" }}
+  {% else %}
+    <div class="list-empty-state">
+      <i class="bi bi-diagram-3 list-empty-state__icon"></i>
+      <p class="list-empty-state__title">{% if connection == 'family' %}{% translate "no family to show"|capfirst %}{% else %}{% translate "no one possibly family to show"|capfirst %}{% endif %}</p>
+      {% if not user.is_authenticated %}<p>{% translate "Most of the family is visible after signing in." %}</p>{% endif %}
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block template_js %}
+{% if tree %}
+<script src="{% static 'js/elkjs-0.9.3/elk.bundled.js' %}"></script>
+<script type="module" src="{% static 'js/fmly/tree.js' %}"></script>
+{% endif %}
+{% endblock %}

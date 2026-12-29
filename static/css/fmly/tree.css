@@ -1,0 +1,78 @@
+/*
+ * tree.css - the family tree (people/templates/people/family_tree.html,
+ * static/js/fmly/tree.js).
+ *
+ * Requires: specs.css (tokens), components.css (.comment-page__filter
+ * pills, .list-empty-state), content.css-free: the search field borrows
+ * .content-list__search's look, repeated here so the page needn't load
+ * content.css.
+ */
+.family-tree { padding: 24px 32px 0; }
+.family-tree__bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); }
+.family-tree__title { margin: 0; }
+.family-tree__search {
+  display: flex; align-items: center; gap: 8px; flex: 0 1 260px;
+  padding: 6px 12px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-pill);
+}
+.family-tree__search:focus-within { border-color: var(--color-accent); }
+.family-tree__search i { color: var(--color-ink-3); font-size: 14px; }
+.family-tree__search input { border: none; background: transparent; flex-grow: 1; min-width: 0; font: inherit; font-size: var(--text-sm); color: var(--color-ink); }
+.family-tree__search input:focus { outline: none; }
+.family-tree__legend { display: flex; gap: var(--space-3); font-size: var(--text-xs); color: var(--color-ink-2); }
+.family-tree__key { display: inline-flex; align-items: center; gap: 6px; }
+.family-tree__key::before { content: ''; width: 12px; height: 12px; border-radius: 3px; border: 1.5px solid var(--tree-line-border, #BDB3A6); background: var(--tree-line-bg, var(--color-surface)); }
+.family-tree__zoom { display: flex; gap: 4px; margin-left: auto; }
+.family-tree__under { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); margin: var(--space-2) 0 var(--space-3); }
+.family-tree__help { margin: 0; font-size: var(--text-xs); color: var(--color-ink-3); }
+/* A path between two people (tree.js). */
+.family-tree__path { display: flex; align-items: center; gap: 6px; font-size: var(--text-sm); color: var(--color-ink-3); }
+.family-tree__path input { width: 220px; padding: 4px 10px; font: inherit; color: var(--color-ink); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-pill); }
+.family-tree__path input:focus { outline: none; border-color: var(--color-accent); }
+.family-tree__path-result { margin: 0 0 var(--space-3); font-size: var(--text-sm); color: var(--color-ink-2); }
+.family-tree__path-result a { color: var(--color-ink); font-weight: 600; text-decoration: none; }
+.family-tree__path-result a:hover { color: var(--color-accent); }
+.family-tree__canvas {
+  position: relative; height: calc(100vh - 210px); min-height: 420px;
+  background: var(--color-surface-alt); border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden;
+}
+.family-tree__status { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; margin: 0; color: var(--color-ink-3); }
+.family-tree__svg { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; user-select: none; }
+.family-tree__svg.is-dragging { cursor: grabbing; }
+
+/* The family lines (tree.family_line: 1, 2, 3 = settings.FAMILIES in
+   order) - box and legend alike. */
+.family-tree__key--line-1, .family-tree__box--line-1 { --tree-line-bg: #FBEFE8; --tree-line-border: var(--color-accent); }
+.family-tree__key--line-2, .family-tree__box--line-2 { --tree-line-bg: #E9F2F6; --tree-line-border: #2F6F8F; }
+.family-tree__key--line-3, .family-tree__box--line-3 { --tree-line-bg: var(--tone-sage-bg); --tree-line-border: var(--tone-sage-fg); }
+
+.family-tree__box rect { fill: var(--tree-line-bg, var(--color-surface)); stroke: var(--tree-line-border, #BDB3A6); stroke-width: 1.5; }
+.family-tree__link:hover rect, .family-tree__link:focus-visible rect { stroke-width: 2.5; }
+.family-tree__link:focus-visible { outline: none; }
+.family-tree__box.is-found rect { stroke: #D4A017; stroke-width: 4; }
+.family-tree__name { font-size: 13px; font-weight: 600; fill: var(--color-ink); }
+.family-tree__years { font-size: 11px; fill: var(--color-ink-3); }
+/* Gender: the avatar's tone (as person/avatar.html) and a symbol. */
+.family-tree__avatar { fill: var(--tone-stone-bg); }
+.family-tree__avatar--m { fill: var(--tone-dusk-bg); }
+.family-tree__avatar--f { fill: var(--tone-blossom-bg); }
+.family-tree__initials { font-size: 11px; font-weight: 600; fill: var(--tone-stone-fg); }
+.family-tree__box--m .family-tree__initials, .family-tree__gender--m { fill: var(--tone-dusk-fg); }
+.family-tree__box--f .family-tree__initials, .family-tree__gender--f { fill: var(--tone-blossom-fg); }
+.family-tree__gender { font-weight: 700; }
+
+.family-tree__stack { fill: #EAE1D4; stroke: var(--color-border); }
+.family-tree__line { fill: none; stroke: #9C9186; stroke-width: 1.3; }
+.family-tree__line--partner { stroke-width: 2; }
+.is-tracing .family-tree__line { opacity: 0.25; }
+.is-tracing .family-tree__line.is-on { opacity: 1; stroke: var(--color-accent); stroke-width: 3; }
+
+.is-pathing .family-tree__box:not(.is-path) { opacity: 0.3; }
+.is-pathing .family-tree__line:not(.is-path) { opacity: 0.2; }
+.family-tree__line.is-path { opacity: 1; stroke: #D4A017; stroke-width: 4; }
+.family-tree__box.is-path rect { stroke: #D4A017; stroke-width: 3; }
+
+@media (max-width: 640px) {
+  .family-tree__path input { width: 140px; }
+  .family-tree { padding: 16px 12px 0; }
+  .family-tree__legend { display: none; }
+}

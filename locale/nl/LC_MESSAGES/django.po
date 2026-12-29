@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FMLY\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 12:45+0100\n"
+"POT-Creation-Date: 2026-12-29 16:48+0100\n"
 "PO-Revision-Date: 2026-10-31 12:00+0100\n"
 "Last-Translator: Arne Coomans\n"
 "Language-Team: Dutch\n"
@@ -998,6 +998,7 @@ msgstr "volgende"
 #: content/templates/content/content_detail.html:44
 #: content/templates/content/forms/thumbnail.html:21
 #: content/templates/content/transcribe.html:70
+#: people/templates/people/family_tree.html:35
 #: people/templates/person/forms/portrait.html:37
 msgid "zoom in"
 msgstr "inzoomen"
@@ -1005,6 +1006,7 @@ msgstr "inzoomen"
 #: content/templates/content/content_detail.html:44
 #: content/templates/content/forms/thumbnail.html:22
 #: content/templates/content/transcribe.html:71
+#: people/templates/people/family_tree.html:36
 #: people/templates/person/forms/portrait.html:38
 msgid "zoom out"
 msgstr "uitzoomen"
@@ -1074,7 +1076,7 @@ msgstr "Een concept in je inbox - publiceer het als het beschreven is."
 #: content/templates/content/content_detail.html:172
 #: content/templates/content/inbox.html:14
 #: content/templates/content/inbox.html:21
-#: content/templates/content/upload.html:19 templates/navigation.html:47
+#: content/templates/content/upload.html:19 templates/navigation.html:48
 msgid "inbox"
 msgstr "inbox"
 
@@ -1118,7 +1120,7 @@ msgstr "nieuwe persoon"
 #: notes/templates/note/_links.html:15
 #: places/templates/place/blocks/parent.html:9
 #: places/templates/place/place_overview.html:11
-#: places/templates/place/place_overview.html:17 templates/navigation.html:37
+#: places/templates/place/place_overview.html:17 templates/navigation.html:38
 msgid "places"
 msgstr "plaatsen"
 
@@ -1179,7 +1181,7 @@ msgstr "persoon toevoegen"
 #: events/templates/event/event_overview.html:16
 #: notes/templates/note/_links.html:13
 #: people/templates/people/person_detail.html:128
-#: places/templates/place/place_detail.html:58 templates/navigation.html:33
+#: places/templates/place/place_detail.html:58 templates/navigation.html:34
 msgid "events"
 msgstr "gebeurtenissen"
 
@@ -1244,7 +1246,7 @@ msgstr "foto's & documenten"
 #: content/templates/content/upload.html:9
 #: content/templates/content/upload.html:16
 #: events/templates/event/event_detail.html:119
-#: notes/templates/note/_links.html:10 templates/navigation.html:45
+#: notes/templates/note/_links.html:10 templates/navigation.html:46
 msgid "add content"
 msgstr "stukken toevoegen"
 
@@ -1271,7 +1273,7 @@ msgstr "niets gevonden"
 #: content/templates/content/favorites.html:8
 #: content/templates/content/favorites.html:19
 #: dashboard/templates/dashboard/dashboard.html:105
-#: templates/navigation.html:39
+#: templates/navigation.html:40
 msgid "your favorites"
 msgstr "je favorieten"
 
@@ -1383,7 +1385,7 @@ msgstr "het oudste %(when)s geleden"
 #: content/templates/content/transcribe.html:28
 #: content/templates/content/transcript_list.html:13
 #: content/templates/content/transcript_list.html:22 dashboard/growth.py:38
-#: templates/navigation.html:35
+#: templates/navigation.html:36
 msgid "transcripts"
 msgstr "transcripties"
 
@@ -1713,17 +1715,19 @@ msgstr "Wie dit account is in de stamboom. Alleen levende personen die nog geen 
 
 #: core/admin.py:99 core/forms.py:283 dashboard/housekeeping.py:263
 #: people/forms.py:271 people/forms.py:305 people/models/Person.py:45
+#: people/templates/people/family_tree.html:22
 #: people/views/PersonListView.py:42
 msgid "family"
 msgstr "familie"
 
 #: core/admin.py:100 people/models/Person.py:46
-#: people/views/PersonListView.py:42
+#: people/templates/people/family_tree.html:23
+#: people/views/FamilyTreeView.py:20 people/views/PersonListView.py:42
 msgid "possibly family"
 msgstr "mogelijk familie"
 
 #: core/admin.py:101 people/views/PersonListView.py:43
-#: templates/navigation.html:41
+#: templates/navigation.html:42
 msgid "outsiders"
 msgstr "buitenstaanders"
 
@@ -1961,7 +1965,7 @@ msgstr "Sterrenbeelden tonen op de pagina's van personen"
 #: notes/models.py:118 notes/templates/note/_notes_section.html:11
 #: notes/templates/note/note_detail.html:17
 #: notes/templates/note/note_overview.html:10
-#: notes/templates/note/note_overview.html:16 templates/navigation.html:38
+#: notes/templates/note/note_overview.html:16 templates/navigation.html:39
 msgid "notes"
 msgstr "notities"
 
@@ -1973,7 +1977,7 @@ msgstr "notities"
 #: notes/templates/note/_links.html:17
 #: people/templates/person/functions/get_tags.html:11
 #: people/templates/person/functions/get_tags.html:20
-#: templates/navigation.html:36
+#: templates/navigation.html:37
 msgid "tags"
 msgstr "tags"
 
@@ -2063,7 +2067,7 @@ msgstr "verbergen"
 #: core/templates/comment/comment_overview.html:17
 #: core/templates/comment/comments.html:11
 #: dashboard/templates/dashboard/dashboard.html:223
-#: people/templates/people/person_detail.html:125 templates/navigation.html:34
+#: people/templates/people/person_detail.html:125 templates/navigation.html:35
 msgid "comments"
 msgstr "opmerkingen"
 
@@ -2228,6 +2232,7 @@ msgstr "alles doorzoeken"
 
 #: core/templates/tag/_count.html:6 core/templates/tag/tag_detail.html:39
 #: dashboard/templates/dashboard/dashboard.html:35
+#: people/templates/people/family_tree.html:44
 #: people/templates/person/person_list.html:38
 #, python-format
 msgid "%(counter)s person"
@@ -4075,11 +4080,11 @@ msgstr "Kies hooguit één andere ouder."
 msgid "The other parent wasn't linked: you may not change them."
 msgstr "De andere ouder is niet gekoppeld: je mag die niet wijzigen."
 
-#: people/models/Person.py:33
+#: people/models/Person.py:33 people/templates/people/family_tree.html:60
 msgid "male"
 msgstr "man"
 
-#: people/models/Person.py:34
+#: people/models/Person.py:34 people/templates/people/family_tree.html:60
 msgid "female"
 msgstr "vrouw"
 
@@ -4441,6 +4446,85 @@ msgstr[1] "Al in het archief? %(counter)s personen met deze namen"
 msgid "more - add a name to narrow down"
 msgstr "meer - voeg een naam toe om te verfijnen"
 
+#: people/templates/people/family_tree.html:21
+msgid "which tree"
+msgstr "welke stamboom"
+
+#: people/templates/people/family_tree.html:28
+msgid "find a person"
+msgstr "zoek een persoon"
+
+#: people/templates/people/family_tree.html:32
+msgid "other name"
+msgstr "andere naam"
+
+#: people/templates/people/family_tree.html:37
+msgid "the whole tree"
+msgstr "de hele stamboom"
+
+#: people/templates/people/family_tree.html:44
+msgid "drag to move, scroll to zoom, point at someone to see their lines, click to open their page"
+msgstr "sleep om te verschuiven, scroll om te zoomen, wijs iemand aan om de lijnen te zien, klik om de pagina te openen"
+
+#: people/templates/people/family_tree.html:46
+msgid "path between two people"
+msgstr "pad tussen twee personen"
+
+#: people/templates/people/family_tree.html:48
+#: people/templates/person/forms/portrait.html:43
+msgid "from"
+msgstr "van"
+
+#: people/templates/people/family_tree.html:48
+msgid "path from"
+msgstr "pad van"
+
+#: people/templates/people/family_tree.html:50
+msgid "to"
+msgstr "naar"
+
+#: people/templates/people/family_tree.html:50
+msgid "path to"
+msgstr "pad naar"
+
+#: people/templates/people/family_tree.html:51
+msgid "clear the path"
+msgstr "pad wissen"
+
+#: people/templates/people/family_tree.html:56
+msgid "No path between them among the people you can see."
+msgstr "Geen pad tussen hen via de mensen die je kunt zien."
+
+#: people/templates/people/family_tree.html:57
+msgid "1 step"
+msgstr "1 stap"
+
+#: people/templates/people/family_tree.html:57
+#, python-brace-format
+msgid "{n} steps"
+msgstr "{n} stappen"
+
+#: people/templates/people/family_tree.html:59
+#: people/templates/people/family_tree.html:61
+msgid "laying out the tree…"
+msgstr "stamboom wordt opgebouwd…"
+
+#: people/templates/people/family_tree.html:59
+msgid "the tree could not be drawn"
+msgstr "de stamboom kon niet worden getekend"
+
+#: people/templates/people/family_tree.html:67
+msgid "no family to show"
+msgstr "geen familie om te tonen"
+
+#: people/templates/people/family_tree.html:67
+msgid "no one possibly family to show"
+msgstr "niemand die mogelijk familie is om te tonen"
+
+#: people/templates/people/family_tree.html:68
+msgid "Most of the family is visible after signing in."
+msgstr "Het grootste deel van de familie is zichtbaar na inloggen."
+
 #: people/templates/people/person_create.html:18
 #, python-format
 msgid "Will be added as a parent of %(name)s."
@@ -4476,7 +4560,7 @@ msgstr "ook bekend als"
 msgid "relationships"
 msgstr "familie"
 
-#: people/templates/people/person_list.html:21 templates/navigation.html:46
+#: people/templates/people/person_list.html:21 templates/navigation.html:47
 msgid "add person"
 msgstr "persoon toevoegen"
 
@@ -4567,10 +4651,6 @@ msgstr "overlijden toevoegen"
 #: people/templates/person/forms/portrait.html:49
 msgid "whole photo"
 msgstr "hele foto"
-
-#: people/templates/person/forms/portrait.html:43
-msgid "from"
-msgstr "van"
 
 #: people/templates/person/forms/portrait.html:51
 msgid "Drag or scroll to move, pinch or Ctrl + scroll to zoom. The square is the portrait; the circle shows the avatar."
@@ -4729,6 +4809,10 @@ msgstr "%(years)s jaar oud"
 #, python-format
 msgid "about %(years)s"
 msgstr "ongeveer %(years)s"
+
+#: people/views/FamilyTreeView.py:19 templates/navigation.html:33
+msgid "family tree"
+msgstr "stamboom"
 
 #: people/views/PersonCreateView.py:74
 #, python-format
