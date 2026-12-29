@@ -28,7 +28,7 @@
         <input type="search" id="family-tree-find" placeholder="{% translate 'find a person'|capfirst %}" aria-label="{% translate 'find a person'|capfirst %}" autocomplete="off">
       </form>
       <div class="family-tree__legend" aria-hidden="true">
-        {% for name in families %}<span class="family-tree__key family-tree__key--line-{{ forloop.counter }}">{{ name }}</span>{% endfor %}
+        {% for name, line in families %}<span class="family-tree__key family-tree__key--line-{{ line }}">{{ name }}</span>{% endfor %}
         <span class="family-tree__key">{% translate "other name"|capfirst %}</span>
       </div>
       <div class="family-tree__zoom">

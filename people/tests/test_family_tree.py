@@ -174,3 +174,15 @@ class FamilyTreeTests(TestCase):
     me.related_user = self.user; me.save()
     self.assertEqual(self.client.get('/people/tree/').context['me'], me.pk)
     self.assertEqual(self.client.get('/people/tree/possibly-family/').context['me'], '')   # not in that tree
+
+  def test_more_families_each_their_colour_round_again_after_twelve(self):
+    families = ['Coomans', 'Bake', 'Warnaar', 'Courant'] + [f'Familie{i}' for i in range(5, 14)]   # 13
+    with self.settings(FAMILIES=families):
+      courant, thirteenth = self.person('Marie', 'Courant'), self.person('Jan', 'Familie13')
+      response = self.client.get('/people/tree/')
+      people = response.context['tree']['people']
+      self.assertEqual(people[courant.pk]['line'], 4)
+      self.assertEqual(people[thirteenth.pk]['line'], 1)              # 13th: round again
+      self.assertEqual(response.context['families'][3], ('Courant', 4))
+      self.assertEqual(len(response.context['families']), 13)
+      self.assertContains(response, 'family-tree__key--line-4')

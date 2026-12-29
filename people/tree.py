@@ -27,6 +27,7 @@ from django.conf import settings
 
 BOX_W, BOX_H, GAP = 184, 52, 10     # a person's box; the gap between partners
 LEAF_H, LEAF_GAP, STACK_ROWS = 44, 6, 3
+LINE_COLOURS = 12                 # tints for settings.FAMILIES (tree.css), round again after
 
 
 def tree_people(request, connection):
@@ -58,12 +59,13 @@ def relations(people):
 
 def family_line(person):
   """Which of settings.FAMILIES this person was born into - the box's
-  tint, matching the birth name the box shows: 1, 2, ... in the order of
-  FAMILIES (the legend's order), 0 for any other name - so who married
+  tint, matching the birth name the box shows: 1 to LINE_COLOURS in the
+  order of FAMILIES (the legend's order), round again after; 0 for any
+  other name - so who married
   in stands out. Without a birth name: the married name."""
   families = [family.strip().casefold() for family in settings.FAMILIES if family.strip()]
   name = (person.last_name or person.married_name or '').strip().casefold()
-  return families.index(name) + 1 if name in families else 0
+  return families.index(name) % LINE_COLOURS + 1 if name in families else 0
 
 
 def person_data(person, request):

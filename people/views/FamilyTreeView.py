@@ -3,7 +3,7 @@ from django.utils.translation import gettext_lazy as _
 from django.views.generic import TemplateView
 
 from ..models import Person
-from ..tree import build_graph, tree_people
+from ..tree import LINE_COLOURS, build_graph, tree_people
 
 
 class FamilyTreeView(TemplateView):
@@ -26,7 +26,9 @@ class FamilyTreeView(TemplateView):
     context['tree'] = build_graph(people, self.request) if people else None
     context['connection'] = self.connection
     context['title'] = self.TITLES[self.connection]
-    context['families'] = [name for name in settings.FAMILIES if name.strip()]   # the boxes' tints (tree.family_line)
+    # The legend: each family with its tint, as tree.family_line numbers them.
+    families = [name.strip() for name in settings.FAMILIES if name.strip()]
+    context['families'] = [(name, index % LINE_COLOURS + 1) for index, name in enumerate(families)]
     # The viewer's own person, when they're in this tree: where a path starts.
     me = getattr(self.request.user, 'person', None) if self.request.user.is_authenticated else None
     context['me'] = me.pk if me and context['tree'] and str(me.pk) in {str(k) for k in context['tree']['people']} else ''

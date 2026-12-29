@@ -18,7 +18,7 @@
 .family-tree__search i { color: var(--color-ink-3); font-size: 14px; }
 .family-tree__search input { border: none; background: transparent; flex-grow: 1; min-width: 0; font: inherit; font-size: var(--text-sm); color: var(--color-ink); }
 .family-tree__search input:focus { outline: none; }
-.family-tree__legend { display: flex; gap: var(--space-3); font-size: var(--text-xs); color: var(--color-ink-2); }
+.family-tree__legend { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); font-size: var(--text-xs); color: var(--color-ink-2); }
 .family-tree__key { display: inline-flex; align-items: center; gap: 6px; }
 .family-tree__key::before { content: ''; width: 12px; height: 12px; border-radius: 3px; border: 1.5px solid var(--tree-line-border, #BDB3A6); background: var(--tree-line-bg, var(--color-surface)); }
 .family-tree__zoom { display: flex; gap: 4px; margin-left: auto; }
@@ -39,11 +39,24 @@
 .family-tree__svg { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; user-select: none; }
 .family-tree__svg.is-dragging { cursor: grabbing; }
 
-/* The family lines (tree.family_line: 1, 2, 3 = settings.FAMILIES in
-   order) - box and legend alike. */
+/* The family lines - tree.family_line: 1 to 12 = settings.FAMILIES in
+   order, from the 13th on round again (the box's name says which family
+   anyway). Box and legend alike. The first three are the site's own
+   colours (accent, blue, sage); the rest spread around the colour wheel at
+   one lightness - each next one far from the one before, so families
+   listed next to each other don't look alike. */
 .family-tree__key--line-1, .family-tree__box--line-1 { --tree-line-bg: #FBEFE8; --tree-line-border: var(--color-accent); }
 .family-tree__key--line-2, .family-tree__box--line-2 { --tree-line-bg: #E9F2F6; --tree-line-border: #2F6F8F; }
 .family-tree__key--line-3, .family-tree__box--line-3 { --tree-line-bg: var(--tone-sage-bg); --tree-line-border: var(--tone-sage-fg); }
+.family-tree__key--line-4, .family-tree__box--line-4 { --tree-line-bg: oklch(0.955 0.03 330); --tree-line-border: oklch(0.55 0.11 330); }   /* plum */
+.family-tree__key--line-5, .family-tree__box--line-5 { --tree-line-bg: oklch(0.955 0.03 85); --tree-line-border: oklch(0.55 0.11 85); }   /* ochre */
+.family-tree__key--line-6, .family-tree__box--line-6 { --tree-line-bg: oklch(0.955 0.03 195); --tree-line-border: oklch(0.55 0.11 195); }   /* teal */
+.family-tree__key--line-7, .family-tree__box--line-7 { --tree-line-bg: oklch(0.955 0.03 10); --tree-line-border: oklch(0.55 0.11 10); }   /* rose */
+.family-tree__key--line-8, .family-tree__box--line-8 { --tree-line-bg: oklch(0.955 0.03 275); --tree-line-border: oklch(0.55 0.11 275); }   /* indigo */
+.family-tree__key--line-9, .family-tree__box--line-9 { --tree-line-bg: oklch(0.955 0.03 115); --tree-line-border: oklch(0.55 0.11 115); }   /* olive */
+.family-tree__key--line-10, .family-tree__box--line-10 { --tree-line-bg: oklch(0.955 0.03 170); --tree-line-border: oklch(0.55 0.11 170); }   /* jade */
+.family-tree__key--line-11, .family-tree__box--line-11 { --tree-line-bg: oklch(0.955 0.03 305); --tree-line-border: oklch(0.55 0.11 305); }   /* orchid */
+.family-tree__key--line-12, .family-tree__box--line-12 { --tree-line-bg: oklch(0.955 0.03 215); --tree-line-border: oklch(0.55 0.11 215); }   /* steel */
 
 .family-tree__box rect { fill: var(--tree-line-bg, var(--color-surface)); stroke: var(--tree-line-border, #BDB3A6); stroke-width: 1.5; }
 .family-tree__link:hover rect, .family-tree__link:focus-visible rect { stroke-width: 2.5; }
