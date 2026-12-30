@@ -26,7 +26,7 @@
 
     {% if not editing %}
       {# In edit mode the choices panel (right) shows and sets visibility, family and status. #}
-      <span class="visibility-pill visibility-pill--{{ person.get_visibility_display|lower }}">
+      <span class="visibility-pill visibility-pill--{{ person.visibility_key }}">
         {% if person.is_private %}
           <i class="bi bi-lock-fill"></i>
         {% elif person.is_family %}

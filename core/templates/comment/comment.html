@@ -37,7 +37,7 @@
           </form>
         {% endwith %}
       {% else %}
-        <span class="badge-visibility badge-visibility--{{ comment.get_visibility_display|lower }}" title="{% translate 'visible to'|capfirst %}: {{ comment.get_visibility_display|lower }}">
+        <span class="badge-visibility badge-visibility--{{ comment.visibility_key }}" title="{% translate 'visible to'|capfirst %}: {{ comment.get_visibility_display|lower }}">
           {% if comment.visibility == 'q' %}<i class="bi bi-lock-fill"></i>{% elif comment.visibility == 'f' %}<i class="bi bi-people-fill"></i>{% elif comment.visibility == 'c' %}<i class="bi bi-diagram-3-fill"></i>{% else %}<i class="bi bi-globe"></i>{% endif %}
         </span>
       {% endif %}

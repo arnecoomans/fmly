@@ -280,11 +280,10 @@ class PreferencesForm(forms.ModelForm):
     from .models import Preferences
     model = Preferences
     fields = ['language', 'superstitious', 'family']
-    labels = {'language': _("language"), 'superstitious': _("superstitious"), 'family': _("family")}
+    labels = {'language': _("language"), 'superstitious': _("superstitious")}
     help_texts = {
       'language': _("Your browser's language decides: Dutch for a Dutch browser, otherwise English. Choose one to use it everywhere you sign in."),
       'superstitious': _("Show the star sign of people whose exact birth date is known, on their page."),
-      'family': _("They see what you mark visible to 'family'. It works one way: adding someone doesn't make you their family."),
     }
     widgets = {'family': forms.CheckboxSelectMultiple}
 
@@ -297,6 +296,11 @@ class PreferencesForm(forms.ModelForm):
     # Your relatives' accounts first, then everyone by name.
     accounts.sort(key=lambda account: (account.pk not in self.in_tree, account_name(account).casefold()))
     field = self.fields['family']
+    # Named after the visibility level, which a site may rename (friends).
+    from cmnsd.models.mixins.VisibilityMixin import family_label
+    level = str(family_label()).lower()
+    field.label = level
+    field.help_text = _("They see what you mark visible to '%(level)s'. It works one way: adding someone doesn't add you to theirs.") % {'level': level}
     field.queryset = field.queryset.filter(pk__in=[account.pk for account in accounts])
     names = {account.pk: account_name(account) for account in accounts}
     field.choices = [(account.pk, names[account.pk]) for account in accounts]

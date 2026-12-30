@@ -74,7 +74,7 @@ class Note(MentionableSourceMixin, TimestampMixin, TokenMixin, StatusMixin, Owne
   # A new note is a private draft (StatusMixin / VisibilityMixin default
   # to published and community).
   status = models.CharField(max_length=1, choices=StatusMixin.Status.choices, default=StatusMixin.Status.CONCEPT)
-  visibility = models.CharField(max_length=1, choices=VisibilityMixin.Visibility.choices, default=VisibilityMixin.Visibility.PRIVATE)
+  visibility = models.CharField(max_length=1, choices=VisibilityMixin.visibility_choices, default=VisibilityMixin.Visibility.PRIVATE)
 
   people = models.ManyToManyField('people.Person', blank=True, related_name='notes')
   content = models.ManyToManyField('content.Content', blank=True, related_name='notes')

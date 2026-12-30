@@ -1,6 +1,6 @@
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Permission
-from django.test import Client, TestCase
+from django.test import Client, TestCase, override_settings
 
 
 class EditToggleHeaderTests(TestCase):
@@ -377,6 +377,48 @@ class PreferencesTests(TestCase):
     menu = client.get('/people/').content.decode().replace('"', '')
     self.assertIn('href=/accounts/profile/', menu)
     self.assertIn('href=/preferences/', menu)
+
+
+class FamilyLabelTests(TestCase):
+  """CMNSD_VISIBILITY_FAMILY_LABEL renames level 'f' (friends, say) - only
+  the name: the value, CSS classes and access stay the same."""
+
+  def setUp(self):
+    self.user = get_user_model().objects.create(username='ik', is_staff=True, is_superuser=True)
+    self.user.save()
+
+  def person(self):
+    from people.models import Person
+    return Person.objects.create(given_name='Gerrit', user=self.user, status='p', visibility='f')
+
+  def test_default_is_family(self):
+    person = self.person()
+    self.assertEqual(person.get_visibility_display(), 'Family')
+    self.assertEqual(person.visibility_key, 'family')
+
+  @override_settings(CMNSD_VISIBILITY_FAMILY_LABEL='Friends')
+  def test_renamed(self):
+    from cmnsd.models.Mention import mention_reach
+    from core.forms import PreferencesForm
+    from people.models import Person
+    person = self.person()
+    self.assertEqual(person.get_visibility_display(), 'Friends')
+    self.assertIn(('f', 'Friends'), Person.Visibility.choices)
+    self.assertEqual(person.visibility_key, 'family')                     # the CSS class stays
+    self.assertEqual(mention_reach(person)[2], 'friends only')
+    form = PreferencesForm(user=self.user)
+    self.assertEqual(form.fields['family'].label, 'friends')
+    client = Client()
+    client.force_login(self.user)
+    html = client.get(person.get_absolute_url()).content.decode()
+    self.assertIn('visibility-pill--family', html)
+    self.assertIn('Friends', html)
+
+  @override_settings(CMNSD_VISIBILITY_FAMILY_LABEL='Friends')
+  def test_renaming_needs_no_migration(self):
+    from io import StringIO
+    from django.core.management import call_command
+    call_command('makemigrations', '--check', '--dry-run', stdout=StringIO())   # exits on changes
 
 
 class MultilingualPageTests(TestCase):

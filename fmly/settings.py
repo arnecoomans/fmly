@@ -250,6 +250,10 @@ CMNSD_DEFAULT_MODEL_STATUS = 'c'
 # Storage location for the list of users that are allowed to view a given object when
 # its visibility is set to "family".
 CMNSD_VISIBILITY_FAMILY_LOOKUP_STORAGE = 'user__preferences__family'
+# The name of that level - only the name, it works the same: "Family" by
+# default; CMNSD_VISIBILITY_FAMILY_LABEL=Friends in .env for a site where
+# it means friends. Translated if the catalog has the word.
+CMNSD_VISIBILITY_FAMILY_LABEL = env('CMNSD_VISIBILITY_FAMILY_LABEL', default='')
 # Markdown extensions to use for rendering Markdown content. 
 # See https://python-markdown.github.io/extensions/ for a list of available extensions.
 CMNSD_MARKDOWN_EXTENSIONS = [

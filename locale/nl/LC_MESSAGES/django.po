@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FMLY\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 16:48+0100\n"
+"POT-Creation-Date: 2026-12-30 13:02+0100\n"
 "PO-Revision-Date: 2026-10-31 12:00+0100\n"
 "Last-Translator: Arne Coomans\n"
 "Language-Team: Dutch\n"
@@ -1713,8 +1713,8 @@ msgstr "persoon"
 msgid "Who this account is in the family tree. Only living people without an account yet."
 msgstr "Wie dit account is in de stamboom. Alleen levende personen die nog geen account hebben."
 
-#: core/admin.py:99 core/forms.py:283 dashboard/housekeeping.py:263
-#: people/forms.py:271 people/forms.py:305 people/models/Person.py:45
+#: core/admin.py:99 dashboard/housekeeping.py:263 people/forms.py:271
+#: people/forms.py:305 people/models/Person.py:45
 #: people/templates/people/family_tree.html:22
 #: people/views/PersonListView.py:42
 msgid "family"
@@ -1863,19 +1863,20 @@ msgstr "De taal van je browser bepaalt het: Nederlands bij een Nederlandse brows
 msgid "Show the star sign of people whose exact birth date is known, on their page."
 msgstr "Toon het sterrenbeeld van mensen van wie de exacte geboortedatum bekend is, op hun pagina."
 
-#: core/forms.py:287
-msgid "They see what you mark visible to 'family'. It works one way: adding someone doesn't make you their family."
-msgstr "Zij zien wat jij zichtbaar maakt voor 'familie'. Het werkt één kant op: iemand toevoegen maakt jou niet hun familie."
-
 #: core/forms.py:303
+#, python-format
+msgid "They see what you mark visible to '%(level)s'. It works one way: adding someone doesn't add you to theirs."
+msgstr "Zij zien wat jij zichtbaar maakt voor '%(level)s'. Het werkt één kant op: iemand toevoegen voegt jou niet bij hen toe."
+
+#: core/forms.py:307
 msgid "your browser's language"
 msgstr "de taal van je browser"
 
-#: core/forms.py:312
+#: core/forms.py:316
 msgid "Delete this tag? It's hidden from everyone, also from what carries it - it can be recovered in the admin."
 msgstr "Deze tag verwijderen? Hij is dan voor iedereen verborgen, ook bij wat hem draagt - terug te halen in de admin."
 
-#: core/forms.py:313
+#: core/forms.py:317
 msgid "Revoke this tag? Only staff will see it until it's restored."
 msgstr "Deze tag intrekken? Alleen beheerders zien hem tot hij hersteld is."
 
@@ -3834,7 +3835,7 @@ msgstr "aanstellingen"
 msgid "discharges"
 msgstr "ontslagen"
 
-#: fmly/settings.py:265
+#: fmly/settings.py:269
 msgid "Who are you - how are you related to the family, or who told you about this site?"
 msgstr "Wie ben je - hoe hoor je bij de familie, of wie heeft je over deze site verteld?"
 

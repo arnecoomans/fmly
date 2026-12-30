@@ -152,7 +152,7 @@
         {% include 'favorite/heart.html' with obj=content model='content' heart=content|heart:request %}
         {% if not edit_relations %}
           {# In edit mode the choices panel below shows (and sets) visibility and status. #}
-          <span class="visibility-pill visibility-pill--{{ content.get_visibility_display|lower }}">
+          <span class="visibility-pill visibility-pill--{{ content.visibility_key }}">
             {% if content.is_private %}<i class="bi bi-lock-fill"></i>{% elif content.is_family %}<i class="bi bi-people-fill"></i>{% elif content.is_community %}<i class="bi bi-diagram-3-fill"></i>{% else %}<i class="bi bi-globe"></i>{% endif %}
             {{ content.get_visibility_display }}
           </span>

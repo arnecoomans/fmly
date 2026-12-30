@@ -82,7 +82,7 @@
       {# Facts about this person here, in one line under the name - nothing beside the text for it to run under. #}
       <span class="person-row__icons">
         {% if show_visibility and request.user.is_staff %}
-          <span class="badge-visibility badge-visibility--{{ related.get_visibility_display|lower }}" title="{{ related.get_visibility_display }}">
+          <span class="badge-visibility badge-visibility--{{ related.visibility_key }}" title="{{ related.get_visibility_display }}">
             {% if related.is_private %}
               <i class="bi bi-lock-fill"></i>
             {% elif related.is_family %}
